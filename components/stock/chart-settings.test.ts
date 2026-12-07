@@ -19,6 +19,12 @@ describe("sanitizeChartSettings", () => {
     expect(sanitizeChartSettings([1, 2])).toEqual(DEFAULT_CHART_SETTINGS);
   });
 
+  it("keeps a known candle period and drops an unknown one", () => {
+    expect(sanitizeChartSettings({ period: "quarter" }).period).toBe("quarter");
+    expect(sanitizeChartSettings({ period: "decade" }).period).toBe("day");
+    expect(DEFAULT_CHART_SETTINGS.period).toBe("day");
+  });
+
   it("stores under the app's versioned prefix", () => {
     expect(CHART_SETTINGS_KEY).toBe("investseek:chart:v1");
   });

@@ -4,6 +4,8 @@ import { defineMessages } from "./define";
 export const chartMessages = defineMessages(
   {
     rangeLabel: "Chart range",
+    periodLabel: "Candle period",
+    periods: { day: "Daily", week: "Weekly", month: "Monthly", quarter: "Quarterly", year: "Yearly" },
     extendedHours: "Extended hours",
     studies: "Studies",
     studiesTitle: "Chart studies",
@@ -17,7 +19,7 @@ export const chartMessages = defineMessages(
       log: "Log scale",
     },
     legendBollinger: "BB 20, 2",
-    maPeriod: { "1wk": "MA {n}w", "1mo": "MA {n}m" },
+    maPeriod: { "1wk": "MA {n}w", "1mo": "MA {n}m", quarter: "MA {n}q", year: "MA {n}y" },
     compare: "Compare",
     compareWith: "Compare with {symbol}",
     addSymbol: "Add a symbol to compare",
@@ -50,6 +52,8 @@ export const chartMessages = defineMessages(
   },
   {
     rangeLabel: "图表区间",
+    periodLabel: "K 线周期",
+    periods: { day: "日K", week: "周K", month: "月K", quarter: "季K", year: "年K" },
     extendedHours: "盘前盘后",
     studies: "指标",
     studiesTitle: "图表指标",
@@ -63,7 +67,7 @@ export const chartMessages = defineMessages(
       log: "对数坐标",
     },
     legendBollinger: "布林 20, 2",
-    maPeriod: { "1wk": "MA {n}周", "1mo": "MA {n}月" },
+    maPeriod: { "1wk": "MA {n}周", "1mo": "MA {n}月", quarter: "MA {n}季", year: "MA {n}年" },
     compare: "对比",
     compareWith: "与 {symbol} 对比",
     addSymbol: "添加对比代码",

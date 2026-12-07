@@ -40,17 +40,21 @@ import type { Bar, ChartRange, Lang, Quote } from "@/types/api";
 
 import { chartSettingsStore, updateChartSettings } from "./chart-settings";
 import {
+  aggregateBars,
   barIndexAt,
   bollingerSeries,
   carriesVolume,
   chartTime,
   compareSlots,
   dataRange,
+  effectivePeriod,
   historyRangeFor,
   LEVEL_REACH,
   levelLinesText,
   offscreenLevels,
   percentChange,
+  periodDataRange,
+  periodWindowStart,
   sessionBaselines,
   sharesSession,
   smaSeries,
@@ -60,7 +64,7 @@ import {
   visibleBars,
   windowStart,
 } from "./chart-utils";
-import { RangePicker, StudiesMenu } from "./ChartToolbar";
+import { PeriodPicker, RangePicker, StudiesMenu } from "./ChartToolbar";
 import { CompareBar, SeriesKey } from "./CompareBar";
 import { useGSequenceGuard } from "./use-g-guard";
 
@@ -229,16 +233,18 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const compareMode = compare.length > 0;
   const live = isTrading(quote);
   const intradayRange = isIntradayRange(range);
+  // What one candle stands for. Comparisons draw closes on the range's own bars, so they always use days.
+  const period = compareMode ? "day" : effectivePeriod(range, settings.period);
 
   // --- Data -------------------------------------------------------------------------------------------------------
   // The saved range is only known once the page has hydrated (the server renders the default settings), so the
   // requests wait for that render instead of first loading the default range's bars.
   const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false);
-  const mainQuery = useChartSeries(hydrated ? symbol : null, dataRange(range), live);
+  const mainQuery = useChartSeries(hydrated ? symbol : null, periodDataRange(range, period), live);
   const data = mainQuery.data ?? null;
   const intraday = data?.intraday ?? false;
   const timezone = data?.timezone ?? null;
-  const bars = useMemo(() => visibleBars(data?.bars ?? [], settings.extended), [data, settings.extended]);
+  const bars = useMemo(() => aggregateBars(visibleBars(data?.bars ?? [], settings.extended), period), [data, settings.extended, period]);
   const times = useMemo(() => bars.map((bar) => chartTime(bar.t, intraday, timezone)), [bars, intraday, timezone]);
   const timeIndex = useMemo(() => new Map(times.map((time, i) => [time, i])), [times]);
 
@@ -517,7 +523,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   }, [handles, themeKey, slots, theme, updown, lang, intraday, scaleMode, precision, digits]);
 
   // --- Data into the chart --------------------------------------------------------------------------------------------
-  const viewKey = `${symbol}|${range}|${structure}|${settings.extended}|${compare.join(",")}`;
+  const viewKey = `${symbol}|${range}|${period}|${structure}|${settings.extended}|${compare.join(",")}`;
   const appliedView = useRef<string | null>(null);
   /** Price lines drawn on the current candle series (recreated with every data or level change). */
   const priceLines = useRef<{ series: ISeriesApi<"Candlestick">; lines: IPriceLine[] } | null>(null);
@@ -640,7 +646,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
     if (lastTime === undefined) return;
     if (appliedView.current !== viewKey) {
       appliedView.current = viewKey;
-      const start = windowStart(range, lastTime * 1000);
+      const start = period === "day" ? windowStart(range, lastTime * 1000) : periodWindowStart(range, bars.map((bar) => bar.t));
       requestAnimationFrame(() => {
         if (removedCharts.has(chart)) return;
         try {
@@ -654,7 +660,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       // Intraday bars arrive every minute: keep the whole session in view, unless the reader has zoomed or panned.
       chart.timeScale().fitContent();
     }
-  }, [handles, bars, times, compareLines, events, markerKinds, settings.ma20, settings.ma50, settings.ma200, settings.bollinger, previousClose, sessionClose, sessionCloseTitle, levels, range, viewKey, intraday, t, themeKey]);
+  }, [handles, bars, times, compareLines, events, markerKinds, settings.ma20, settings.ma50, settings.ma200, settings.bollinger, previousClose, sessionClose, sessionCloseTitle, levels, range, period, viewKey, intraday, t, themeKey]);
 
   // --- Crosshair and visible range for the legend -------------------------------------------------------------------
   const [hoverTime, setHoverTime] = useState<number | null>(null);
@@ -723,8 +729,8 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const levelLines = levelLinesText(levels, low, high, compareMode, { ...t.chart.drawnLevels, labels: t.chart.priceLine }, (price) =>
     formatQuotePrice(price, digits, lang),
   );
-  // Moving averages on weekly and monthly bars count weeks and months.
-  const barUnit = data?.interval === "1wk" || data?.interval === "1mo" ? data.interval : null;
+  // Moving averages on weekly, monthly, quarterly and yearly bars count those periods.
+  const barUnit = period === "quarter" || period === "year" ? period : data?.interval === "1wk" || data?.interval === "1mo" ? data.interval : null;
   const maLabel = (period: 20 | 50 | 200) => (barUnit ? tpl(t.chart.maPeriod[barUnit], { n: period }) : t.chart.study[`ma${period}`]);
 
   const loading = (!hydrated || mainQuery.isLoading) && !data;
@@ -760,6 +766,13 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       <StaleBanner show={Boolean(mainQuery.error && data)} />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line px-2 py-1 sm:px-3">
         <RangePicker value={range} onChange={(next) => updateChartSettings({ range: next })} />
+        {compareMode ? null : (
+          <PeriodPicker
+            value={intradayRange ? null : settings.period}
+            // From an intraday view, days open on the default year and longer periods on the full history.
+            onChange={(next) => updateChartSettings(intradayRange ? { period: next, range: next === "day" ? "1y" : "max" } : { period: next })}
+          />
+        )}
         {intradayRange && hasExtended ? (
           <Switch
             label={t.chart.extendedHours}
