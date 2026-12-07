@@ -269,6 +269,7 @@ panel shows PORT, the watchlist page's Upcoming panel EVTS). These are the codes
 | Events calendar, week ahead, upcoming | EVTS | Factor lab | LAB |
 | Alerts | ALRT | Your data | DATA |
 | Notes | NOTE | Help | HELP |
+| Long-term holding | LT | | |
 
 Panels whose subject has no function carry a label-only code, which the command bar does not accept:
 

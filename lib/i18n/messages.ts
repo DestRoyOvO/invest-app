@@ -11,6 +11,7 @@ import { earningsMessages } from "./earnings";
 import { screenerMessages } from "./screener";
 import { discoverMessages } from "./discover";
 import { labMessages } from "./lab";
+import { longtermMessages } from "./longterm";
 import { riskMessages } from "./risk";
 import { chartMessages } from "./chart";
 import { researchMessages } from "./research";
@@ -713,6 +714,7 @@ export const en = {
   screener: screenerMessages.en,
   discover: discoverMessages.en,
   lab: labMessages.en,
+  longterm: longtermMessages.en,
   risk: riskMessages.en,
   chart: chartMessages.en,
   research: researchMessages.en,
@@ -1411,6 +1413,7 @@ export const zh: Messages = {
   screener: screenerMessages.zh,
   discover: discoverMessages.zh,
   lab: labMessages.zh,
+  longterm: longtermMessages.zh,
   risk: riskMessages.zh,
   chart: chartMessages.zh,
   research: researchMessages.zh,

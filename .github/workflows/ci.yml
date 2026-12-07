@@ -108,3 +108,25 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 14
+
+  # The offline ML ranking study (research/): its statistics, the absence of look-ahead, the purged walk-forward and
+  # the whole command line on a synthetic market, plus that docs/ml-model.md is what the generator prints for the
+  # committed lib/ml-research.json and lib/long-term.json. No market data is downloaded.
+  research:
+    name: Research tests (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: research/requirements.txt
+
+      - run: python -m pip install -r research/requirements.txt
+
+      - name: Unit tests and the committed report
+        working-directory: research
+        run: python -m pytest -q

@@ -284,6 +284,10 @@ export const ROUTES: readonly RouteCase[] = [
     ready: (page) => firstRow(page, "Factor tests", "Rank IC of each pre-registered factor at each horizon"),
   },
   {
+    path: "/long-term",
+    ready: (page) => firstRow(page, "Risk profile of the constituents", "Constituents with their volatility, beta and deepest fall"),
+  },
+  {
     path: "/data",
     ready: async (page) => {
       await expect(region(page, "Stored in this browser").getByRole("row", { name: /^Watchlist 5 / })).toBeVisible();

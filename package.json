@@ -16,7 +16,9 @@
     "e2e:serve": "tsx e2e/serve.ts",
     "screenshots": "playwright test --config=e2e/screenshots/playwright.config.ts",
     "evaluate": "tsx scripts/evaluate-signal.ts",
-    "research": "tsx scripts/research-factors.ts"
+    "research": "tsx scripts/research-factors.ts",
+    "ml:universe": "tsx scripts/ml-universe.ts",
+    "ml:bars": "tsx scripts/ml-bars.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

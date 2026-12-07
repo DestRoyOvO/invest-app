@@ -189,6 +189,15 @@ export const FUNCTIONS: readonly FunctionDef[] = [
     href: page("/lab"),
     aliases: ["lab", "factors", "factor lab", "backtest", "实验室", "因子", "回测"],
   },
+  {
+    code: "LT",
+    labelKey: "lt",
+    scope: "global",
+    group: "research",
+    shortcut: "g y",
+    href: page("/long-term"),
+    aliases: ["long term", "long-term", "longterm", "buy and hold", "basket", "长期", "长期持有", "长线", "篮子"],
+  },
   // Tools
   {
     code: "DATA",
@@ -228,7 +237,7 @@ export const FUNCTIONS: readonly FunctionDef[] = [
 export const NAV_LAYOUT: Readonly<Record<FunctionGroup, readonly FunctionLabelKey[]>> = {
   markets: ["mkt", "wei", "sect", "eqs"],
   portfolio: ["wl", "port", "evts", "alrt", "notes"],
-  research: ["qt", "lab"],
+  research: ["qt", "lab", "lt"],
   tools: ["data", "help"],
 };
 

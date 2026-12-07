@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Python environment of the offline research (research/README.md); its packages ship JavaScript of their own.
+    "research/.venv/**",
   ]),
 ]);
 

@@ -22,11 +22,11 @@ import { keepSymbols } from "./text";
 
 type ResearchRow = FactorResearch["factors"][number];
 
-function signText(sign: number): string {
+export function signText(sign: number): string {
   return sign > 0 ? "+" : sign < 0 ? "−" : "·";
 }
 
-function SignChips({ signs, label }: { signs: ReadonlyArray<1 | -1 | 0>; label: string }) {
+export function SignChips({ signs, label }: { signs: ReadonlyArray<1 | -1 | 0>; label: string }) {
   return (
     <span role="img" aria-label={label} className="inline-flex shrink-0 gap-0.5">
       {signs.map((sign, i) => (

@@ -49,3 +49,9 @@ next-env.d.ts
 
 # local agent and editor state
 .claude/
+
+# offline research (research/README.md): the Python environment, caches and intermediate results
+/research/.venv/
+/research/out/
+__pycache__/
+.pytest_cache/

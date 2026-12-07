@@ -1,0 +1,94 @@
+{
+  "$comment": "Settings of the ML ranking research (python -m mlrank.run), pinned on 2026-11-11 before any model result was computed. The published numbers depend on them: change one only for a stated reason, add it to changes with the date, and treat every window it touched as seen. holdoutSeen in a change says whether the holdout window had been evaluated when the change was made. Dates are inclusive ISO dates; bars after data.to are never read.",
+  "changes": [
+    {
+      "date": "2026-11-11",
+      "stage": "After the main-window results were seen, before the holdout window was evaluated.",
+      "holdoutSeen": false,
+      "change": "Added universe.pointInTime (false) and the adoption condition that reads it: a ranking that meets the statistical rule on a universe that is not point-in-time is recorded as meeting it and is not adopted. Added descriptive diagnostics of the primary model (what its score correlates with, single-characteristic ICs, ICs by size tercile); they take no part in the rule.",
+      "reason": "At 63 sessions the fitted models' IC was +0.042 (LightGBM) on the members universe and +0.077 on the listed universe, which differs only by adding stocks before they joined the index: the more hindsight a universe holds, the larger the IC. The members universe still holds no removed or delisted constituent, so the same mechanism can produce its result. No model, feature, label, window, horizon or test setting was changed."
+    },
+    {
+      "date": "2026-11-11",
+      "stage": "After the holdout window had been evaluated.",
+      "holdoutSeen": true,
+      "change": "The price floor (data.minPrice, 1 dollar) now reads the close as it traded on the day: the split-adjusted close multiplied back by the listed splits that came later, from the split events the bar download now stores in every cache file. Before, it read Yahoo's split-adjusted close. A close within the rounding of Yahoo's stored prices of the floor counts as on it. The bars were downloaded again to get the events and the data hash now also covers highs and lows, so the data hash changed as well.",
+      "reason": "A split-adjusted close is divided by splits that had not happened yet, so the floor used information from after the signal date. In the members universe it removed NVDA on every signal date until 2016-05, AAPL on 55 dates up to 2004-11 and NFLX on 5 dates in 2011 and 2012: 233 stock-dates, 129 of them from 2006 on, all on days when the stock traded far above 1 dollar. Read from the close as traded, the floor removes 2 stock-dates there (AIG in February and March 2009). For three stocks (BX, CCI, HWM) Yahoo's closes are also scaled for a spin-off it lists no split for, which the split events cannot undo; their lowest such close is 3.80 dollars, so no floor decision turns on it. Published before the fix: LightGBM at 63 sessions had an IC of +0.0423 (t 2.69) on the main window and +0.0207 in the holdout, where its basket was 13.1% a year ahead of the universe (-4.9% to +26.3%); a scratch run without any floor, which read the holdout as well, gave +0.0399 (t 2.52) and +0.0177, so the conclusion did not hang on the floor. No model, feature, label, window, horizon or test setting was changed. The holdout had been seen when the fix was made, so the numbers after it are not a first look."
+    }
+  ],
+  "data": {
+    "universe": "universe/sp500.json",
+    "from": "1998-01-01",
+    "to": "2026-11-10",
+    "market": "SPY",
+    "equalWeight": "RSP",
+    "funds": ["SPY", "QQQ", "RSP"],
+    "shareClassPairs": [
+      ["GOOG", "GOOGL"],
+      ["FOX", "FOXA"],
+      ["NWS", "NWSA"]
+    ],
+    "exclude": ["GOOG", "FOX", "NWS"],
+    "minPrice": 1
+  },
+  "grid": { "start": "2000-01-03", "step": 21 },
+  "horizons": [21, 63, 126, 252],
+  "universe": { "primary": "members", "robustness": "listed", "minStocksPerDate": 50, "pointInTime": false },
+  "walkForward": { "oosFrom": "2006-01-01", "refitEvery": 12, "minTrainDates": 60, "innerValidationDates": 36 },
+  "windows": {
+    "main": { "from": "2006-01-01", "to": "2023-10-31" },
+    "holdout": { "from": "2023-11-01", "to": "2026-11-10" },
+    "subperiods": [
+      { "from": "2006-01-01", "to": "2011-12-31" },
+      { "from": "2012-01-01", "to": "2017-12-31" },
+      { "from": "2018-01-01", "to": "2023-10-31" }
+    ]
+  },
+  "models": {
+    "ridge": { "alphas": [10, 100, 1000, 10000, 100000] },
+    "lgbm": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 8,
+        "min_data_in_leaf": 200,
+        "feature_fraction": 0.6,
+        "bagging_fraction": 0.7,
+        "bagging_freq": 1,
+        "lambda_l2": 10,
+        "max_bin": 63
+      },
+      "rounds": [50, 100, 200, 400],
+      "seeds": [11, 23, 37, 41, 53],
+      "threads": 4
+    }
+  },
+  "test": {
+    "primary": { "model": "lgbm", "days": 63 },
+    "baseline": "composite",
+    "alpha": 0.05,
+    "power": 0.8,
+    "costBpsPerSide": 10,
+    "exWinnersShare": 0.1
+  },
+  "basket": {
+    "model": "lgbm",
+    "days": 63,
+    "size": 30,
+    "maxPerSector": 6,
+    "bootstrap": { "blockLength": 4, "reps": 5000, "seed": 20261111 }
+  },
+  "checks": { "model": "lgbm", "days": 63, "seed": 20261111, "leakNoise": 1 },
+  "risk": {
+    "from": "2000-01-03",
+    "horizon": 252,
+    "deepDrawdown": -0.3,
+    "loss": -0.2,
+    "drawdownSessions": 1260,
+    "subperiods": [
+      { "from": "2000-01-01", "to": "2008-12-31" },
+      { "from": "2009-01-01", "to": "2017-12-31" },
+      { "from": "2018-01-01", "to": "2026-12-31" }
+    ]
+  },
+  "core": { "years": [1, 3, 5, 10, 15, 20], "step": 21 }
+}

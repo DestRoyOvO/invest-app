@@ -1,0 +1,1954 @@
+{
+  "model": {
+    "name": "ml-rank",
+    "version": "1.0",
+    "features": [
+      {
+        "name": "mom_12_1",
+        "description": "12-1 month momentum: the close 21 sessions ago over the close 252 sessions ago, minus 1"
+      },
+      {
+        "name": "rev_1m",
+        "description": "1-month return: the close over the close 21 sessions ago, minus 1"
+      },
+      {
+        "name": "mom_6_1",
+        "description": "6-1 month momentum: the close 21 sessions ago over the close 126 sessions ago, minus 1"
+      },
+      {
+        "name": "mom_3m",
+        "description": "3-month return: the close over the close 63 sessions ago, minus 1"
+      },
+      {
+        "name": "rev_1w",
+        "description": "1-week return: the close over the close 5 sessions ago, minus 1"
+      },
+      {
+        "name": "high52",
+        "description": "52-week high: the close over the highest close of the last 252 sessions"
+      },
+      {
+        "name": "vol_63",
+        "description": "Annualized standard deviation of the last 63 daily returns"
+      },
+      {
+        "name": "vol_252",
+        "description": "Annualized standard deviation of the last 252 daily returns"
+      },
+      {
+        "name": "vol_ratio",
+        "description": "Volatility regime: standard deviation of the last 21 daily returns over that of the last 252"
+      },
+      {
+        "name": "beta_252",
+        "description": "Beta of the last 252 daily returns to SPY on matching sessions"
+      },
+      {
+        "name": "idio_vol_252",
+        "description": "Annualized standard deviation of the residuals of that regression"
+      },
+      {
+        "name": "downside_ratio_126",
+        "description": "Root mean square of the negative daily returns over that of the positive ones, 126 sessions"
+      },
+      {
+        "name": "maxdd_252",
+        "description": "Deepest peak-to-trough fall of the close within the last 252 sessions"
+      },
+      {
+        "name": "ma_gap_50",
+        "description": "Close over its 50-session average, minus 1"
+      },
+      {
+        "name": "ma_gap_200",
+        "description": "Close over its 200-session average, minus 1"
+      },
+      {
+        "name": "ma200_slope",
+        "description": "The 200-session average over its value 21 sessions earlier, minus 1"
+      },
+      {
+        "name": "macd_norm",
+        "description": "MACD(12, 26) divided by the close"
+      },
+      {
+        "name": "macd_hist_norm",
+        "description": "MACD histogram (MACD minus its 9-session average) divided by the close"
+      },
+      {
+        "name": "rsi_14",
+        "description": "Wilder's RSI over 14 sessions"
+      },
+      {
+        "name": "mfi_14",
+        "description": "Money flow index over 14 sessions, from the typical price and volume"
+      },
+      {
+        "name": "volume_trend",
+        "description": "Median volume of the last 21 sessions over the median of the last 126"
+      },
+      {
+        "name": "up_volume_share_63",
+        "description": "Share of the last 63 sessions' volume traded on days the close rose"
+      },
+      {
+        "name": "amihud_63",
+        "description": "Log of the mean absolute daily return per dollar traded, 63 sessions (Amihud illiquidity)"
+      },
+      {
+        "name": "dollar_volume_63",
+        "description": "Log of the mean dollar volume of the last 63 sessions"
+      },
+      {
+        "name": "trend_sr_126",
+        "description": "Mean over standard deviation of the last 126 daily returns"
+      },
+      {
+        "name": "trend_sr_252",
+        "description": "Mean over standard deviation of the last 252 daily returns"
+      },
+      {
+        "name": "max_ret_21",
+        "description": "Largest daily return of the last 21 sessions"
+      },
+      {
+        "name": "skew_126",
+        "description": "Skewness of the last 126 daily returns"
+      },
+      {
+        "name": "wavelet_noise_128",
+        "description": "Share of the last 128 daily log returns' energy in the finest Haar wavelet detail"
+      }
+    ],
+    "settings": {
+      "ridge": {
+        "alphas": [
+          10,
+          100,
+          1000,
+          10000,
+          100000
+        ]
+      },
+      "lgbm": {
+        "params": {
+          "learning_rate": 0.05,
+          "num_leaves": 8,
+          "min_data_in_leaf": 200,
+          "feature_fraction": 0.6,
+          "bagging_fraction": 0.7,
+          "bagging_freq": 1,
+          "lambda_l2": 10,
+          "max_bin": 63
+        },
+        "rounds": [
+          50,
+          100,
+          200,
+          400
+        ],
+        "seeds": [
+          11,
+          23,
+          37,
+          41,
+          53
+        ],
+        "threads": 4
+      }
+    }
+  },
+  "config": {
+    "hash": "693400f4",
+    "changes": [
+      {
+        "date": "2026-11-11",
+        "stage": "After the main-window results were seen, before the holdout window was evaluated.",
+        "holdoutSeen": false,
+        "change": "Added universe.pointInTime (false) and the adoption condition that reads it: a ranking that meets the statistical rule on a universe that is not point-in-time is recorded as meeting it and is not adopted. Added descriptive diagnostics of the primary model (what its score correlates with, single-characteristic ICs, ICs by size tercile); they take no part in the rule.",
+        "reason": "At 63 sessions the fitted models' IC was +0.042 (LightGBM) on the members universe and +0.077 on the listed universe, which differs only by adding stocks before they joined the index: the more hindsight a universe holds, the larger the IC. The members universe still holds no removed or delisted constituent, so the same mechanism can produce its result. No model, feature, label, window, horizon or test setting was changed."
+      },
+      {
+        "date": "2026-11-11",
+        "stage": "After the holdout window had been evaluated.",
+        "holdoutSeen": true,
+        "change": "The price floor (data.minPrice, 1 dollar) now reads the close as it traded on the day: the split-adjusted close multiplied back by the listed splits that came later, from the split events the bar download now stores in every cache file. Before, it read Yahoo's split-adjusted close. A close within the rounding of Yahoo's stored prices of the floor counts as on it. The bars were downloaded again to get the events and the data hash now also covers highs and lows, so the data hash changed as well.",
+        "reason": "A split-adjusted close is divided by splits that had not happened yet, so the floor used information from after the signal date. In the members universe it removed NVDA on every signal date until 2016-05, AAPL on 55 dates up to 2004-11 and NFLX on 5 dates in 2011 and 2012: 233 stock-dates, 129 of them from 2006 on, all on days when the stock traded far above 1 dollar. Read from the close as traded, the floor removes 2 stock-dates there (AIG in February and March 2009). For three stocks (BX, CCI, HWM) Yahoo's closes are also scaled for a spin-off it lists no split for, which the split events cannot undo; their lowest such close is 3.80 dollars, so no floor decision turns on it. Published before the fix: LightGBM at 63 sessions had an IC of +0.0423 (t 2.69) on the main window and +0.0207 in the holdout, where its basket was 13.1% a year ahead of the universe (-4.9% to +26.3%); a scratch run without any floor, which read the holdout as well, gave +0.0399 (t 2.52) and +0.0177, so the conclusion did not hang on the floor. No model, feature, label, window, horizon or test setting was changed. The holdout had been seen when the fix was made, so the numbers after it are not a first look."
+      }
+    ]
+  },
+  "data": {
+    "hash": "1adb710af6d8",
+    "source": "Yahoo daily charts (npm run ml:bars)",
+    "from": "1998-01-02",
+    "to": "2026-11-10",
+    "stocks": 503,
+    "sessions": 7259,
+    "universe": {
+      "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+      "license": "Wikipedia contributors, CC BY-SA 4.0",
+      "retrievedAt": "2026-11-11T17:11:57.657Z",
+      "count": 503,
+      "excluded": [
+        "GOOG",
+        "FOX",
+        "NWS"
+      ]
+    },
+    "integrity": {
+      "symbols": 503,
+      "sessions": 7259,
+      "bars": 3127343,
+      "first": "1998-01-02",
+      "last": "2026-11-10",
+      "fullHistory": 321,
+      "symbolsWithGaps": 0,
+      "inconsistentBars": 1,
+      "extremeMoves": 6,
+      "splitEvents": 715,
+      "symbolsWithSplits": 326,
+      "unadjustedSplits": 0,
+      "offGridSymbols": [
+        {
+          "symbol": "BX",
+          "sessions": 1910,
+          "to": "2015-09-30",
+          "lowest": 3.79784
+        },
+        {
+          "symbol": "CCI",
+          "sessions": 264,
+          "to": "2002-05-28",
+          "lowest": 4.40349
+        },
+        {
+          "symbol": "HWM",
+          "sessions": 782,
+          "to": "2020-03-31",
+          "lowest": 9.19479
+        }
+      ],
+      "nearDuplicatePairs": [
+        "GOOG/GOOGL"
+      ]
+    }
+  },
+  "design": {
+    "grid": {
+      "start": "2000-01-03",
+      "step": 21
+    },
+    "gridDates": 322,
+    "horizons": [
+      21,
+      63,
+      126,
+      252
+    ],
+    "universe": {
+      "primary": "members",
+      "robustness": "listed",
+      "minStocksPerDate": 50,
+      "pointInTime": false
+    },
+    "minPrice": 1,
+    "stocksPerDate": {
+      "members": {
+        "min": 216,
+        "median": 333,
+        "max": 495
+      },
+      "listed": {
+        "min": 382,
+        "median": 456,
+        "max": 496
+      }
+    },
+    "walkForward": {
+      "oosFrom": "2006-01-01",
+      "refitEvery": 12,
+      "minTrainDates": 60,
+      "innerValidationDates": 36
+    },
+    "windows": {
+      "main": {
+        "from": "2006-01-01",
+        "to": "2023-10-31"
+      },
+      "holdout": {
+        "from": "2023-11-01",
+        "to": "2026-11-10"
+      },
+      "subperiods": [
+        {
+          "from": "2006-01-01",
+          "to": "2011-12-31"
+        },
+        {
+          "from": "2012-01-01",
+          "to": "2017-12-31"
+        },
+        {
+          "from": "2018-01-01",
+          "to": "2023-10-31"
+        }
+      ]
+    },
+    "test": {
+      "primary": {
+        "model": "lgbm",
+        "days": 63
+      },
+      "baseline": "composite",
+      "alpha": 0.05,
+      "power": 0.8,
+      "costBpsPerSide": 10,
+      "exWinnersShare": 0.1
+    }
+  },
+  "holdoutUnblinded": true,
+  "results": [
+    {
+      "model": "composite",
+      "days": 21,
+      "dates": 214,
+      "ic": -0.01798,
+      "sd": 0.26787,
+      "t": -0.98178,
+      "p": 0.32732,
+      "allDates": {
+        "dates": 214,
+        "ic": -0.01798,
+        "t": -0.96523
+      },
+      "phaseT": [
+        -0.98178,
+        -0.98178
+      ],
+      "subperiodIc": [
+        -0.00519,
+        -0.02891,
+        -0.01989
+      ],
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "spread": -0.00623,
+      "spreadT": -1.46036,
+      "topExcess": -0.00261,
+      "topExcessT": -1.37684,
+      "turnover": 0.33441,
+      "netTopExcessAnnual": -0.03929,
+      "sectorNeutralIc": -0.00959,
+      "betaAdjustedIc": 0.02381,
+      "exWinnersIc": -0.01575,
+      "stocksPerDate": 312,
+      "holdout": {
+        "dates": 35,
+        "ic": -0.0004,
+        "sd": 0.24522,
+        "t": -0.00967,
+        "p": 0.99234,
+        "allDates": {
+          "dates": 35,
+          "ic": -0.0004,
+          "t": -0.01034
+        },
+        "spread": -0.00484,
+        "spreadT": -0.47912,
+        "topExcess": -0.00097,
+        "turnover": 0.32267,
+        "netTopExcessAnnual": -0.01942,
+        "stocksPerDate": 468
+      },
+      "holmP": 1,
+      "bhQ": 0.45007
+    },
+    {
+      "model": "ridge",
+      "days": 21,
+      "dates": 214,
+      "ic": 0.02721,
+      "sd": 0.20255,
+      "t": 1.96536,
+      "p": 0.05067,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.02721,
+        "t": 2.07822
+      },
+      "phaseT": [
+        1.96536,
+        1.96536
+      ],
+      "subperiodIc": [
+        0.01645,
+        0.02399,
+        0.0416
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.00738,
+      "spreadT": 2.20768,
+      "topExcess": 0.00497,
+      "topExcessT": 2.55142,
+      "turnover": 0.40711,
+      "netTopExcessAnnual": 0.04985,
+      "sectorNeutralIc": 0.02087,
+      "betaAdjustedIc": 0.01724,
+      "exWinnersIc": 0.03107,
+      "stocksPerDate": 312,
+      "chosen": {
+        "100.0": 3,
+        "100000.0": 8,
+        "1000.0": 7,
+        "10000.0": 2,
+        "10.0": 1
+      },
+      "holdout": {
+        "dates": 35,
+        "ic": -0.00411,
+        "sd": 0.18606,
+        "t": -0.13076,
+        "p": 0.89673,
+        "allDates": {
+          "dates": 35,
+          "ic": -0.00411,
+          "t": -0.15327
+        },
+        "spread": 0.002,
+        "spreadT": 0.27664,
+        "topExcess": 0.00131,
+        "turnover": 0.40955,
+        "netTopExcessAnnual": 0.00585,
+        "stocksPerDate": 468
+      },
+      "holmP": 0.42013,
+      "bhQ": 0.13935
+    },
+    {
+      "model": "lgbm",
+      "days": 21,
+      "dates": 214,
+      "ic": 0.02349,
+      "sd": 0.17171,
+      "t": 2.00082,
+      "p": 0.04668,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.02349,
+        "t": 2.11881
+      },
+      "phaseT": [
+        2.00082,
+        2.00082
+      ],
+      "subperiodIc": [
+        0.0098,
+        0.02882,
+        0.03208
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.00532,
+      "spreadT": 2.00629,
+      "topExcess": 0.00376,
+      "topExcessT": 2.37162,
+      "turnover": 0.46197,
+      "netTopExcessAnnual": 0.03406,
+      "sectorNeutralIc": 0.02025,
+      "betaAdjustedIc": 0.01448,
+      "exWinnersIc": 0.02643,
+      "stocksPerDate": 312,
+      "chosen": {
+        "200": 2,
+        "100": 10,
+        "50": 8,
+        "400": 1
+      },
+      "holdout": {
+        "dates": 35,
+        "ic": 0.00032,
+        "sd": 0.15894,
+        "t": 0.01183,
+        "p": 0.99063,
+        "allDates": {
+          "dates": 35,
+          "ic": 0.00032,
+          "t": 0.01456
+        },
+        "spread": 0.00148,
+        "spreadT": 0.22096,
+        "topExcess": 0.00025,
+        "turnover": 0.43394,
+        "netTopExcessAnnual": -0.00739,
+        "stocksPerDate": 468
+      },
+      "holmP": 0.42013,
+      "bhQ": 0.13935
+    },
+    {
+      "model": "composite",
+      "days": 63,
+      "dates": 72,
+      "ic": -0.0262,
+      "sd": 0.26355,
+      "t": -0.84344,
+      "p": 0.40182,
+      "allDates": {
+        "dates": 214,
+        "ic": -0.03625,
+        "t": -1.38575
+      },
+      "phaseT": [
+        -1.55886,
+        -0.84344
+      ],
+      "subperiodIc": [
+        0.01746,
+        -0.06332,
+        -0.03273
+      ],
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "spread": -0.01955,
+      "spreadT": -1.58547,
+      "topExcess": -0.00821,
+      "topExcessT": -1.52238,
+      "turnover": 0.44361,
+      "netTopExcessAnnual": -0.03639,
+      "sectorNeutralIc": -0.02125,
+      "betaAdjustedIc": 0.03437,
+      "exWinnersIc": -0.02315,
+      "stocksPerDate": 312,
+      "holdout": {
+        "dates": 11,
+        "ic": -0.04735,
+        "sd": 0.14623,
+        "t": -1.07406,
+        "p": 0.30803,
+        "allDates": {
+          "dates": 33,
+          "ic": -0.0068,
+          "t": -0.15678
+        },
+        "spread": -0.03792,
+        "spreadT": -1.75525,
+        "topExcess": -0.0123,
+        "turnover": 0.45345,
+        "netTopExcessAnnual": -0.05283,
+        "stocksPerDate": 462
+      },
+      "holmP": 1,
+      "bhQ": 0.47445
+    },
+    {
+      "model": "ridge",
+      "days": 63,
+      "dates": 72,
+      "ic": 0.04422,
+      "sd": 0.17063,
+      "t": 2.1992,
+      "p": 0.03112,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.04149,
+        "t": 2.56037
+      },
+      "phaseT": [
+        1.65455,
+        2.1992
+      ],
+      "subperiodIc": [
+        0.02422,
+        0.0509,
+        0.05755
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.01578,
+      "spreadT": 2.00071,
+      "topExcess": 0.01118,
+      "topExcessT": 2.41618,
+      "turnover": 0.54291,
+      "netTopExcessAnnual": 0.04036,
+      "sectorNeutralIc": 0.03914,
+      "betaAdjustedIc": 0.03608,
+      "exWinnersIc": 0.05179,
+      "stocksPerDate": 312,
+      "chosen": {
+        "10.0": 7,
+        "100.0": 2,
+        "100000.0": 7,
+        "10000.0": 4,
+        "1000.0": 1
+      },
+      "holdout": {
+        "dates": 11,
+        "ic": 0.02698,
+        "sd": 0.13061,
+        "t": 0.68517,
+        "p": 0.50881,
+        "allDates": {
+          "dates": 33,
+          "ic": 0.02006,
+          "t": 0.71615
+        },
+        "spread": 0.02312,
+        "spreadT": 1.461,
+        "topExcess": 0.01606,
+        "turnover": 0.47891,
+        "netTopExcessAnnual": 0.06041,
+        "stocksPerDate": 462
+      },
+      "holmP": 0.31122,
+      "bhQ": 0.13935
+    },
+    {
+      "model": "lgbm",
+      "days": 63,
+      "dates": 72,
+      "ic": 0.04132,
+      "sd": 0.13551,
+      "t": 2.58709,
+      "p": 0.01173,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.03517,
+        "t": 2.74634
+      },
+      "phaseT": [
+        1.81544,
+        2.58709
+      ],
+      "subperiodIc": [
+        0.01997,
+        0.06357,
+        0.0404
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.01464,
+      "spreadT": 2.56613,
+      "topExcess": 0.01087,
+      "topExcessT": 3.22397,
+      "turnover": 0.52225,
+      "netTopExcessAnnual": 0.03929,
+      "sectorNeutralIc": 0.03801,
+      "betaAdjustedIc": 0.03114,
+      "exWinnersIc": 0.04834,
+      "stocksPerDate": 312,
+      "chosen": {
+        "200": 4,
+        "100": 1,
+        "400": 5,
+        "50": 11
+      },
+      "holdout": {
+        "dates": 11,
+        "ic": 0.02046,
+        "sd": 0.09964,
+        "t": 0.68107,
+        "p": 0.51129,
+        "allDates": {
+          "dates": 33,
+          "ic": 0.0112,
+          "t": 0.46129
+        },
+        "spread": 0.01649,
+        "spreadT": 1.13641,
+        "topExcess": 0.01371,
+        "turnover": 0.47204,
+        "netTopExcessAnnual": 0.05107,
+        "stocksPerDate": 462
+      },
+      "holmP": 0.01173,
+      "bhQ": 0.01173
+    },
+    {
+      "model": "composite",
+      "days": 126,
+      "dates": 36,
+      "ic": -0.03284,
+      "sd": 0.24749,
+      "t": -0.79613,
+      "p": 0.43132,
+      "allDates": {
+        "dates": 214,
+        "ic": -0.03336,
+        "t": -0.97214
+      },
+      "phaseT": [
+        -1.51556,
+        -0.42004
+      ],
+      "subperiodIc": [
+        0.03101,
+        -0.10222,
+        -0.02731
+      ],
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "spread": -0.0357,
+      "spreadT": -1.63896,
+      "topExcess": -0.01756,
+      "topExcessT": -1.80711,
+      "turnover": 0.54859,
+      "netTopExcessAnnual": -0.03732,
+      "sectorNeutralIc": -0.02116,
+      "betaAdjustedIc": 0.04387,
+      "exWinnersIc": -0.02807,
+      "stocksPerDate": 311,
+      "holdout": {
+        "dates": 5,
+        "ic": -0.05967,
+        "sd": 0.19812,
+        "t": -0.67345,
+        "p": 0.53757,
+        "allDates": {
+          "dates": 30,
+          "ic": 0.00323,
+          "t": 0.05433
+        },
+        "spread": -0.08245,
+        "spreadT": -1.25728,
+        "topExcess": -0.02209,
+        "turnover": 0.50786,
+        "netTopExcessAnnual": -0.0462,
+        "stocksPerDate": 458
+      },
+      "holmP": 1,
+      "bhQ": 0.47445
+    },
+    {
+      "model": "ridge",
+      "days": 126,
+      "dates": 36,
+      "ic": 0.04776,
+      "sd": 0.16573,
+      "t": 1.72897,
+      "p": 0.09263,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.04024,
+        "t": 2.11327
+      },
+      "phaseT": [
+        0.84369,
+        2.05482
+      ],
+      "subperiodIc": [
+        0.046,
+        0.05667,
+        0.0406
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.02515,
+      "spreadT": 1.78093,
+      "topExcess": 0.01588,
+      "topExcessT": 2.03806,
+      "turnover": 0.51488,
+      "netTopExcessAnnual": 0.0297,
+      "sectorNeutralIc": 0.04407,
+      "betaAdjustedIc": 0.04495,
+      "exWinnersIc": 0.05401,
+      "stocksPerDate": 311,
+      "chosen": {
+        "10.0": 3,
+        "100.0": 1,
+        "1000.0": 2,
+        "100000.0": 7,
+        "10000.0": 8
+      },
+      "holdout": {
+        "dates": 5,
+        "ic": -0.04219,
+        "sd": 0.12592,
+        "t": -0.74912,
+        "p": 0.49543,
+        "allDates": {
+          "dates": 30,
+          "ic": -0.01255,
+          "t": -0.29018
+        },
+        "spread": -0.00168,
+        "spreadT": -0.06436,
+        "topExcess": 0.01372,
+        "turnover": 0.48079,
+        "netTopExcessAnnual": 0.02551,
+        "stocksPerDate": 458
+      },
+      "holmP": 0.57973,
+      "bhQ": 0.16982
+    },
+    {
+      "model": "lgbm",
+      "days": 126,
+      "dates": 36,
+      "ic": 0.05134,
+      "sd": 0.12533,
+      "t": 2.45793,
+      "p": 0.01907,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.04234,
+        "t": 2.77399
+      },
+      "phaseT": [
+        1.06653,
+        2.69498
+      ],
+      "subperiodIc": [
+        0.04338,
+        0.06458,
+        0.04606
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.02641,
+      "spreadT": 2.40012,
+      "topExcess": 0.01587,
+      "topExcessT": 2.22126,
+      "turnover": 0.52634,
+      "netTopExcessAnnual": 0.02964,
+      "sectorNeutralIc": 0.05299,
+      "betaAdjustedIc": 0.05259,
+      "exWinnersIc": 0.05821,
+      "stocksPerDate": 311,
+      "chosen": {
+        "100": 4,
+        "50": 8,
+        "400": 6,
+        "200": 3
+      },
+      "holdout": {
+        "dates": 5,
+        "ic": -0.0315,
+        "sd": 0.08723,
+        "t": -0.80738,
+        "p": 0.46472,
+        "allDates": {
+          "dates": 30,
+          "ic": -0.00719,
+          "t": -0.22275
+        },
+        "spread": 0.00067,
+        "spreadT": 0.02701,
+        "topExcess": 0.00328,
+        "turnover": 0.4076,
+        "netTopExcessAnnual": 0.00493,
+        "stocksPerDate": 458
+      },
+      "holmP": 0.20976,
+      "bhQ": 0.13935
+    },
+    {
+      "model": "composite",
+      "days": 252,
+      "dates": 18,
+      "ic": -0.01628,
+      "sd": 0.23679,
+      "t": -0.29163,
+      "p": 0.7741,
+      "allDates": {
+        "dates": 214,
+        "ic": -0.03298,
+        "t": -0.75386
+      },
+      "phaseT": [
+        -1.24316,
+        -0.00432
+      ],
+      "subperiodIc": [
+        0.06277,
+        -0.09311,
+        -0.0185
+      ],
+      "signs": [
+        1,
+        -1,
+        -1
+      ],
+      "spread": -0.04294,
+      "spreadT": -1.11084,
+      "topExcess": -0.02341,
+      "topExcessT": -1.22852,
+      "turnover": 0.61751,
+      "netTopExcessAnnual": -0.02465,
+      "sectorNeutralIc": -0.00384,
+      "betaAdjustedIc": 0.08848,
+      "exWinnersIc": -0.00313,
+      "stocksPerDate": 308,
+      "holdout": {
+        "dates": 2,
+        "ic": -0.03019,
+        "sd": 0.00889,
+        "t": -4.80277,
+        "p": 0.13069,
+        "allDates": {
+          "dates": 24,
+          "ic": -0.02071,
+          "t": -0.25041
+        },
+        "spread": -0.07227,
+        "spreadT": -4.7048,
+        "topExcess": -0.00779,
+        "turnover": 0.7033,
+        "netTopExcessAnnual": -0.00919,
+        "stocksPerDate": 451
+      },
+      "holmP": 1,
+      "bhQ": 0.7741
+    },
+    {
+      "model": "ridge",
+      "days": 252,
+      "dates": 18,
+      "ic": 0.04336,
+      "sd": 0.13147,
+      "t": 1.39939,
+      "p": 0.17968,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.05376,
+        "t": 2.16558
+      },
+      "phaseT": [
+        0.65094,
+        2.65512
+      ],
+      "subperiodIc": [
+        0.06816,
+        0.03684,
+        0.0251
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.01913,
+      "spreadT": 0.85275,
+      "topExcess": 0.00893,
+      "topExcessT": 0.71163,
+      "turnover": 0.50334,
+      "netTopExcessAnnual": 0.00792,
+      "sectorNeutralIc": 0.04349,
+      "betaAdjustedIc": 0.08034,
+      "exWinnersIc": 0.05299,
+      "stocksPerDate": 308,
+      "chosen": {
+        "10.0": 3,
+        "100.0": 3,
+        "100000.0": 9,
+        "10000.0": 2,
+        "1000.0": 4
+      },
+      "holdout": {
+        "dates": 2,
+        "ic": -0.08648,
+        "sd": 0.01344,
+        "t": -9.0996,
+        "p": 0.06968,
+        "allDates": {
+          "dates": 24,
+          "ic": -0.0301,
+          "t": -0.49949
+        },
+        "spread": -0.03411,
+        "spreadT": -1.19096,
+        "topExcess": 0.00249,
+        "turnover": 0.59341,
+        "netTopExcessAnnual": 0.00131,
+        "stocksPerDate": 451
+      },
+      "holmP": 0.89839,
+      "bhQ": 0.28235
+    },
+    {
+      "model": "lgbm",
+      "days": 252,
+      "dates": 18,
+      "ic": 0.04771,
+      "sd": 0.10983,
+      "t": 1.84311,
+      "p": 0.08282,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.05819,
+        "t": 2.88085
+      },
+      "phaseT": [
+        1.01509,
+        3.30136
+      ],
+      "subperiodIc": [
+        0.05946,
+        0.05767,
+        0.02601
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.02696,
+      "spreadT": 1.3708,
+      "topExcess": 0.0186,
+      "topExcessT": 1.44192,
+      "turnover": 0.56696,
+      "netTopExcessAnnual": 0.01746,
+      "sectorNeutralIc": 0.05155,
+      "betaAdjustedIc": 0.06855,
+      "exWinnersIc": 0.05278,
+      "stocksPerDate": 308,
+      "chosen": {
+        "200": 2,
+        "50": 11,
+        "400": 6,
+        "100": 2
+      },
+      "holdout": {
+        "dates": 2,
+        "ic": -0.04701,
+        "sd": 0.11482,
+        "t": -0.57896,
+        "p": 0.6659,
+        "allDates": {
+          "dates": 24,
+          "ic": -0.00816,
+          "t": -0.23012
+        },
+        "spread": -0.04324,
+        "spreadT": -0.44318,
+        "topExcess": -0.02043,
+        "turnover": 0.47253,
+        "netTopExcessAnnual": -0.02138,
+        "stocksPerDate": 451
+      },
+      "holmP": 0.57973,
+      "bhQ": 0.16982
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "lgbm",
+      "b": "composite",
+      "days": 21,
+      "dates": 214,
+      "difference": 0.04146,
+      "t": 1.49805,
+      "p": 0.1356
+    },
+    {
+      "a": "lgbm",
+      "b": "composite",
+      "days": 63,
+      "dates": 72,
+      "difference": 0.06751,
+      "t": 1.599,
+      "p": 0.11426
+    },
+    {
+      "a": "lgbm",
+      "b": "composite",
+      "days": 126,
+      "dates": 36,
+      "difference": 0.08418,
+      "t": 1.51909,
+      "p": 0.13772
+    },
+    {
+      "a": "lgbm",
+      "b": "composite",
+      "days": 252,
+      "dates": 18,
+      "difference": 0.06399,
+      "t": 1.04374,
+      "p": 0.31122
+    },
+    {
+      "a": "lgbm",
+      "b": "ridge",
+      "days": 21,
+      "dates": 214,
+      "difference": -0.00373,
+      "t": -0.77418,
+      "p": 0.43968
+    },
+    {
+      "a": "lgbm",
+      "b": "ridge",
+      "days": 63,
+      "dates": 72,
+      "difference": -0.00291,
+      "t": -0.33927,
+      "p": 0.73541
+    },
+    {
+      "a": "lgbm",
+      "b": "ridge",
+      "days": 126,
+      "dates": 36,
+      "difference": 0.00358,
+      "t": 0.30914,
+      "p": 0.75904
+    },
+    {
+      "a": "lgbm",
+      "b": "ridge",
+      "days": 252,
+      "dates": 18,
+      "difference": 0.00435,
+      "t": 0.30394,
+      "p": 0.76486
+    },
+    {
+      "a": "ridge",
+      "b": "composite",
+      "days": 21,
+      "dates": 214,
+      "difference": 0.04519,
+      "t": 1.51315,
+      "p": 0.13172
+    },
+    {
+      "a": "ridge",
+      "b": "composite",
+      "days": 63,
+      "dates": 72,
+      "difference": 0.07042,
+      "t": 1.49171,
+      "p": 0.1402
+    },
+    {
+      "a": "ridge",
+      "b": "composite",
+      "days": 126,
+      "dates": 36,
+      "difference": 0.0806,
+      "t": 1.29351,
+      "p": 0.20431
+    },
+    {
+      "a": "ridge",
+      "b": "composite",
+      "days": 252,
+      "dates": 18,
+      "difference": 0.05964,
+      "t": 0.91887,
+      "p": 0.37102
+    }
+  ],
+  "primary": {
+    "model": "lgbm",
+    "days": 63,
+    "versusBaseline": {
+      "a": "lgbm",
+      "b": "composite",
+      "days": 63,
+      "dates": 72,
+      "difference": 0.06751,
+      "t": 1.599,
+      "p": 0.11426
+    },
+    "verdict": "pass",
+    "adopted": false,
+    "blockedBy": "survivor_universe",
+    "pointInTimeUniverse": false,
+    "alpha": 0.05,
+    "conditions": {
+      "significant": true,
+      "sameSignEverySubperiod": true,
+      "notBelowComposite": true,
+      "holdoutPositive": true
+    },
+    "rule": "The ranking meets the rule only if, in the main out-of-sample window, the primary model's mean rank IC on non-overlapping dates is positive with a two-sided p below alpha, has the same sign in every subperiod, is not below the no-fit composite's on the same dates, and is positive again in the holdout window. A significantly negative IC is called inverse; anything else is inconclusive. A ranking that meets the rule is adopted (shown in the app) only when the universe is point-in-time; on a universe of today's index members alone it is recorded as meeting the rule and is not adopted."
+  },
+  "power": [
+    {
+      "days": 21,
+      "dates": 214,
+      "sdIc": 0.20255,
+      "minimumDetectableIc": 0.03895,
+      "samplingNoise": 0.0567
+    },
+    {
+      "days": 63,
+      "dates": 72,
+      "sdIc": 0.17063,
+      "minimumDetectableIc": 0.05702,
+      "samplingNoise": 0.0567
+    },
+    {
+      "days": 126,
+      "dates": 36,
+      "sdIc": 0.16573,
+      "minimumDetectableIc": 0.07932,
+      "samplingNoise": 0.0568
+    },
+    {
+      "days": 252,
+      "dates": 18,
+      "sdIc": 0.13147,
+      "minimumDetectableIc": 0.09146,
+      "samplingNoise": 0.05707
+    }
+  ],
+  "hindsight": [
+    {
+      "from": "2006-01-01",
+      "to": "2023-10-31",
+      "members": 0.12364,
+      "listed": 0.15084,
+      "market": 0.09011,
+      "equalWeight": 0.085
+    },
+    {
+      "from": "2006-01-01",
+      "to": "2011-12-31",
+      "members": 0.07503,
+      "listed": 0.10818,
+      "market": 0.0192,
+      "equalWeight": 0.03048
+    },
+    {
+      "from": "2012-01-01",
+      "to": "2017-12-31",
+      "members": 0.19036,
+      "listed": 0.21387,
+      "market": 0.15471,
+      "equalWeight": 0.15399
+    },
+    {
+      "from": "2018-01-01",
+      "to": "2023-10-31",
+      "members": 0.10476,
+      "listed": 0.12926,
+      "market": 0.09693,
+      "equalWeight": 0.06983
+    },
+    {
+      "from": "2023-11-01",
+      "to": "2026-11-10",
+      "members": 0.21113,
+      "listed": 0.2499,
+      "market": 0.22468,
+      "equalWeight": 0.19323
+    }
+  ],
+  "listed": [
+    {
+      "model": "composite",
+      "days": 63,
+      "dates": 72,
+      "ic": -0.03632,
+      "sd": 0.2394,
+      "t": -1.28749,
+      "p": 0.2021,
+      "allDates": {
+        "dates": 214,
+        "ic": -0.04495,
+        "t": -1.87783
+      },
+      "phaseT": [
+        -1.93639,
+        -1.28749
+      ],
+      "subperiodIc": [
+        -0.00977,
+        -0.06845,
+        -0.03075
+      ],
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "spread": -0.02838,
+      "spreadT": -2.33554,
+      "topExcess": -0.01095,
+      "topExcessT": -2.11401,
+      "turnover": 0.42144,
+      "netTopExcessAnnual": -0.04718,
+      "sectorNeutralIc": -0.02795,
+      "betaAdjustedIc": 0.02057,
+      "exWinnersIc": -0.03107,
+      "stocksPerDate": 448,
+      "holdout": {
+        "dates": 11,
+        "ic": -0.06655,
+        "sd": 0.14955,
+        "t": -1.47596,
+        "p": 0.17074,
+        "allDates": {
+          "dates": 33,
+          "ic": -0.03142,
+          "t": -0.69321
+        },
+        "spread": -0.06155,
+        "spreadT": -2.66486,
+        "topExcess": -0.01535,
+        "turnover": 0.4328,
+        "netTopExcessAnnual": -0.06485,
+        "stocksPerDate": 492
+      },
+      "holmP": null,
+      "bhQ": null
+    },
+    {
+      "model": "ridge",
+      "days": 63,
+      "dates": 72,
+      "ic": 0.07252,
+      "sd": 0.15369,
+      "t": 4.00378,
+      "p": 0.00015,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.06765,
+        "t": 4.47658
+      },
+      "phaseT": [
+        3.23649,
+        4.00378
+      ],
+      "subperiodIc": [
+        0.06897,
+        0.08242,
+        0.06617
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.03216,
+      "spreadT": 4.37008,
+      "topExcess": 0.02086,
+      "topExcessT": 4.99861,
+      "turnover": 0.37169,
+      "netTopExcessAnnual": 0.08045,
+      "sectorNeutralIc": 0.06384,
+      "betaAdjustedIc": 0.05542,
+      "exWinnersIc": 0.07115,
+      "stocksPerDate": 448,
+      "chosen": {
+        "10.0": 3,
+        "1000.0": 4,
+        "100000.0": 7,
+        "10000.0": 7
+      },
+      "holdout": {
+        "dates": 11,
+        "ic": 0.0487,
+        "sd": 0.1054,
+        "t": 1.53235,
+        "p": 0.15644,
+        "allDates": {
+          "dates": 33,
+          "ic": 0.04348,
+          "t": 1.77592
+        },
+        "spread": 0.04782,
+        "spreadT": 3.26044,
+        "topExcess": 0.02871,
+        "turnover": 0.36555,
+        "netTopExcessAnnual": 0.1119,
+        "stocksPerDate": 492
+      },
+      "holmP": null,
+      "bhQ": null
+    },
+    {
+      "model": "lgbm",
+      "days": 63,
+      "dates": 72,
+      "ic": 0.07885,
+      "sd": 0.10995,
+      "t": 6.08497,
+      "p": 0.0,
+      "allDates": {
+        "dates": 214,
+        "ic": 0.07576,
+        "t": 7.05147
+      },
+      "phaseT": [
+        5.03541,
+        6.08497
+      ],
+      "subperiodIc": [
+        0.08347,
+        0.08692,
+        0.06615
+      ],
+      "signs": [
+        1,
+        1,
+        1
+      ],
+      "spread": 0.03521,
+      "spreadT": 6.21745,
+      "topExcess": 0.02381,
+      "topExcessT": 6.64802,
+      "turnover": 0.30226,
+      "netTopExcessAnnual": 0.09282,
+      "sectorNeutralIc": 0.07181,
+      "betaAdjustedIc": 0.06856,
+      "exWinnersIc": 0.0757,
+      "stocksPerDate": 448,
+      "chosen": {
+        "50": 15,
+        "100": 4,
+        "200": 1,
+        "400": 1
+      },
+      "holdout": {
+        "dates": 11,
+        "ic": 0.05107,
+        "sd": 0.08718,
+        "t": 1.94279,
+        "p": 0.08071,
+        "allDates": {
+          "dates": 33,
+          "ic": 0.04748,
+          "t": 2.41172
+        },
+        "spread": 0.05188,
+        "spreadT": 3.84639,
+        "topExcess": 0.03857,
+        "turnover": 0.2882,
+        "netTopExcessAnnual": 0.15199,
+        "stocksPerDate": 492
+      },
+      "holmP": null,
+      "bhQ": null
+    }
+  ],
+  "checks": {
+    "model": "lgbm",
+    "days": 63,
+    "shuffledLabels": {
+      "dates": 72,
+      "ic": -0.00221,
+      "t": -0.36135,
+      "p": 0.71891,
+      "icAgainstTrueLabels": 0.01442
+    },
+    "plantedLeak": {
+      "dates": 72,
+      "ic": 0.72188,
+      "t": 234.37147,
+      "p": 0.0,
+      "labelCorrelation": 0.70711
+    },
+    "parity": {
+      "rows": 12,
+      "ok": true,
+      "largestDifference": 0.00107
+    }
+  },
+  "diagnostics": {
+    "model": "lgbm",
+    "days": 63,
+    "window": {
+      "from": "2006-01-01",
+      "to": "2023-10-31"
+    },
+    "tilt": [
+      {
+        "feature": "mom_12_1",
+        "correlation": -0.21699,
+        "dates": 72
+      },
+      {
+        "feature": "rev_1m",
+        "correlation": -0.28977,
+        "dates": 72
+      },
+      {
+        "feature": "high52",
+        "correlation": -0.41517,
+        "dates": 72
+      },
+      {
+        "feature": "vol_252",
+        "correlation": 0.25173,
+        "dates": 72
+      },
+      {
+        "feature": "beta_252",
+        "correlation": 0.12012,
+        "dates": 72
+      },
+      {
+        "feature": "maxdd_252",
+        "correlation": -0.32294,
+        "dates": 72
+      },
+      {
+        "feature": "idio_vol_252",
+        "correlation": 0.25814,
+        "dates": 72
+      },
+      {
+        "feature": "dollar_volume_63",
+        "correlation": -0.57724,
+        "dates": 72
+      }
+    ],
+    "featureIc": [
+      {
+        "feature": "mom_12_1",
+        "expected": 1,
+        "dates": 72,
+        "ic": -0.02523,
+        "t": -1.0277
+      },
+      {
+        "feature": "rev_1m",
+        "expected": -1,
+        "dates": 72,
+        "ic": -0.04776,
+        "t": -2.70301
+      },
+      {
+        "feature": "high52",
+        "expected": 1,
+        "dates": 72,
+        "ic": -0.03904,
+        "t": -1.51176
+      },
+      {
+        "feature": "vol_252",
+        "expected": -1,
+        "dates": 72,
+        "ic": 0.03108,
+        "t": 0.97043
+      },
+      {
+        "feature": "beta_252",
+        "expected": -1,
+        "dates": 72,
+        "ic": 0.02724,
+        "t": 0.75504
+      },
+      {
+        "feature": "maxdd_252",
+        "expected": 1,
+        "dates": 72,
+        "ic": -0.03835,
+        "t": -1.33441
+      },
+      {
+        "feature": "idio_vol_252",
+        "expected": -1,
+        "dates": 72,
+        "ic": 0.02182,
+        "t": 0.90613
+      },
+      {
+        "feature": "dollar_volume_63",
+        "expected": 0,
+        "dates": 72,
+        "ic": -0.02874,
+        "t": -2.43928
+      }
+    ],
+    "sizeTerciles": [
+      {
+        "tercile": 1,
+        "dates": 72,
+        "stocks": 104,
+        "ic": 0.06753,
+        "t": 2.93247
+      },
+      {
+        "tercile": 2,
+        "dates": 72,
+        "stocks": 104,
+        "ic": 0.03227,
+        "t": 1.57599
+      },
+      {
+        "tercile": 3,
+        "dates": 72,
+        "stocks": 103,
+        "ic": 0.01122,
+        "t": 0.68752
+      }
+    ],
+    "universes": {
+      "members": {
+        "ic": 0.04132,
+        "t": 2.58709,
+        "stocksPerDate": 312
+      },
+      "listed": {
+        "ic": 0.07885,
+        "t": 6.08497,
+        "stocksPerDate": 448
+      }
+    }
+  },
+  "basket": {
+    "main": {
+      "lgbm": {
+        "size": 30,
+        "maxPerSector": 6,
+        "rebalanceSessions": 63,
+        "costBpsPerSide": 10,
+        "from": "2006-01-09",
+        "to": "2023-10-17",
+        "periods": 71,
+        "basket": {
+          "annualReturn": 0.18198,
+          "volatility": 0.2522,
+          "maxDrawdown": -0.54157
+        },
+        "universe": {
+          "annualReturn": 0.11902,
+          "volatility": 0.20902,
+          "maxDrawdown": -0.53084
+        },
+        "equalWeightFund": {
+          "annualReturn": 0.08695,
+          "volatility": 0.21328,
+          "maxDrawdown": -0.59923
+        },
+        "marketFund": {
+          "annualReturn": 0.09198,
+          "volatility": 0.19768,
+          "maxDrawdown": -0.55189
+        },
+        "turnover": 0.60476,
+        "sectorsHeld": 9.33803,
+        "excess": {
+          "perPeriod": 0.01665,
+          "annual": 0.06659,
+          "t": 3.24342,
+          "p": 0.00181,
+          "annualInterval": [
+            0.03263,
+            0.10964
+          ],
+          "beatShare": 0.64789,
+          "trackingError": 0.0841,
+          "informationRatio": 0.76912
+        }
+      },
+      "composite": {
+        "size": 30,
+        "maxPerSector": 6,
+        "rebalanceSessions": 63,
+        "costBpsPerSide": 10,
+        "from": "2006-01-09",
+        "to": "2023-10-17",
+        "periods": 71,
+        "basket": {
+          "annualReturn": 0.07121,
+          "volatility": 0.15902,
+          "maxDrawdown": -0.48866
+        },
+        "universe": {
+          "annualReturn": 0.11902,
+          "volatility": 0.20902,
+          "maxDrawdown": -0.53084
+        },
+        "equalWeightFund": {
+          "annualReturn": 0.08695,
+          "volatility": 0.21328,
+          "maxDrawdown": -0.59923
+        },
+        "marketFund": {
+          "annualReturn": 0.09198,
+          "volatility": 0.19768,
+          "maxDrawdown": -0.55189
+        },
+        "turnover": 0.61762,
+        "sectorsHeld": 8.4507,
+        "excess": {
+          "perPeriod": -0.01247,
+          "annual": -0.04987,
+          "t": -2.15448,
+          "p": 0.03465,
+          "annualInterval": [
+            -0.09388,
+            -0.01434
+          ],
+          "beatShare": 0.4507,
+          "trackingError": 0.10509,
+          "informationRatio": -0.50328
+        }
+      }
+    },
+    "holdout": {
+      "lgbm": {
+        "size": 30,
+        "maxPerSector": 6,
+        "rebalanceSessions": 63,
+        "costBpsPerSide": 10,
+        "from": "2023-11-15",
+        "to": "2026-08-24",
+        "periods": 11,
+        "basket": {
+          "annualReturn": 0.30887,
+          "volatility": 0.20509,
+          "maxDrawdown": -0.2382
+        },
+        "universe": {
+          "annualReturn": 0.20216,
+          "volatility": 0.13696,
+          "maxDrawdown": -0.17178
+        },
+        "equalWeightFund": {
+          "annualReturn": 0.18577,
+          "volatility": 0.13915,
+          "maxDrawdown": -0.1781
+        },
+        "marketFund": {
+          "annualReturn": 0.22724,
+          "volatility": 0.15486,
+          "maxDrawdown": -0.18755
+        },
+        "turnover": 0.56667,
+        "sectorsHeld": 9.72727,
+        "excess": {
+          "perPeriod": 0.02449,
+          "annual": 0.09796,
+          "t": 1.55886,
+          "p": 0.15009,
+          "annualInterval": [
+            -0.0569,
+            0.20817
+          ],
+          "beatShare": 0.63636,
+          "trackingError": 0.10115,
+          "informationRatio": 0.9557
+        }
+      },
+      "composite": {
+        "size": 30,
+        "maxPerSector": 6,
+        "rebalanceSessions": 63,
+        "costBpsPerSide": 10,
+        "from": "2023-11-15",
+        "to": "2026-08-24",
+        "periods": 11,
+        "basket": {
+          "annualReturn": 0.18994,
+          "volatility": 0.11627,
+          "maxDrawdown": -0.10408
+        },
+        "universe": {
+          "annualReturn": 0.20216,
+          "volatility": 0.13696,
+          "maxDrawdown": -0.17178
+        },
+        "equalWeightFund": {
+          "annualReturn": 0.18577,
+          "volatility": 0.13915,
+          "maxDrawdown": -0.1781
+        },
+        "marketFund": {
+          "annualReturn": 0.22724,
+          "volatility": 0.15486,
+          "maxDrawdown": -0.18755
+        },
+        "turnover": 0.66,
+        "sectorsHeld": 8.27273,
+        "excess": {
+          "perPeriod": -0.00305,
+          "annual": -0.01221,
+          "t": -0.39727,
+          "p": 0.69952,
+          "annualInterval": [
+            -0.03379,
+            0.04724
+          ],
+          "beatShare": 0.54545,
+          "trackingError": 0.10719,
+          "informationRatio": -0.1195
+        }
+      }
+    }
+  },
+  "importance": [
+    {
+      "name": "amihud_63",
+      "share": 0.07999
+    },
+    {
+      "name": "beta_252",
+      "share": 0.06343
+    },
+    {
+      "name": "maxdd_252",
+      "share": 0.05851
+    },
+    {
+      "name": "dollar_volume_63",
+      "share": 0.05433
+    },
+    {
+      "name": "vol_252",
+      "share": 0.05432
+    },
+    {
+      "name": "idio_vol_252",
+      "share": 0.04998
+    },
+    {
+      "name": "skew_126",
+      "share": 0.04591
+    },
+    {
+      "name": "vol_63",
+      "share": 0.0415
+    },
+    {
+      "name": "mom_3m",
+      "share": 0.03792
+    },
+    {
+      "name": "downside_ratio_126",
+      "share": 0.03773
+    },
+    {
+      "name": "mom_12_1",
+      "share": 0.03694
+    },
+    {
+      "name": "trend_sr_252",
+      "share": 0.03524
+    },
+    {
+      "name": "ma200_slope",
+      "share": 0.03518
+    },
+    {
+      "name": "high52",
+      "share": 0.03091
+    },
+    {
+      "name": "ma_gap_200",
+      "share": 0.02613
+    },
+    {
+      "name": "macd_norm",
+      "share": 0.02539
+    },
+    {
+      "name": "volume_trend",
+      "share": 0.02439
+    },
+    {
+      "name": "vol_ratio",
+      "share": 0.02426
+    },
+    {
+      "name": "rev_1w",
+      "share": 0.02424
+    },
+    {
+      "name": "macd_hist_norm",
+      "share": 0.02388
+    },
+    {
+      "name": "wavelet_noise_128",
+      "share": 0.02376
+    },
+    {
+      "name": "max_ret_21",
+      "share": 0.0227
+    },
+    {
+      "name": "mom_6_1",
+      "share": 0.02262
+    },
+    {
+      "name": "up_volume_share_63",
+      "share": 0.02237
+    },
+    {
+      "name": "trend_sr_126",
+      "share": 0.02226
+    },
+    {
+      "name": "rev_1m",
+      "share": 0.02151
+    },
+    {
+      "name": "rsi_14",
+      "share": 0.02136
+    },
+    {
+      "name": "ma_gap_50",
+      "share": 0.01827
+    },
+    {
+      "name": "mfi_14",
+      "share": 0.01499
+    }
+  ],
+  "live": {
+    "asOf": "2026-11-10",
+    "models": [
+      {
+        "days": 21,
+        "chosen": 50,
+        "trainDates": 321,
+        "trainRows": 99513,
+        "lastLabel": "2026-10-22"
+      },
+      {
+        "days": 63,
+        "chosen": 400,
+        "trainDates": 319,
+        "trainRows": 98528,
+        "lastLabel": "2026-10-22"
+      },
+      {
+        "days": 126,
+        "chosen": 400,
+        "trainDates": 316,
+        "trainRows": 97063,
+        "lastLabel": "2026-10-22"
+      },
+      {
+        "days": 252,
+        "chosen": 400,
+        "trainDates": 310,
+        "trainRows": 94181,
+        "lastLabel": "2026-10-22"
+      }
+    ]
+  }
+}
