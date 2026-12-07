@@ -216,11 +216,13 @@ depend on the pinned day skip themselves. Each test installs the server's curren
 per-client limits (20 AI notes in 10 minutes, the sign-in limit) apply to each test as to separate visitors: reruns and
 `--repeat-each` do not run into the limits, which keep their production values.
 
-Projects: `desktop` (1440x900) and `phone` (390x844, touch). Locally they run in Google Chrome; set `E2E_CHANNEL=chromium`
-to use Playwright's bundled Chromium (`npx playwright install chromium`). Failures keep a trace and a screenshot in
-`test-results/` (`npx playwright show-trace <path>`). A page that fails to load with `net::ERR_NO_BUFFER_SPACE` means
-the machine ran out of sockets (on Windows, another program holding thousands of them): close it or run with fewer
-workers (`--workers=2`).
+Projects: `desktop` (1440x900) and `phone` (390x844, touch). Locally they run in Google Chrome; set
+`E2E_CHANNEL=chromium` to use Playwright's bundled Chromium (`npx playwright install chromium`). Either way a headless
+run is in the new headless mode: the config passes the channel on by name, because without one Playwright runs the
+headless shell, where the notification permission is `denied` before a page has asked and `alerts.spec.ts` fails.
+Failures keep a trace and a screenshot in `test-results/` (`npx playwright show-trace <path>`). A page that fails to
+load with `net::ERR_NO_BUFFER_SPACE` means the machine ran out of sockets (on Windows, another program holding thousands
+of them): close it or run with fewer workers (`--workers=2`).
 
 The global setup signs in once through `/api/auth/login` and stores the session in `e2e/.auth/state.json` (gitignored).
 The production cookie is `__Host-is_session` with `Secure`; browsers treat `http://127.0.0.1` as a secure context, so it
@@ -391,8 +393,8 @@ Color contrast passes in both themes on every page checked; `npx tsx scripts/che
 - **check**: lint, typecheck, unit tests, the production build and an audit of production dependencies.
 - **e2e**: Node from `.nvmrc`, `npm ci`, Playwright's browsers cached by the Playwright version in the lockfile,
   `npx playwright install --with-deps chromium`, then `npx playwright test`, which builds and starts its own servers. In
-  CI the suite uses the bundled Chromium, two workers and one retry. On failure the HTML report and the traces are
-  uploaded as the `playwright-report` artifact.
+  CI the suite uses the bundled Chromium in the new headless mode, two workers and one retry. On failure the HTML
+  report and the traces are uploaded as the `playwright-report` artifact.
 
 ## Current state
 
