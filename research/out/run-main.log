@@ -1,0 +1,34 @@
+Loading the panel
+  note: 6 daily moves beyond 75%: HIG 2008-12-05 +102%, LVS 2008-10-29 +80%, MRNA 2026-08-19 +177%, MS 2008-10-13 +87%, REGN 2000-02-23 +75%, WMB 2002-07-29 +101%
+  503 stocks x 7259 sessions to 2026-11-10, 322 grid dates, data c1b01a025ebf, config 7a1e6b16 (13 s)
+Walk-forward on the primary universe
+    members ridge h=21: 21 refits in 2 s
+    members lgbm h=21: 21 refits in 38 s
+    members ridge h=63: 21 refits in 3 s
+    members lgbm h=63: 21 refits in 37 s
+    members ridge h=126: 21 refits in 2 s
+    members lgbm h=126: 21 refits in 37 s
+    members ridge h=252: 21 refits in 3 s
+    members lgbm h=252: 21 refits in 42 s
+  primary lgbm h=63: IC +0.0423, t +2.69, p 0.009, signs [1, 1, 1] -> inconclusive
+Robustness universe, checks and baskets
+    listed ridge h=63: 21 refits in 3 s
+    listed lgbm h=63: 21 refits in 48 s
+    members-shuffled lgbm h=63: 21 refits in 48 s
+    members-leak lgbm h=63: 21 refits in 37 s
+
+ model      h  dates      IC       t       p   holm   signs      spread   turnover
+ composite  21   214  -0.0178   -0.97  0.332  1.00   ---    -0.0063   0.33
+ ridge      21   214  +0.0268   +1.93  0.055  0.45   +++    +0.0075   0.41
+ lgbm       21   214  +0.0222   +1.97  0.050  0.45   +++    +0.0047   0.49
+ composite  63    72  -0.0269   -0.86  0.390  1.00   +--    -0.0192   0.44
+ ridge      63    72  +0.0443   +2.23  0.029  0.29   +++    +0.0160   0.54
+ lgbm       63    72  +0.0423   +2.69  0.009  0.01   +++    +0.0152   0.52
+ composite 126    36  -0.0333   -0.81  0.425  1.00   +--    -0.0355   0.55
+ ridge     126    36  +0.0473   +1.73  0.092  0.61   +++    +0.0222   0.51
+ lgbm      126    36  +0.0535   +2.58  0.014  0.16   +++    +0.0265   0.52
+ composite 252    18  -0.0168   -0.30  0.767  1.00   +--    -0.0428   0.62
+ ridge     252    18  +0.0434   +1.38  0.186  0.93   +++    +0.0197   0.50
+ lgbm      252    18  +0.0465   +1.82  0.087  0.61   +++    +0.0339   0.56
+Wrote C:\Users\10499\Desktop\invest-app\research\out\ml-research-main.json (the holdout window was not evaluated)
+exit 0

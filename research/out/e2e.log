@@ -1,0 +1,352 @@
+[WebServer] 
+[WebServer] > invest-app@0.3.0 build
+[WebServer] > next build
+[WebServer] 
+[WebServer] ▲ Next.js 16.4.5 (Turbopack)
+[WebServer] - Environments: .env.local
+[WebServer] ✓ Running next.config.ts took 34ms
+[WebServer] 
+[WebServer]   Creating an optimized production build ...
+[WebServer] ✓ Compiled successfully in 3.8s
+[WebServer]   Running TypeScript ...
+[WebServer]   Finished TypeScript in 14.7s ...
+[WebServer]   Collecting page data using 23 workers ...
+[WebServer]   Generating static pages using 23 workers (0/49) ...
+[WebServer]   Generating static pages using 23 workers (12/49) 
+[WebServer]   Generating static pages using 23 workers (24/49) 
+[WebServer]   Generating static pages using 23 workers (36/49) 
+[WebServer] ✓ Generating static pages using 23 workers (49/49) in 696ms
+[WebServer]   Finalizing page optimization ...
+[WebServer] 
+[WebServer] Route (app)
+[WebServer] ┌ ƒ /
+[WebServer] ├ ƒ /_not-found
+[WebServer] ├ ƒ /alerts
+[WebServer] ├ ƒ /api/ai/analyze
+[WebServer] ├ ƒ /api/ai/chat
+[WebServer] ├ ƒ /api/auth/login
+[WebServer] ├ ƒ /api/auth/logout
+[WebServer] ├ ƒ /api/auth/status
+[WebServer] ├ ƒ /api/calendar
+[WebServer] ├ ƒ /api/discover
+[WebServer] ├ ƒ /api/health
+[WebServer] ├ ƒ /api/history
+[WebServer] ├ ƒ /api/market/board
+[WebServer] ├ ƒ /api/market/overview
+[WebServer] ├ ƒ /api/markets/world
+[WebServer] ├ ƒ /api/news
+[WebServer] ├ ƒ /api/profiles
+[WebServer] ├ ƒ /api/quotes
+[WebServer] ├ ƒ /api/rates/curve
+[WebServer] ├ ƒ /api/screener
+[WebServer] ├ ƒ /api/search
+[WebServer] ├ ƒ /api/sparklines
+[WebServer] ├ ƒ /api/stock/[symbol]
+[WebServer] ├ ƒ /api/stock/[symbol]/analysts
+[WebServer] ├ ƒ /api/stock/[symbol]/chart
+[WebServer] ├ ƒ /api/stock/[symbol]/dividends
+[WebServer] ├ ƒ /api/stock/[symbol]/earnings
+[WebServer] ├ ƒ /api/stock/[symbol]/factors
+[WebServer] ├ ƒ /api/stock/[symbol]/financials
+[WebServer] ├ ƒ /api/stock/[symbol]/implied-move
+[WebServer] ├ ƒ /api/stock/[symbol]/news
+[WebServer] ├ ƒ /api/stock/[symbol]/ownership
+[WebServer] ├ ƒ /api/stock/[symbol]/signal
+[WebServer] ├ ○ /apple-icon
+[WebServer] ├ ƒ /calendar
+[WebServer] ├ ƒ /data
+[WebServer] ├ ƒ /help
+[WebServer] ├ ○ /icon.svg
+[WebServer] ├ ƒ /lab
+[WebServer] ├ ƒ /long-term
+[WebServer] ├ ○ /manifest.webmanifest
+[WebServer] ├ ƒ /markets
+[WebServer] ├ ƒ /notes
+[WebServer] ├ ○ /opengraph-image
+[WebServer] ├ ƒ /portfolio
+[WebServer] ├ ƒ /screener
+[WebServer] ├ ƒ /sector/[key]
+[WebServer] ├ ƒ /stock/[symbol]
+[WebServer] ├ ƒ /unlock
+[WebServer] └ ƒ /watchlist
+[WebServer] 
+[WebServer] 
+[WebServer] ƒ Proxy (Middleware)
+[WebServer] 
+[WebServer] ○  (Static)   prerendered as static content
+[WebServer] ƒ  (Dynamic)  server-rendered on demand
+[WebServer] 
+[WebServer] ▲ Next.js 16.4.5
+[WebServer] - Local:         http://127.0.0.1:3100
+[WebServer] - Network:       http://127.0.0.1:3100
+[WebServer] ✓ Ready in 249ms
+[WebServer] ✓ Running next.config.ts took 41ms
+[WebServer] {"ts":"2026-11-07T15:00:00.600Z","level":"warn","event":"config.issue","key":"MARKET_DATA_SOURCE","message":"MARKET_DATA_SOURCE=fixtures serves synthetic market data for tests, not real prices; unset it for a real deployment."}
+
+Running 260 tests using 4 workers
+
+[WebServer] ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3100". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+  ok   4 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /sector/technology has no serious accessibility violations (4.0s)
+  ok   2 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /markets has no serious accessibility violations (5.0s)
+  ok   3 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › / has no serious accessibility violations (5.3s)
+  ok   1 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener has no serious accessibility violations (6.3s)
+  ok   7 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio has no serious accessibility violations (2.7s)
+  ok   6 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /watchlist has no serious accessibility violations (3.0s)
+  ok   5 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener?tab=discover has no serious accessibility violations (4.3s)
+  ok   8 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=exposure has no serious accessibility violations (2.6s)
+  ok   9 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=risk has no serious accessibility violations (2.6s)
+  ok  10 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=correlation has no serious accessibility violations (2.6s)
+  ok  11 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /calendar has no serious accessibility violations (2.7s)
+  ok  12 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /alerts has no serious accessibility violations (2.5s)
+  ok  13 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /notes has no serious accessibility violations (2.3s)
+  ok  15 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.7s)
+  ok  16 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.7s)
+  ok  14 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL has no serious accessibility violations (3.6s)
+  ok  17 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.7s)
+  ok  18 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.7s)
+  ok  19 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.8s)
+  ok  20 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY has no serious accessibility violations (3.1s)
+  ok  21 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.6s)
+  ok  22 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/VFIAX has no serious accessibility violations (2.8s)
+  ok  23 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%5EGSPC has no serious accessibility violations (2.8s)
+  ok  24 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/BTC-USD has no serious accessibility violations (2.9s)
+  ok  25 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/EURUSD%3DX has no serious accessibility violations (3.0s)
+  ok  26 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/GC%3DF has no serious accessibility violations (2.9s)
+  ok  28 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/ZZZZ has no serious accessibility violations (2.3s)
+  ok  27 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/0700.HK has no serious accessibility violations (3.0s)
+  ok  29 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%24%24%24 has no serious accessibility violations (2.3s)
+  ok  30 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%E0%A4%A has no serious accessibility violations (2.2s)
+  ok  33 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /data has no serious accessibility violations (2.4s)
+  ok  31 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /lab has no serious accessibility violations (3.3s)
+  ok  32 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /long-term has no serious accessibility violations (4.1s)
+  ok  34 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /help has no serious accessibility violations (2.8s)
+  ok  35 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /no-such-page has no serious accessibility violations (2.4s)
+  ok  37 [desktop] › e2e\specs\a11y.spec.ts:53:9 › dark theme › the open AI chat drawer has no serious accessibility violations (3.5s)
+  ok  38 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › / has no serious accessibility violations (3.6s)
+  ok  39 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /markets has no serious accessibility violations (3.2s)
+  ok  36 [desktop] › e2e\specs\a11y.spec.ts:35:9 › dark theme › the open command bar has no serious accessibility violations (7.1s)
+  ok  40 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /sector/technology has no serious accessibility violations (2.8s)
+  ok  44 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio has no serious accessibility violations (2.5s)
+  ok  41 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener has no serious accessibility violations (4.7s)
+  ok  42 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener?tab=discover has no serious accessibility violations (4.1s)
+  ok  43 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /watchlist has no serious accessibility violations (3.3s)
+  ok  45 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=exposure has no serious accessibility violations (2.7s)
+  ok  47 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=correlation has no serious accessibility violations (2.7s)
+  ok  46 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=risk has no serious accessibility violations (2.7s)
+  ok  48 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /calendar has no serious accessibility violations (2.8s)
+  ok  50 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /notes has no serious accessibility violations (2.3s)
+  ok  49 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /alerts has no serious accessibility violations (2.4s)
+  ok  52 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.6s)
+  ok  51 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL has no serious accessibility violations (3.5s)
+  ok  54 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.5s)
+  ok  53 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.6s)
+  ok  55 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.5s)
+  ok  56 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.6s)
+  ok  58 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.5s)
+  ok  57 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY has no serious accessibility violations (2.8s)
+  ok  59 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/VFIAX has no serious accessibility violations (3.0s)
+  ok  60 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%5EGSPC has no serious accessibility violations (3.0s)
+  ok  61 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/BTC-USD has no serious accessibility violations (2.9s)
+  ok  62 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/EURUSD%3DX has no serious accessibility violations (2.9s)
+  ok  63 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/GC%3DF has no serious accessibility violations (2.8s)
+  ok  64 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/0700.HK has no serious accessibility violations (3.1s)
+  ok  65 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/ZZZZ has no serious accessibility violations (2.3s)
+  ok  66 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%24%24%24 has no serious accessibility violations (2.2s)
+  ok  67 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%E0%A4%A has no serious accessibility violations (2.3s)
+  ok  68 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /lab has no serious accessibility violations (3.0s)
+  ok  70 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /data has no serious accessibility violations (2.4s)
+  ok  69 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /long-term has no serious accessibility violations (3.9s)
+  ok  71 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /help has no serious accessibility violations (2.8s)
+  ok  72 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /no-such-page has no serious accessibility violations (2.4s)
+  ok  74 [desktop] › e2e\specs\a11y.spec.ts:53:9 › light theme › the open AI chat drawer has no serious accessibility violations (3.7s)
+  ok  73 [desktop] › e2e\specs\a11y.spec.ts:35:9 › light theme › the open command bar has no serious accessibility violations (6.8s)
+  ok  76 [desktop] › e2e\specs\command-bar.spec.ts:78:7 › desktop › a symbol and a function open that quote tab in either order, also by a Chinese name, and COMP opens the comparison (4.9s)
+  ok  75 [desktop] › e2e\specs\command-bar.spec.ts:55:7 › desktop › function codes open their pages (5.8s)
+  ok  77 [desktop] › e2e\specs\command-bar.spec.ts:145:7 › desktop › arrow keys and Enter pick from the symbol search results, and unknown input says so instead of opening anything (3.8s)
+  ok  78 [desktop] › e2e\specs\command-bar.spec.ts:191:5 › ? and a question asks the assistant, which answers in the chat (the bar opens with / or, on phones, its button) (2.0s)
+  ok  79 [desktop] › e2e\specs\lab.spec.ts:28:7 › factor lab › the factor tests list every pre-registered test with its Holm-adjusted p and the verdicts (1.5s)
+  ok  80 [desktop] › e2e\specs\lab.spec.ts:65:7 › factor lab › the track record inks each reading's row, name, return and range only as the evidence rules allow (1.9s)
+  ok  81 [desktop] › e2e\specs\lab.spec.ts:142:7 › factor lab › the risk calibration shows how often the forecast ranges held (1.1s)
+  ok  83 [desktop] › e2e\specs\long-term.spec.ts:23:7 › long-term holding › the findings state the committed numbers and the ranking's status (1.8s)
+  ok  82 [desktop] › e2e\specs\long-term.spec.ts:49:7 › long-term holding › the fund table has a row per holding length for the fund picked (2.2s)
+  ok  85 [desktop] › e2e\specs\long-term.spec.ts:86:7 › long-term holding › a basket link reopens the basket without names the page does not know (1.8s)
+  ok  84 [desktop] › e2e\specs\long-term.spec.ts:61:7 › long-term holding › the constituents filter by fifth, and a name goes into the basket and out again (2.6s)
+  -   88 [desktop] › e2e\specs\navigation.spec.ts:43:7 › navigation › the phone tab bar and the More sheet reach every page
+  ok  86 [desktop] › e2e\specs\long-term.spec.ts:102:7 › factor lab, ML ranking model › the panel states the verdict, every condition of the rule and the primary result (1.6s)
+  ok  90 [desktop] › e2e\specs\navigation.spec.ts:117:7 › navigation › /no-such-page answers 404 and suggests functions whose links open their pages (2.0s)
+  ok  89 [desktop] › e2e\specs\navigation.spec.ts:87:7 › navigation › Back and Forward return to the previous page and quote tab (2.6s)
+  ok  93 [desktop] › e2e\specs\routes.spec.ts:86:5 › every page under app/ has a case in the sweep (390ms)
+  ok  91 [desktop] › e2e\specs\navigation.spec.ts:158:7 › navigation › /help lists every function with its route, and each listed link opens a page (2.8s)
+  ok  94 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › / renders its data without errors (1.4s)
+  ok  95 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /markets renders its data without errors (1.5s)
+  ok  96 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /sector/technology renders its data without errors (1.2s)
+  ok  92 [desktop] › e2e\specs\navigation.spec.ts:188:5 › the keyboard: ? lists the page's own keys, / and Ctrl+K open the command bar, Escape gives the focus back, g and a letter go to a function (3.6s)
+  ok  87 [desktop] › e2e\specs\navigation.spec.ts:19:7 › navigation › the nav rail reaches every page and marks the current one (6.8s)
+  ok  97 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /screener renders its data without errors (1.6s)
+  ok  99 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /watchlist renders its data without errors (1.5s)
+  ok  98 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /screener?tab=discover renders its data without errors (1.5s)
+  ok 100 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio renders its data without errors (1.5s)
+  ok 101 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=exposure renders its data without errors (1.4s)
+  ok 102 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=risk renders its data without errors (1.4s)
+  ok 103 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=correlation renders its data without errors (1.4s)
+  ok 104 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /calendar renders its data without errors (1.6s)
+  ok 105 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /alerts renders its data without errors (1.4s)
+  ok 106 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /notes renders its data without errors (1.3s)
+  ok 108 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=financials renders its data without errors (1.4s)
+  ok 107 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL renders its data without errors (1.8s)
+  ok 109 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=earnings renders its data without errors (1.5s)
+  ok 110 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=analysts renders its data without errors (1.4s)
+  ok 111 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=dividends renders its data without errors (1.4s)
+  ok 112 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=ownership renders its data without errors (1.5s)
+  ok 113 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY renders its data without errors (1.5s)
+  ok 114 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY?tab=dividends renders its data without errors (1.4s)
+  ok 115 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/VFIAX renders its data without errors (1.5s)
+  ok 116 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%5EGSPC renders its data without errors (1.5s)
+  ok 117 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/BTC-USD renders its data without errors (1.5s)
+  ok 118 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/EURUSD%3DX renders its data without errors (1.6s)
+  ok 119 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/GC%3DF renders its data without errors (1.5s)
+  ok 120 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/0700.HK renders its data without errors (1.6s)
+  ok 121 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/ZZZZ renders its data without errors (1.3s)
+  ok 122 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%24%24%24 renders its data without errors (1.4s)
+  ok 123 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%E0%A4%A renders its data without errors (1.2s)
+  ok 124 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /lab renders its data without errors (1.4s)
+  ok 125 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /long-term renders its data without errors (1.5s)
+  ok 126 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /data renders its data without errors (1.3s)
+  ok 130 [desktop] › e2e\specs\routes.spec.ts:121:9 › every API path no page requests › /api/stock/%E0%A4%A answers 400 JSON (373ms)
+  ok 127 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /help renders its data without errors (1.5s)
+  ok 128 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /unlock renders its data without errors (1.4s)
+  ok 129 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /no-such-page renders its data without errors (1.4s)
+  ok 131 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › / has no serious accessibility violations (2.8s)
+  ok 132 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /markets has no serious accessibility violations (3.1s)
+  ok 133 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /sector/technology has no serious accessibility violations (2.8s)
+  ok 134 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener has no serious accessibility violations (4.2s)
+  ok 136 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /watchlist has no serious accessibility violations (2.9s)
+  ok 137 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio has no serious accessibility violations (2.6s)
+  ok 135 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener?tab=discover has no serious accessibility violations (4.0s)
+  ok 138 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=exposure has no serious accessibility violations (2.5s)
+  ok 139 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=risk has no serious accessibility violations (2.6s)
+  ok 140 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=correlation has no serious accessibility violations (2.6s)
+  ok 141 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /calendar has no serious accessibility violations (2.7s)
+  ok 142 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /alerts has no serious accessibility violations (2.4s)
+  ok 143 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /notes has no serious accessibility violations (2.2s)
+  ok 145 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.3s)
+  ok 144 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL has no serious accessibility violations (3.0s)
+  ok 146 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.4s)
+  ok 147 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.5s)
+  ok 148 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.5s)
+  ok 149 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.4s)
+  ok 150 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY has no serious accessibility violations (2.7s)
+  ok 151 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.4s)
+  ok 153 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%5EGSPC has no serious accessibility violations (2.7s)
+  ok 152 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/VFIAX has no serious accessibility violations (2.9s)
+  ok 154 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/BTC-USD has no serious accessibility violations (2.8s)
+  ok 155 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/EURUSD%3DX has no serious accessibility violations (2.8s)
+  ok 156 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/GC%3DF has no serious accessibility violations (2.9s)
+  ok 158 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/ZZZZ has no serious accessibility violations (2.3s)
+  ok 157 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/0700.HK has no serious accessibility violations (3.2s)
+  ok 159 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%24%24%24 has no serious accessibility violations (2.4s)
+  ok 160 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%E0%A4%A has no serious accessibility violations (2.2s)
+  ok 161 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /lab has no serious accessibility violations (3.0s)
+  ok 163 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /data has no serious accessibility violations (2.2s)
+  ok 162 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /long-term has no serious accessibility violations (3.5s)
+  ok 164 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /help has no serious accessibility violations (2.5s)
+  ok 165 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /no-such-page has no serious accessibility violations (2.2s)
+  ok 167 [phone] › e2e\specs\a11y.spec.ts:53:9 › dark theme › the open AI chat drawer has no serious accessibility violations (2.7s)
+  ok 168 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › / has no serious accessibility violations (2.7s)
+  ok 169 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /markets has no serious accessibility violations (2.8s)
+  ok 166 [phone] › e2e\specs\a11y.spec.ts:35:9 › dark theme › the open command bar has no serious accessibility violations (5.1s)
+  ok 170 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /sector/technology has no serious accessibility violations (2.7s)
+  ok 171 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener has no serious accessibility violations (3.7s)
+  ok 173 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /watchlist has no serious accessibility violations (3.0s)
+  ok 174 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio has no serious accessibility violations (2.4s)
+  ok 172 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener?tab=discover has no serious accessibility violations (3.9s)
+  ok 175 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=exposure has no serious accessibility violations (2.5s)
+  ok 176 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=risk has no serious accessibility violations (2.6s)
+  ok 177 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=correlation has no serious accessibility violations (2.5s)
+  ok 178 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /calendar has no serious accessibility violations (2.5s)
+  ok 179 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /alerts has no serious accessibility violations (2.4s)
+  ok 180 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /notes has no serious accessibility violations (2.3s)
+  ok 182 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.6s)
+  ok 181 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL has no serious accessibility violations (3.2s)
+  ok 183 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.4s)
+  ok 184 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.4s)
+  ok 185 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.5s)
+  ok 186 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.5s)
+  ok 187 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY has no serious accessibility violations (2.7s)
+  ok 188 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.3s)
+  ok 189 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/VFIAX has no serious accessibility violations (2.7s)
+  ok 190 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%5EGSPC has no serious accessibility violations (2.7s)
+  ok 191 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/BTC-USD has no serious accessibility violations (2.8s)
+  ok 192 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/EURUSD%3DX has no serious accessibility violations (2.7s)
+  ok 193 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/GC%3DF has no serious accessibility violations (2.8s)
+  ok 194 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/0700.HK has no serious accessibility violations (3.2s)
+  ok 195 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/ZZZZ has no serious accessibility violations (2.4s)
+  ok 196 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%24%24%24 has no serious accessibility violations (2.4s)
+  ok 197 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%E0%A4%A has no serious accessibility violations (2.2s)
+  ok 200 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /data has no serious accessibility violations (2.2s)
+  ok 198 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /lab has no serious accessibility violations (2.9s)
+  ok 199 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /long-term has no serious accessibility violations (3.4s)
+  ok 201 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /help has no serious accessibility violations (2.5s)
+  -  205 [phone] › e2e\specs\command-bar.spec.ts:55:7 › desktop › function codes open their pages
+  ok 202 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /no-such-page has no serious accessibility violations (2.2s)
+  -  206 [phone] › e2e\specs\command-bar.spec.ts:78:7 › desktop › a symbol and a function open that quote tab in either order, also by a Chinese name, and COMP opens the comparison
+  -  208 [phone] › e2e\specs\command-bar.spec.ts:145:7 › desktop › arrow keys and Enter pick from the symbol search results, and unknown input says so instead of opening anything
+  -  209 [phone] › e2e\specs\lab.spec.ts:28:7 › factor lab › the factor tests list every pre-registered test with its Holm-adjusted p and the verdicts
+  -  210 [phone] › e2e\specs\lab.spec.ts:65:7 › factor lab › the track record inks each reading's row, name, return and range only as the evidence rules allow
+  -  211 [phone] › e2e\specs\lab.spec.ts:142:7 › factor lab › the risk calibration shows how often the forecast ranges held
+  ok 204 [phone] › e2e\specs\a11y.spec.ts:53:9 › light theme › the open AI chat drawer has no serious accessibility violations (3.1s)
+  ok 207 [phone] › e2e\specs\command-bar.spec.ts:191:5 › ? and a question asks the assistant, which answers in the chat (the bar opens with / or, on phones, its button) (2.1s)
+  ok 212 [phone] › e2e\specs\long-term.spec.ts:23:7 › long-term holding › the findings state the committed numbers and the ranking's status (1.6s)
+  ok 203 [phone] › e2e\specs\a11y.spec.ts:35:9 › light theme › the open command bar has no serious accessibility violations (5.4s)
+  -  216 [phone] › e2e\specs\long-term.spec.ts:102:7 › factor lab, ML ranking model › the panel states the verdict, every condition of the rule and the primary result
+  ok 213 [phone] › e2e\specs\long-term.spec.ts:49:7 › long-term holding › the fund table has a row per holding length for the fund picked (1.9s)
+  -  217 [phone] › e2e\specs\navigation.spec.ts:19:7 › navigation › the nav rail reaches every page and marks the current one
+  -  219 [phone] › e2e\specs\navigation.spec.ts:87:7 › navigation › Back and Forward return to the previous page and quote tab
+  ok 214 [phone] › e2e\specs\long-term.spec.ts:61:7 › long-term holding › the constituents filter by fifth, and a name goes into the basket and out again (2.2s)
+  -  220 [phone] › e2e\specs\navigation.spec.ts:117:7 › navigation › /no-such-page answers 404 and suggests functions whose links open their pages
+  -  221 [phone] › e2e\specs\navigation.spec.ts:158:7 › navigation › /help lists every function with its route, and each listed link opens a page
+  ok 215 [phone] › e2e\specs\long-term.spec.ts:86:7 › long-term holding › a basket link reopens the basket without names the page does not know (1.6s)
+  -  222 [phone] › e2e\specs\navigation.spec.ts:188:5 › the keyboard: ? lists the page's own keys, / and Ctrl+K open the command bar, Escape gives the focus back, g and a letter go to a function
+  -  223 [phone] › e2e\specs\routes.spec.ts:86:5 › every page under app/ has a case in the sweep
+  ok 224 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › / renders its data without errors (1.6s)
+  ok 225 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /markets renders its data without errors (1.4s)
+  ok 226 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /sector/technology renders its data without errors (1.6s)
+  ok 227 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /screener renders its data without errors (1.3s)
+  ok 228 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /screener?tab=discover renders its data without errors (1.3s)
+  ok 229 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /watchlist renders its data without errors (1.3s)
+  ok 230 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio renders its data without errors (1.1s)
+  ok 231 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=exposure renders its data without errors (1.2s)
+  ok 232 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=risk renders its data without errors (1.1s)
+  ok 218 [phone] › e2e\specs\navigation.spec.ts:43:7 › navigation › the phone tab bar and the More sheet reach every page (5.9s)
+  ok 233 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=correlation renders its data without errors (1.2s)
+  ok 234 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /calendar renders its data without errors (1.4s)
+  ok 235 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /alerts renders its data without errors (1.3s)
+  ok 236 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /notes renders its data without errors (1.3s)
+  ok 237 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL renders its data without errors (1.6s)
+  ok 238 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=financials renders its data without errors (1.3s)
+  ok 239 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=earnings renders its data without errors (1.4s)
+  ok 240 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=analysts renders its data without errors (1.2s)
+  ok 241 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=dividends renders its data without errors (1.4s)
+  ok 242 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=ownership renders its data without errors (1.4s)
+  ok 243 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY renders its data without errors (1.8s)
+  ok 244 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY?tab=dividends renders its data without errors (1.4s)
+  ok 245 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/VFIAX renders its data without errors (1.7s)
+  ok 246 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%5EGSPC renders its data without errors (1.6s)
+  ok 248 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/EURUSD%3DX renders its data without errors (1.6s)
+  ok 247 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/BTC-USD renders its data without errors (1.7s)
+  ok 249 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/GC%3DF renders its data without errors (1.5s)
+  ok 250 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/0700.HK renders its data without errors (1.5s)
+  ok 252 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%24%24%24 renders its data without errors (1.2s)
+  ok 251 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/ZZZZ renders its data without errors (1.3s)
+  ok 253 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%E0%A4%A renders its data without errors (1.3s)
+  ok 254 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /lab renders its data without errors (1.5s)
+  ok 256 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /data renders its data without errors (1.4s)
+  ok 255 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /long-term renders its data without errors (1.5s)
+  -  260 [phone] › e2e\specs\routes.spec.ts:121:9 › every API path no page requests › /api/stock/%E0%A4%A answers 400 JSON
+  ok 257 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /help renders its data without errors (1.3s)
+  ok 258 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /unlock renders its data without errors (1.4s)
+  ok 259 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /no-such-page renders its data without errors (1.2s)
+
+  15 skipped
+  245 passed (3.1m)
+exit 0

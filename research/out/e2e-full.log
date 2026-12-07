@@ -1,0 +1,562 @@
+[WebServer] 
+[WebServer] > invest-app@0.3.0 build
+[WebServer] > next build
+[WebServer] 
+[WebServer] ▲ Next.js 16.4.5 (Turbopack)
+[WebServer] - Environments: .env.local
+[WebServer] ✓ Running next.config.ts took 30ms
+[WebServer] 
+[WebServer]   Creating an optimized production build ...
+[WebServer] ✓ Compiled successfully in 1537ms
+[WebServer]   Running TypeScript ...
+[WebServer]   Finished TypeScript in 3.3s ...
+[WebServer]   Collecting page data using 23 workers ...
+[WebServer]   Generating static pages using 23 workers (0/49) ...
+[WebServer]   Generating static pages using 23 workers (12/49) 
+[WebServer]   Generating static pages using 23 workers (24/49) 
+[WebServer]   Generating static pages using 23 workers (36/49) 
+[WebServer] ✓ Generating static pages using 23 workers (49/49) in 586ms
+[WebServer]   Finalizing page optimization ...
+[WebServer] 
+[WebServer] Route (app)
+[WebServer] ┌ ƒ /
+[WebServer] ├ ƒ /_not-found
+[WebServer] ├ ƒ /alerts
+[WebServer] ├ ƒ /api/ai/analyze
+[WebServer] ├ ƒ /api/ai/chat
+[WebServer] ├ ƒ /api/auth/login
+[WebServer] ├ ƒ /api/auth/logout
+[WebServer] ├ ƒ /api/auth/status
+[WebServer] ├ ƒ /api/calendar
+[WebServer] ├ ƒ /api/discover
+[WebServer] ├ ƒ /api/health
+[WebServer] ├ ƒ /api/history
+[WebServer] ├ ƒ /api/market/board
+[WebServer] ├ ƒ /api/market/overview
+[WebServer] ├ ƒ /api/markets/world
+[WebServer] ├ ƒ /api/news
+[WebServer] ├ ƒ /api/profiles
+[WebServer] ├ ƒ /api/quotes
+[WebServer] ├ ƒ /api/rates/curve
+[WebServer] ├ ƒ /api/screener
+[WebServer] ├ ƒ /api/search
+[WebServer] ├ ƒ /api/sparklines
+[WebServer] ├ ƒ /api/stock/[symbol]
+[WebServer] ├ ƒ /api/stock/[symbol]/analysts
+[WebServer] ├ ƒ /api/stock/[symbol]/chart
+[WebServer] ├ ƒ /api/stock/[symbol]/dividends
+[WebServer] ├ ƒ /api/stock/[symbol]/earnings
+[WebServer] ├ ƒ /api/stock/[symbol]/factors
+[WebServer] ├ ƒ /api/stock/[symbol]/financials
+[WebServer] ├ ƒ /api/stock/[symbol]/implied-move
+[WebServer] ├ ƒ /api/stock/[symbol]/news
+[WebServer] ├ ƒ /api/stock/[symbol]/ownership
+[WebServer] ├ ƒ /api/stock/[symbol]/signal
+[WebServer] ├ ○ /apple-icon
+[WebServer] ├ ƒ /calendar
+[WebServer] ├ ƒ /data
+[WebServer] ├ ƒ /help
+[WebServer] ├ ○ /icon.svg
+[WebServer] ├ ƒ /lab
+[WebServer] ├ ƒ /long-term
+[WebServer] ├ ○ /manifest.webmanifest
+[WebServer] ├ ƒ /markets
+[WebServer] ├ ƒ /notes
+[WebServer] ├ ○ /opengraph-image
+[WebServer] ├ ƒ /portfolio
+[WebServer] ├ ƒ /screener
+[WebServer] ├ ƒ /sector/[key]
+[WebServer] ├ ƒ /stock/[symbol]
+[WebServer] ├ ƒ /unlock
+[WebServer] └ ƒ /watchlist
+[WebServer] 
+[WebServer] 
+[WebServer] ƒ Proxy (Middleware)
+[WebServer] 
+[WebServer] ○  (Static)   prerendered as static content
+[WebServer] ƒ  (Dynamic)  server-rendered on demand
+[WebServer] 
+[WebServer] ▲ Next.js 16.4.5
+[WebServer] - Local:         http://127.0.0.1:3100
+[WebServer] - Network:       http://127.0.0.1:3100
+[WebServer] ✓ Ready in 232ms
+[WebServer] ✓ Running next.config.ts took 36ms
+[WebServer] {"ts":"2026-11-07T15:00:00.552Z","level":"warn","event":"config.issue","key":"MARKET_DATA_SOURCE","message":"MARKET_DATA_SOURCE=fixtures serves synthetic market data for tests, not real prices; unset it for a real deployment."}
+
+Running 464 tests using 4 workers
+
+[WebServer] ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3100". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+  ok   4 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /sector/technology has no serious accessibility violations (4.2s)
+  ok   2 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /markets has no serious accessibility violations (4.2s)
+  ok   1 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › / has no serious accessibility violations (5.3s)
+  ok   3 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener has no serious accessibility violations (6.0s)
+  ok   6 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /watchlist has no serious accessibility violations (2.9s)
+  ok   7 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio has no serious accessibility violations (2.3s)
+  ok   5 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener?tab=discover has no serious accessibility violations (3.8s)
+  ok   8 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=exposure has no serious accessibility violations (2.3s)
+  ok   9 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=risk has no serious accessibility violations (2.3s)
+  ok  10 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=correlation has no serious accessibility violations (2.3s)
+  ok  11 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /calendar has no serious accessibility violations (2.5s)
+  ok  12 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /alerts has no serious accessibility violations (2.3s)
+  ok  13 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /notes has no serious accessibility violations (2.3s)
+  ok  14 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL has no serious accessibility violations (3.2s)
+  ok  15 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.7s)
+  ok  16 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.7s)
+  ok  17 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.6s)
+  ok  18 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.6s)
+  ok  19 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.7s)
+  ok  20 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY has no serious accessibility violations (3.0s)
+  ok  21 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.5s)
+  ok  22 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/VFIAX has no serious accessibility violations (3.0s)
+  ok  23 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%5EGSPC has no serious accessibility violations (2.7s)
+  ok  24 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/BTC-USD has no serious accessibility violations (2.7s)
+  ok  25 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/EURUSD%3DX has no serious accessibility violations (2.9s)
+  ok  28 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/ZZZZ has no serious accessibility violations (2.3s)
+  ok  26 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/GC%3DF has no serious accessibility violations (3.0s)
+  ok  27 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/0700.HK has no serious accessibility violations (3.2s)
+  ok  29 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%24%24%24 has no serious accessibility violations (2.3s)
+  ok  30 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%E0%A4%A has no serious accessibility violations (2.3s)
+  ok  33 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /data has no serious accessibility violations (2.5s)
+  ok  31 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /lab has no serious accessibility violations (3.3s)
+  ok  32 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /long-term has no serious accessibility violations (3.8s)
+  ok  34 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /help has no serious accessibility violations (2.8s)
+  ok  35 [desktop] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /no-such-page has no serious accessibility violations (2.2s)
+  ok  37 [desktop] › e2e\specs\a11y.spec.ts:53:9 › dark theme › the open AI chat drawer has no serious accessibility violations (3.2s)
+  ok  39 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /markets has no serious accessibility violations (3.0s)
+  ok  38 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › / has no serious accessibility violations (3.2s)
+  ok  36 [desktop] › e2e\specs\a11y.spec.ts:35:9 › dark theme › the open command bar has no serious accessibility violations (6.6s)
+  ok  40 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /sector/technology has no serious accessibility violations (2.6s)
+  ok  42 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener?tab=discover has no serious accessibility violations (3.9s)
+  ok  44 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio has no serious accessibility violations (2.4s)
+  ok  41 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener has no serious accessibility violations (4.5s)
+  ok  43 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /watchlist has no serious accessibility violations (3.1s)
+  ok  45 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=exposure has no serious accessibility violations (2.3s)
+  ok  46 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=risk has no serious accessibility violations (2.4s)
+  ok  47 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=correlation has no serious accessibility violations (2.3s)
+  ok  48 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /calendar has no serious accessibility violations (2.6s)
+  ok  49 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /alerts has no serious accessibility violations (2.2s)
+  ok  50 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /notes has no serious accessibility violations (2.2s)
+  ok  52 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.5s)
+  ok  51 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL has no serious accessibility violations (3.2s)
+  ok  53 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.5s)
+  ok  54 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.6s)
+  ok  55 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.6s)
+  ok  56 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.5s)
+  ok  58 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.5s)
+  ok  57 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY has no serious accessibility violations (2.8s)
+  ok  59 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/VFIAX has no serious accessibility violations (2.7s)
+  ok  60 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%5EGSPC has no serious accessibility violations (2.8s)
+  ok  62 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/EURUSD%3DX has no serious accessibility violations (2.8s)
+  ok  61 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/BTC-USD has no serious accessibility violations (2.8s)
+  ok  63 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/GC%3DF has no serious accessibility violations (2.7s)
+  ok  64 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/0700.HK has no serious accessibility violations (3.1s)
+  ok  66 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%24%24%24 has no serious accessibility violations (2.1s)
+  ok  65 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/ZZZZ has no serious accessibility violations (2.2s)
+  ok  67 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%E0%A4%A has no serious accessibility violations (2.2s)
+  ok  70 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /data has no serious accessibility violations (2.5s)
+  ok  68 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /lab has no serious accessibility violations (2.9s)
+  ok  69 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /long-term has no serious accessibility violations (3.7s)
+  ok  71 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /help has no serious accessibility violations (2.6s)
+  ok  72 [desktop] › e2e\specs\a11y.spec.ts:23:11 › light theme › /no-such-page has no serious accessibility violations (2.3s)
+  ok  75 [desktop] › e2e\specs\ai-chat.spec.ts:60:7 › opening the assistant › from the navigation it is about the market; from a quote page about that symbol (2.9s)
+  ok  74 [desktop] › e2e\specs\a11y.spec.ts:53:9 › light theme › the open AI chat drawer has no serious accessibility violations (3.5s)
+[WebServer] {"ts":"2026-11-07T15:00:59.549Z","level":"error","event":"ai.request_failed","model":"deepseek-chat","status":null,"type":"Error","message":"The mock model failed in the middle of the answer."}
+[WebServer] {"ts":"2026-11-07T15:00:59.716Z","level":"error","event":"ai.request_failed","model":"deepseek-chat","status":null,"type":"Error","message":"The mock model failed in the middle of the answer."}
+  ok  77 [desktop] › e2e\specs\ai-chat.spec.ts:132:7 › answers › a suggested question sends its text, Copy puts the answer on the clipboard, Retry asks a failed question again (2.0s)
+  ok  76 [desktop] › e2e\specs\ai-chat.spec.ts:90:7 › positions › “Include my positions” is on by default, says where they go, and decides what the request carries (4.0s)
+  ok  78 [desktop] › e2e\specs\ai-chat.spec.ts:183:7 › the chat footer › stays within reach while the Copy toast shows (2.0s)
+  ok  73 [desktop] › e2e\specs\a11y.spec.ts:35:9 › light theme › the open command bar has no serious accessibility violations (6.8s)
+  ok  80 [desktop] › e2e\specs\ai-chat.spec.ts:269:7 › from the command bar › a question after ? opens the assistant with it (1.7s)
+  ok  82 [desktop] › e2e\specs\ai.spec.ts:44:7 › AI research note › says so when the model stops at its length limit (1.9s)
+  ok  79 [desktop] › e2e\specs\ai-chat.spec.ts:209:7 › saved conversations › are kept up to the documented number and reopen from the history (2.6s)
+[WebServer] {"ts":"2026-11-07T15:01:03.080Z","level":"error","event":"ai.request_failed","model":"deepseek-chat","status":null,"type":"Error","message":"The mock model failed in the middle of the answer."}
+  ok  83 [desktop] › e2e\specs\ai.spec.ts:52:7 › AI research note › keeps the partial text and offers Retry when the stream fails (1.7s)
+[WebServer] {"ts":"2026-11-07T15:01:03.795Z","level":"error","event":"ai.request_failed","model":"deepseek-chat","status":401,"type":"Error","message":"401 Authentication Fails, Your api key is invalid"}
+  ok  84 [desktop] › e2e\specs\ai.spec.ts:62:7 › AI research note › explains a rejected API key (1.5s)
+  ok  81 [desktop] › e2e\specs\ai.spec.ts:29:7 › AI research note › streams a note for the open stock, and a new one on Regenerate (3.6s)
+  ok  87 [desktop] › e2e\specs\ai.spec.ts:99:7 › signed out › the note API refuses a request without a session (289ms)
+  ok  86 [desktop] › e2e\specs\ai.spec.ts:92:7 › signed out › the note panel offers to unlock AI instead of generating (1.4s)
+  -   90 [desktop] › e2e\specs\alerts.spec.ts:338:7 › on a phone › the toasts of a saved alert leave the editor's buttons clear
+  ok  91 [desktop] › e2e\specs\alerts.spec.ts:381:7 › while away › a price level crossed while no tab was open is reported from daily bars when the app opens (1.1s)
+  ok  85 [desktop] › e2e\specs\ai.spec.ts:70:7 › AI research note › stops a note that is still streaming, up to the model (3.7s)
+  ok  89 [desktop] › e2e\specs\alerts.spec.ts:243:7 › managing rules › pause, edit and delete with Undo; rules, triggers and their state survive a reload (2.4s)
+  ok  92 [desktop] › e2e\specs\alerts.spec.ts:424:7 › notification permission › is never asked for on page load; the opt-in on /alerts asks once (1.8s)
+  ok  94 [desktop] › e2e\specs\calendar.spec.ts:169:7 › events calendar › lists the next macro releases on file beside the agenda (1.3s)
+  ok  93 [desktop] › e2e\specs\calendar.spec.ts:109:7 › events calendar › shows the watchlist's reports and AAPL's ex-dividend cash on the sessions the fixture schedules (1.7s)
+  ok  96 [desktop] › e2e\specs\calendar.spec.ts:256:7 › events calendar › the week ahead on the overview lists the same week as the calendar (1.7s)
+  ok  95 [desktop] › e2e\specs\calendar.spec.ts:184:7 › events calendar › the group chips show the groups they name, and the choice stays for the next visit (3.3s)
+  ok  97 [desktop] › e2e\specs\chart.spec.ts:69:7 › chart ranges › each range shows the low, high and last of its bars in the chart's summary (3.3s)
+  -  100 [desktop] › e2e\specs\chart.spec.ts:180:7 › comparisons › on a phone the comparison search keeps its suggestions on screen and adds the one tapped
+  ok  98 [desktop] › e2e\specs\chart.spec.ts:104:7 › chart ranges › extended hours on 1D add the pre-market and after-hours bars, ending at the after-hours trade (2.0s)
+  ok  88 [desktop] › e2e\specs\alerts.spec.ts:109:7 › rules of every kind › the editor creates each kind; the rules the quotes meet trigger, the others keep watching (8.8s)
+  ok 102 [desktop] › e2e\specs\chart.spec.ts:273:7 › markers and levels › the marker key names the dividends, splits and earnings among each range's bars (2.2s)
+  ok 103 [desktop] › e2e\specs\chart.spec.ts:305:7 › markers and levels › names the investor's cost, target and stop when they lie beyond the prices in view (1.8s)
+  ok 101 [desktop] › e2e\specs\chart.spec.ts:219:7 › studies › the studies menu toggles indicators, and they and the range persist in this browser (3.6s)
+  ok 104 [desktop] › e2e\specs\chart.spec.ts:330:7 › markers and levels › tells assistive technology where the cost, target and stop lines drawn on the chart are (1.6s)
+  ok  99 [desktop] › e2e\specs\chart.spec.ts:133:7 › comparisons › adds up to three symbols, refuses a fourth, removes one and keeps the list across a reload (4.9s)
+  ok 108 [desktop] › e2e\specs\command-bar.spec.ts:191:5 › ? and a question asks the assistant, which answers in the chat (the bar opens with / or, on phones, its button) (1.7s)
+  ok 107 [desktop] › e2e\specs\command-bar.spec.ts:145:7 › desktop › arrow keys and Enter pick from the symbol search results, and unknown input says so instead of opening anything (3.4s)
+  ok 106 [desktop] › e2e\specs\command-bar.spec.ts:78:7 › desktop › a symbol and a function open that quote tab in either order, also by a Chinese name, and COMP opens the comparison (4.1s)
+  ok 109 [desktop] › e2e\specs\data.spec.ts:98:7 › backup and restore › exports a backup with the watchlist, positions, notes and display settings in the stores' formats (1.8s)
+  ok 105 [desktop] › e2e\specs\command-bar.spec.ts:55:7 › desktop › function codes open their pages (5.5s)
+  ok 110 [desktop] › e2e\specs\data.spec.ts:138:7 › backup and restore › clears all data after its confirmation and brings it back from the exported backup (2.3s)
+  ok 111 [desktop] › e2e\specs\data.spec.ts:195:7 › backup and restore › merges a backup made elsewhere as its preview says, and Undo takes the restore back (1.9s)
+  ok 112 [desktop] › e2e\specs\data.spec.ts:238:7 › backup and restore › replaces this browser's data with a backup made elsewhere after its confirmation, as its preview says (1.8s)
+  ok 113 [desktop] › e2e\specs\data.spec.ts:267:7 › backup and restore › refuses a malformed or a damaged backup file and changes nothing (1.7s)
+  ok 117 [desktop] › e2e\specs\data.spec.ts:405:7 › CSV export › exports the positions and the watchlist as CSV files that match the holdings and their quotes (1.5s)
+  ok 115 [desktop] › e2e\specs\data.spec.ts:332:7 › importing positions › imports a broker's CSV export with Chinese headers through the review (2.6s)
+  ok 116 [desktop] › e2e\specs\data.spec.ts:368:7 › importing positions › imports pasted positions, replacing the old ones after a confirmation, and Undo brings them back (2.6s)
+  ok 114 [desktop] › e2e\specs\data.spec.ts:290:7 › importing positions › imports a broker's CSV export with English headers through the review (2.7s)
+  ok 118 [desktop] › e2e\specs\lab.spec.ts:28:7 › factor lab › the factor tests list every pre-registered test with its Holm-adjusted p and the verdicts (1.3s)
+  ok 120 [desktop] › e2e\specs\lab.spec.ts:142:7 › factor lab › the risk calibration shows how often the forecast ranges held (1.5s)
+  ok 119 [desktop] › e2e\specs\lab.spec.ts:65:7 › factor lab › the track record inks each reading's row, name, return and range only as the evidence rules allow (1.6s)
+  ok 121 [desktop] › e2e\specs\long-term.spec.ts:23:7 › long-term holding › the findings state the committed numbers and the ranking's status (1.6s)
+  ok 122 [desktop] › e2e\specs\long-term.spec.ts:49:7 › long-term holding › the fund table has a row per holding length for the fund picked (1.6s)
+  ok 124 [desktop] › e2e\specs\long-term.spec.ts:86:7 › long-term holding › a basket link reopens the basket without names the page does not know (1.6s)
+  ok 125 [desktop] › e2e\specs\long-term.spec.ts:102:7 › factor lab, ML ranking model › the panel states the verdict, every condition of the rule and the primary result (1.5s)
+  -  128 [desktop] › e2e\specs\navigation.spec.ts:43:7 › navigation › the phone tab bar and the More sheet reach every page
+  ok 123 [desktop] › e2e\specs\long-term.spec.ts:61:7 › long-term holding › the constituents filter by fifth, and a name goes into the basket and out again (2.4s)
+  ok 126 [desktop] › e2e\specs\markets.spec.ts:87:5 › every region lists its instruments on the pinned clock, and the Treasury spreads are the differences of the plotted points (1.5s)
+  ok 130 [desktop] › e2e\specs\navigation.spec.ts:117:7 › navigation › /no-such-page answers 404 and suggests functions whose links open their pages (1.5s)
+  ok 129 [desktop] › e2e\specs\navigation.spec.ts:87:7 › navigation › Back and Forward return to the previous page and quote tab (2.0s)
+  ok 131 [desktop] › e2e\specs\navigation.spec.ts:158:7 › navigation › /help lists every function with its route, and each listed link opens a page (2.4s)
+  ok 132 [desktop] › e2e\specs\navigation.spec.ts:188:5 › the keyboard: ? lists the page's own keys, / and Ctrl+K open the command bar, Escape gives the focus back, g and a letter go to a function (3.2s)
+  ok 127 [desktop] › e2e\specs\navigation.spec.ts:19:7 › navigation › the nav rail reaches every page and marks the current one (5.6s)
+  ok 133 [desktop] › e2e\specs\notes.spec.ts:58:7 › writing a thesis › a thesis started from /notes keeps every field in the store's format, across a reload (3.7s)
+  ok 134 [desktop] › e2e\specs\notes.spec.ts:145:7 › writing a thesis › on a quote page, N goes to the notes panel, and a thesis typed there is saved and listed (2.8s)
+  ok 136 [desktop] › e2e\specs\notes.spec.ts:260:7 › the notes list › puts overdue reviews first, filters by tag and measures levels from the last price (1.9s)
+  ok 137 [desktop] › e2e\specs\overview.spec.ts:62:5 › My day values the positions at the page's quotes, beside the week ahead, the markets board and breadth (1.8s)
+  ok 138 [desktop] › e2e\specs\overview.spec.ts:197:5 › the movers switch between the US market and the large caps, and the choice survives a reload (2.2s)
+  ok 135 [desktop] › e2e\specs\notes.spec.ts:171:7 › one note over time › the sample AAPL note shows on its quote page; entries, edits, deletions and Undo are stored (3.9s)
+  ok 140 [desktop] › e2e\specs\portfolio.spec.ts:78:7 › positions › the positions panel values each holding at its quote, with totals and weights that add up (1.6s)
+  ok 141 [desktop] › e2e\specs\portfolio.spec.ts:147:7 › portfolio page › the figures follow from the quotes, the positions and a year of their prices (1.4s)
+  ok 139 [desktop] › e2e\specs\overview.spec.ts:318:5 › the heatmap: a treemap with one tab stop, arrow keys, Enter and hover cards, or on phones a list of sectors that open (3.1s)
+  ok 143 [desktop] › e2e\specs\portfolio.spec.ts:241:7 › portfolio page › exposure by sector, asset class and currency adds up to 100%, with every holding in its bucket (1.3s)
+  ok 144 [desktop] › e2e\specs\portfolio.spec.ts:305:7 › portfolio page › the risk tab shows each holding's weight, share of risk, beta and volatility over a year of prices (1.4s)
+  ok 142 [desktop] › e2e\specs\portfolio.spec.ts:191:7 › portfolio page › the benchmark switch compares today's holdings with SPY or QQQ over the chosen range (2.4s)
+  ok 147 [desktop] › e2e\specs\portfolio.spec.ts:426:7 › portfolio page › counts a single position in the singular (1.2s)
+  ok 146 [desktop] › e2e\specs\portfolio.spec.ts:398:7 › portfolio page › an empty portfolio offers to add a position, and the first one fills the page (1.6s)
+  ok 145 [desktop] › e2e\specs\portfolio.spec.ts:348:7 › portfolio page › the analytics tabs live in the address, and the correlation matrix is symmetric over the held symbols (1.9s)
+  ok 148 [desktop] › e2e\specs\position-editor.spec.ts:32:7 › position editor › adds shares at a price from the positions table: the weighted average cost in the form, the table and storage (2.0s)
+  -  152 [desktop] › e2e\specs\position-editor.spec.ts:196:7 › position editor › opens as a sheet on a phone and saves a new position
+  ok 150 [desktop] › e2e\specs\position-editor.spec.ts:122:7 › position editor › refuses zero, negative and non-numeric shares and a zero cost without saving; Escape returns focus to the opener (2.4s)
+  ok 149 [desktop] › e2e\specs\position-editor.spec.ts:77:7 › position editor › reduces from the quote header with the realized P&L, then removes the position and undoes it (2.6s)
+  ok 151 [desktop] › e2e\specs\position-editor.spec.ts:157:7 › position editor › refuses a price of zero or one that is not a number, and selling more shares than are held, without saving (2.5s)
+  ok 153 [desktop] › e2e\specs\quote.spec.ts:83:7 › quote header › shows the quote's price, change, after-hours trade, events and the investor's position (1.6s)
+  ok 155 [desktop] › e2e\specs\quote.spec.ts:218:7 › quote tabs › a deep link opens its tab, scrolled into view, and Back returns to it from the overview (1.7s)
+  ok 156 [desktop] › e2e\specs\quote.spec.ts:238:7 › quote tabs › a fund has only the overview and dividends tabs, and neither earnings nor analyst panels (1.6s)
+  ok 157 [desktop] › e2e\specs\quote.spec.ts:317:9 › other quote types › ^GSPC (an index) shows its own header and chart, in line with its routes (1.6s)
+  ok 154 [desktop] › e2e\specs\quote.spec.ts:130:7 › quote tabs › each tab updates ?tab=, becomes current and shows its panel with a figure from its route; Back steps back (2.6s)
+  ok 159 [desktop] › e2e\specs\quote.spec.ts:317:9 › other quote types › EURUSD=X (a currency pair) shows its own header and chart, in line with its routes (1.5s)
+  ok 162 [desktop] › e2e\specs\routes.spec.ts:86:5 › every page under app/ has a case in the sweep (207ms)
+  ok 160 [desktop] › e2e\specs\quote.spec.ts:317:9 › other quote types › GC=F (a future) shows its own header and chart, in line with its routes (1.6s)
+  ok 158 [desktop] › e2e\specs\quote.spec.ts:317:9 › other quote types › BTC-USD (a crypto pair) shows its own header and chart, in line with its routes (2.2s)
+  ok 161 [desktop] › e2e\specs\quote.spec.ts:317:9 › other quote types › 0700.HK (a Hong Kong listing) shows its own header and chart, in line with its routes (1.6s)
+  ok 163 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › / renders its data without errors (1.2s)
+  ok 164 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /markets renders its data without errors (1.4s)
+  ok 165 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /sector/technology renders its data without errors (1.3s)
+  ok 166 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /screener renders its data without errors (1.5s)
+  ok 167 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /screener?tab=discover renders its data without errors (1.4s)
+  ok 169 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio renders its data without errors (1.4s)
+  ok 168 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /watchlist renders its data without errors (1.6s)
+  ok 170 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=exposure renders its data without errors (1.4s)
+  ok 171 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=risk renders its data without errors (1.3s)
+  ok 172 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=correlation renders its data without errors (1.3s)
+  ok 173 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /calendar renders its data without errors (1.4s)
+  ok 174 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /alerts renders its data without errors (1.3s)
+  ok 175 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /notes renders its data without errors (1.2s)
+  ok 176 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL renders its data without errors (1.5s)
+  ok 177 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=financials renders its data without errors (1.4s)
+  ok 178 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=earnings renders its data without errors (1.5s)
+  ok 179 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=analysts renders its data without errors (1.4s)
+  ok 180 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=dividends renders its data without errors (1.3s)
+  ok 181 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=ownership renders its data without errors (1.4s)
+  ok 182 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY renders its data without errors (1.6s)
+  ok 183 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY?tab=dividends renders its data without errors (1.4s)
+  ok 184 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/VFIAX renders its data without errors (1.5s)
+  ok 185 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%5EGSPC renders its data without errors (1.6s)
+  ok 186 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/BTC-USD renders its data without errors (1.4s)
+  ok 187 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/EURUSD%3DX renders its data without errors (1.6s)
+  ok 188 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/GC%3DF renders its data without errors (1.5s)
+  ok 190 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/ZZZZ renders its data without errors (1.3s)
+  ok 189 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/0700.HK renders its data without errors (1.5s)
+  ok 191 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%24%24%24 renders its data without errors (1.3s)
+  ok 192 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%E0%A4%A renders its data without errors (1.2s)
+  ok 193 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /lab renders its data without errors (1.4s)
+  ok 194 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /long-term renders its data without errors (1.4s)
+  ok 195 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /data renders its data without errors (1.2s)
+  ok 199 [desktop] › e2e\specs\routes.spec.ts:121:9 › every API path no page requests › /api/stock/%E0%A4%A answers 400 JSON (371ms)
+  ok 196 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /help renders its data without errors (1.3s)
+  ok 198 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /no-such-page renders its data without errors (1.3s)
+  ok 197 [desktop] › e2e\specs\routes.spec.ts:97:9 › every page › /unlock renders its data without errors (1.4s)
+  ok 200 [desktop] › e2e\specs\screener.spec.ts:176:7 › screener › filters narrow the results to the rows that pass all of them (2.6s)
+  ok 203 [desktop] › e2e\specs\screener.spec.ts:248:7 › screener › the ETF universe lists the funds by net assets, with the presets that apply to funds (2.7s)
+  ok 201 [desktop] › e2e\specs\screener.spec.ts:220:7 › screener › each preset keeps the stocks its hint describes, with its columns and order (3.6s)
+  ok 202 [desktop] › e2e\specs\screener.spec.ts:238:7 › screener › each column set shows its columns (3.0s)
+  ok 205 [desktop] › e2e\specs\screener.spec.ts:285:7 › screener › a 1440px screen fits the ETF overview beside the filter rail (1.4s)
+  ok 204 [desktop] › e2e\specs\screener.spec.ts:274:7 › screener › each ETF column set shows the fund columns (2.7s)
+  ok 208 [desktop] › e2e\specs\screener.spec.ts:373:7 › screener › the CSV export holds the rows the table shows, in its order (1.6s)
+  ok 206 [desktop] › e2e\specs\screener.spec.ts:293:7 › screener › a column head sorts the rows by its values, then the other way, then back (2.9s)
+  ok 207 [desktop] › e2e\specs\screener.spec.ts:328:7 › screener › a copied link reopens the same screen in a fresh page (2.9s)
+  -  211 [desktop] › e2e\specs\screener.spec.ts:484:7 › screener › on a phone the filter sheet narrows the results
+  ok 210 [desktop] › e2e\specs\screener.spec.ts:467:7 › screener › the watch star adds a row's symbol to the watchlist and takes it out again (1.9s)
+  ok 209 [desktop] › e2e\specs\screener.spec.ts:405:7 › screener › saved screens stay in this browser: save, reload, reopen, update and delete (3.2s)
+  ok 214 [desktop] › e2e\specs\settings.spec.ts:84:7 › language › Chinese switches the interface and <html lang>, also in the server's document (2.1s)
+  ok 213 [desktop] › e2e\specs\settings.spec.ts:45:7 › theme › dark, light and system are rendered by the server and kept in the cookie; system follows the browser (3.8s)
+  ok 212 [desktop] › e2e\specs\screener.spec.ts:515:7 › discover › every list shows its rows with their count, all above the market-cap floor it states (4.3s)
+  ok 217 [desktop] › e2e\specs\smoke.spec.ts:19:7 › fixture data › the server reports the fixture data source (347ms)
+  ok 218 [desktop] › e2e\specs\smoke.spec.ts:25:7 › fixture data › the browser and the server share the pinned clock (544ms)
+  ok 215 [desktop] › e2e\specs\settings.spec.ts:113:7 › price colors › green up, red up and color-blind color an up and a down change, from the server's first paint (3.7s)
+  ok 219 [desktop] › e2e\specs\smoke.spec.ts:34:7 › fixture data › the overview renders the sector heatmap from fixture data (1.4s)
+  ok 216 [desktop] › e2e\specs\settings.spec.ts:157:7 › density › compact lowers the row height of data tables, from the server's first paint (2.2s)
+  ok 220 [desktop] › e2e\specs\smoke.spec.ts:56:7 › fixture data › the status bar says the data is fixture data (1.5s)
+  ok 221 [desktop] › e2e\specs\smoke.spec.ts:65:7 › quote page › shows a price and a chart for AAPL (1.6s)
+  ok 223 [desktop] › e2e\specs\smoke.spec.ts:80:7 › quote page › shows the not-found view for an unknown symbol (1.4s)
+  ok 222 [desktop] › e2e\specs\smoke.spec.ts:73:7 › quote page › shows Friday's after-hours trade on the pinned Saturday (1.7s)
+  ok 224 [desktop] › e2e\specs\smoke.spec.ts:92:9 › quote page › answers 404 for a symbol that cannot exist, with the not-found page titled in en (1.4s)
+  ok 225 [desktop] › e2e\specs\smoke.spec.ts:92:9 › quote page › answers 404 for a symbol that cannot exist, with the not-found page titled in zh (1.2s)
+  ok 227 [desktop] › e2e\specs\watchlist.spec.ts:109:7 › adding symbols › flags a stored symbol the data source does not know and removes it from the notice (1.5s)
+  ok 228 [desktop] › e2e\specs\watchlist.spec.ts:125:7 › adding symbols › refuses an unknown symbol typed in the add form (1.4s)
+  ok 226 [desktop] › e2e\specs\watchlist.spec.ts:73:7 › adding symbols › adds a symbol with its quote, ignores one already listed and keeps the list after a reload (2.5s)
+  ok 229 [desktop] › e2e\specs\watchlist.spec.ts:141:7 › editing the list › removes a symbol, and Undo puts it back in its place (2.5s)
+  ok 231 [desktop] › e2e\specs\watchlist.spec.ts:205:7 › editing the list › sorts by a column as a view, leaving the stored order alone (1.9s)
+  ok 232 [desktop] › e2e\specs\watchlist.spec.ts:244:7 › panels beside the list › upcoming events and allocation follow the watchlist and the positions (1.4s)
+  ok 230 [desktop] › e2e\specs\watchlist.spec.ts:165:7 › editing the list › reorders the list with the row's own controls and keeps the order after a reload (2.5s)
+  ok 233 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › / has no serious accessibility violations (2.9s)
+  ok 235 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /sector/technology has no serious accessibility violations (2.5s)
+  ok 234 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /markets has no serious accessibility violations (2.9s)
+  ok 236 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener has no serious accessibility violations (3.9s)
+  ok 238 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /watchlist has no serious accessibility violations (2.6s)
+  ok 239 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio has no serious accessibility violations (2.4s)
+  ok 237 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /screener?tab=discover has no serious accessibility violations (3.6s)
+  ok 240 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=exposure has no serious accessibility violations (2.5s)
+  ok 241 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=risk has no serious accessibility violations (2.4s)
+  ok 242 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /portfolio?tab=correlation has no serious accessibility violations (2.4s)
+  ok 243 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /calendar has no serious accessibility violations (2.6s)
+  ok 244 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /alerts has no serious accessibility violations (2.2s)
+  ok 245 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /notes has no serious accessibility violations (2.1s)
+  ok 247 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.3s)
+  ok 246 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL has no serious accessibility violations (2.9s)
+  ok 248 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.2s)
+  ok 249 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.6s)
+  ok 250 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.3s)
+  ok 251 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.6s)
+  ok 252 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY has no serious accessibility violations (2.6s)
+  ok 253 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.3s)
+  ok 254 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/VFIAX has no serious accessibility violations (2.6s)
+  ok 255 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%5EGSPC has no serious accessibility violations (2.5s)
+  ok 256 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/BTC-USD has no serious accessibility violations (2.5s)
+  ok 257 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/EURUSD%3DX has no serious accessibility violations (2.6s)
+  ok 258 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/GC%3DF has no serious accessibility violations (2.6s)
+  ok 260 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/ZZZZ has no serious accessibility violations (2.1s)
+  ok 259 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/0700.HK has no serious accessibility violations (2.8s)
+  ok 261 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%24%24%24 has no serious accessibility violations (2.1s)
+  ok 262 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /stock/%E0%A4%A has no serious accessibility violations (2.1s)
+  ok 263 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /lab has no serious accessibility violations (2.7s)
+  ok 265 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /data has no serious accessibility violations (2.1s)
+  ok 264 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /long-term has no serious accessibility violations (3.3s)
+  ok 266 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /help has no serious accessibility violations (2.3s)
+  ok 267 [phone] › e2e\specs\a11y.spec.ts:23:11 › dark theme › /no-such-page has no serious accessibility violations (2.0s)
+  ok 269 [phone] › e2e\specs\a11y.spec.ts:53:9 › dark theme › the open AI chat drawer has no serious accessibility violations (2.6s)
+  ok 270 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › / has no serious accessibility violations (2.6s)
+  ok 271 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /markets has no serious accessibility violations (2.6s)
+  ok 268 [phone] › e2e\specs\a11y.spec.ts:35:9 › dark theme › the open command bar has no serious accessibility violations (4.8s)
+  ok 272 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /sector/technology has no serious accessibility violations (2.4s)
+  ok 273 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener has no serious accessibility violations (3.7s)
+  ok 275 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /watchlist has no serious accessibility violations (2.6s)
+  ok 276 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio has no serious accessibility violations (2.4s)
+  ok 274 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /screener?tab=discover has no serious accessibility violations (3.7s)
+  ok 277 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=exposure has no serious accessibility violations (2.4s)
+  ok 278 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=risk has no serious accessibility violations (2.5s)
+  ok 279 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /portfolio?tab=correlation has no serious accessibility violations (2.3s)
+  ok 280 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /calendar has no serious accessibility violations (2.6s)
+  ok 281 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /alerts has no serious accessibility violations (2.3s)
+  ok 282 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /notes has no serious accessibility violations (2.3s)
+  ok 284 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=financials has no serious accessibility violations (2.5s)
+  ok 283 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL has no serious accessibility violations (3.1s)
+  ok 285 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=earnings has no serious accessibility violations (2.4s)
+  ok 286 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=analysts has no serious accessibility violations (2.3s)
+  ok 288 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=ownership has no serious accessibility violations (2.3s)
+  ok 287 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/AAPL?tab=dividends has no serious accessibility violations (2.4s)
+  ok 289 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY has no serious accessibility violations (2.6s)
+  ok 290 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/SPY?tab=dividends has no serious accessibility violations (2.4s)
+  ok 291 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/VFIAX has no serious accessibility violations (2.7s)
+  ok 292 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%5EGSPC has no serious accessibility violations (2.7s)
+  ok 293 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/BTC-USD has no serious accessibility violations (2.6s)
+  ok 294 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/EURUSD%3DX has no serious accessibility violations (2.6s)
+  ok 295 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/GC%3DF has no serious accessibility violations (2.5s)
+  ok 296 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/0700.HK has no serious accessibility violations (2.8s)
+  ok 297 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/ZZZZ has no serious accessibility violations (2.1s)
+  ok 298 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%24%24%24 has no serious accessibility violations (2.1s)
+  ok 299 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /stock/%E0%A4%A has no serious accessibility violations (2.0s)
+  ok 302 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /data has no serious accessibility violations (2.1s)
+  ok 300 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /lab has no serious accessibility violations (2.7s)
+  ok 301 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /long-term has no serious accessibility violations (3.2s)
+  ok 303 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /help has no serious accessibility violations (2.4s)
+  ok 304 [phone] › e2e\specs\a11y.spec.ts:23:11 › light theme › /no-such-page has no serious accessibility violations (2.1s)
+  -  308 [phone] › e2e\specs\ai-chat.spec.ts:90:7 › positions › “Include my positions” is on by default, says where they go, and decides what the request carries
+  -  309 [phone] › e2e\specs\ai-chat.spec.ts:132:7 › answers › a suggested question sends its text, Copy puts the answer on the clipboard, Retry asks a failed question again
+  ok 306 [phone] › e2e\specs\a11y.spec.ts:53:9 › light theme › the open AI chat drawer has no serious accessibility violations (2.7s)
+  -  311 [phone] › e2e\specs\ai-chat.spec.ts:209:7 › saved conversations › are kept up to the documented number and reopen from the history
+  -  312 [phone] › e2e\specs\ai-chat.spec.ts:269:7 › from the command bar › a question after ? opens the assistant with it
+  ok 307 [phone] › e2e\specs\ai-chat.spec.ts:60:7 › opening the assistant › from the navigation it is about the market; from a quote page about that symbol (2.8s)
+  ok 310 [phone] › e2e\specs\ai-chat.spec.ts:183:7 › the chat footer › stays within reach while the Copy toast shows (2.1s)
+  ok 305 [phone] › e2e\specs\a11y.spec.ts:35:9 › light theme › the open command bar has no serious accessibility violations (5.1s)
+  ok 314 [phone] › e2e\specs\ai.spec.ts:44:7 › AI research note › says so when the model stops at its length limit (1.6s)
+[WebServer] {"ts":"2026-11-07T15:03:10.558Z","level":"error","event":"ai.request_failed","model":"deepseek-chat","status":null,"type":"Error","message":"The mock model failed in the middle of the answer."}
+  ok 315 [phone] › e2e\specs\ai.spec.ts:52:7 › AI research note › keeps the partial text and offers Retry when the stream fails (1.8s)
+[WebServer] {"ts":"2026-11-07T15:03:10.877Z","level":"error","event":"ai.request_failed","model":"deepseek-chat","status":401,"type":"Error","message":"401 Authentication Fails, Your api key is invalid"}
+  ok 316 [phone] › e2e\specs\ai.spec.ts:62:7 › AI research note › explains a rejected API key (1.6s)
+  ok 313 [phone] › e2e\specs\ai.spec.ts:29:7 › AI research note › streams a note for the open stock, and a new one on Regenerate (2.8s)
+  ok 319 [phone] › e2e\specs\ai.spec.ts:99:7 › signed out › the note API refuses a request without a session (396ms)
+  -  320 [phone] › e2e\specs\alerts.spec.ts:109:7 › rules of every kind › the editor creates each kind; the rules the quotes meet trigger, the others keep watching
+  -  321 [phone] › e2e\specs\alerts.spec.ts:243:7 › managing rules › pause, edit and delete with Undo; rules, triggers and their state survive a reload
+  ok 318 [phone] › e2e\specs\ai.spec.ts:92:7 › signed out › the note panel offers to unlock AI instead of generating (1.5s)
+  -  324 [phone] › e2e\specs\alerts.spec.ts:424:7 › notification permission › is never asked for on page load; the opt-in on /alerts asks once
+  ok 323 [phone] › e2e\specs\alerts.spec.ts:381:7 › while away › a price level crossed while no tab was open is reported from daily bars when the app opens (1.2s)
+  -  326 [phone] › e2e\specs\calendar.spec.ts:169:7 › events calendar › lists the next macro releases on file beside the agenda
+  -  327 [phone] › e2e\specs\calendar.spec.ts:184:7 › events calendar › the group chips show the groups they name, and the choice stays for the next visit
+  ok 317 [phone] › e2e\specs\ai.spec.ts:70:7 › AI research note › stops a note that is still streaming, up to the model (3.7s)
+  -  328 [phone] › e2e\specs\calendar.spec.ts:256:7 › events calendar › the week ahead on the overview lists the same week as the calendar
+  ok 322 [phone] › e2e\specs\alerts.spec.ts:338:7 › on a phone › the toasts of a saved alert leave the editor's buttons clear (2.7s)
+  ok 325 [phone] › e2e\specs\calendar.spec.ts:109:7 › events calendar › shows the watchlist's reports and AAPL's ex-dividend cash on the sessions the fixture schedules (1.6s)
+  -  330 [phone] › e2e\specs\chart.spec.ts:104:7 › chart ranges › extended hours on 1D add the pre-market and after-hours bars, ending at the after-hours trade
+  -  331 [phone] › e2e\specs\chart.spec.ts:133:7 › comparisons › adds up to three symbols, refuses a fourth, removes one and keeps the list across a reload
+  -  333 [phone] › e2e\specs\chart.spec.ts:219:7 › studies › the studies menu toggles indicators, and they and the range persist in this browser
+  -  334 [phone] › e2e\specs\chart.spec.ts:273:7 › markers and levels › the marker key names the dividends, splits and earnings among each range's bars
+  -  335 [phone] › e2e\specs\chart.spec.ts:305:7 › markers and levels › names the investor's cost, target and stop when they lie beyond the prices in view
+  -  336 [phone] › e2e\specs\chart.spec.ts:330:7 › markers and levels › tells assistive technology where the cost, target and stop lines drawn on the chart are
+  -  337 [phone] › e2e\specs\command-bar.spec.ts:55:7 › desktop › function codes open their pages
+  -  338 [phone] › e2e\specs\command-bar.spec.ts:78:7 › desktop › a symbol and a function open that quote tab in either order, also by a Chinese name, and COMP opens the comparison
+  -  339 [phone] › e2e\specs\command-bar.spec.ts:145:7 › desktop › arrow keys and Enter pick from the symbol search results, and unknown input says so instead of opening anything
+  -  341 [phone] › e2e\specs\data.spec.ts:98:7 › backup and restore › exports a backup with the watchlist, positions, notes and display settings in the stores' formats
+  -  342 [phone] › e2e\specs\data.spec.ts:138:7 › backup and restore › clears all data after its confirmation and brings it back from the exported backup
+  ok 332 [phone] › e2e\specs\chart.spec.ts:180:7 › comparisons › on a phone the comparison search keeps its suggestions on screen and adds the one tapped (2.5s)
+  ok 329 [phone] › e2e\specs\chart.spec.ts:69:7 › chart ranges › each range shows the low, high and last of its bars in the chart's summary (2.9s)
+  -  343 [phone] › e2e\specs\data.spec.ts:195:7 › backup and restore › merges a backup made elsewhere as its preview says, and Undo takes the restore back
+  -  344 [phone] › e2e\specs\data.spec.ts:238:7 › backup and restore › replaces this browser's data with a backup made elsewhere after its confirmation, as its preview says
+  -  345 [phone] › e2e\specs\data.spec.ts:267:7 › backup and restore › refuses a malformed or a damaged backup file and changes nothing
+  -  346 [phone] › e2e\specs\data.spec.ts:290:7 › importing positions › imports a broker's CSV export with English headers through the review
+  -  347 [phone] › e2e\specs\data.spec.ts:332:7 › importing positions › imports a broker's CSV export with Chinese headers through the review
+  -  349 [phone] › e2e\specs\data.spec.ts:405:7 › CSV export › exports the positions and the watchlist as CSV files that match the holdings and their quotes
+  ok 340 [phone] › e2e\specs\command-bar.spec.ts:191:5 › ? and a question asks the assistant, which answers in the chat (the bar opens with / or, on phones, its button) (1.9s)
+  -  350 [phone] › e2e\specs\lab.spec.ts:28:7 › factor lab › the factor tests list every pre-registered test with its Holm-adjusted p and the verdicts
+  -  351 [phone] › e2e\specs\lab.spec.ts:65:7 › factor lab › the track record inks each reading's row, name, return and range only as the evidence rules allow
+  -  352 [phone] › e2e\specs\lab.spec.ts:142:7 › factor lab › the risk calibration shows how often the forecast ranges held
+  ok 353 [phone] › e2e\specs\long-term.spec.ts:23:7 › long-term holding › the findings state the committed numbers and the ranking's status (1.4s)
+  ok 354 [phone] › e2e\specs\long-term.spec.ts:49:7 › long-term holding › the fund table has a row per holding length for the fund picked (1.8s)
+  ok 348 [phone] › e2e\specs\data.spec.ts:368:7 › importing positions › imports pasted positions, replacing the old ones after a confirmation, and Undo brings them back (2.8s)
+  -  357 [phone] › e2e\specs\long-term.spec.ts:102:7 › factor lab, ML ranking model › the panel states the verdict, every condition of the rule and the primary result
+  ok 355 [phone] › e2e\specs\long-term.spec.ts:61:7 › long-term holding › the constituents filter by fifth, and a name goes into the basket and out again (2.1s)
+  -  359 [phone] › e2e\specs\navigation.spec.ts:19:7 › navigation › the nav rail reaches every page and marks the current one
+  -  361 [phone] › e2e\specs\navigation.spec.ts:87:7 › navigation › Back and Forward return to the previous page and quote tab
+  ok 356 [phone] › e2e\specs\long-term.spec.ts:86:7 › long-term holding › a basket link reopens the basket without names the page does not know (1.8s)
+  -  362 [phone] › e2e\specs\navigation.spec.ts:117:7 › navigation › /no-such-page answers 404 and suggests functions whose links open their pages
+  -  363 [phone] › e2e\specs\navigation.spec.ts:158:7 › navigation › /help lists every function with its route, and each listed link opens a page
+  ok 358 [phone] › e2e\specs\markets.spec.ts:87:5 › every region lists its instruments on the pinned clock, and the Treasury spreads are the differences of the plotted points (1.6s)
+  -  364 [phone] › e2e\specs\navigation.spec.ts:188:5 › the keyboard: ? lists the page's own keys, / and Ctrl+K open the command bar, Escape gives the focus back, g and a letter go to a function
+  -  366 [phone] › e2e\specs\notes.spec.ts:145:7 › writing a thesis › on a quote page, N goes to the notes panel, and a thesis typed there is saved and listed
+  -  367 [phone] › e2e\specs\notes.spec.ts:171:7 › one note over time › the sample AAPL note shows on its quote page; entries, edits, deletions and Undo are stored
+  ok 369 [phone] › e2e\specs\overview.spec.ts:62:5 › My day values the positions at the page's quotes, beside the week ahead, the markets board and breadth (1.7s)
+  ok 368 [phone] › e2e\specs\notes.spec.ts:260:7 › the notes list › puts overdue reviews first, filters by tag and measures levels from the last price (1.9s)
+  ok 365 [phone] › e2e\specs\notes.spec.ts:58:7 › writing a thesis › a thesis started from /notes keeps every field in the store's format, across a reload (3.9s)
+  ok 370 [phone] › e2e\specs\overview.spec.ts:197:5 › the movers switch between the US market and the large caps, and the choice survives a reload (2.0s)
+  ok 371 [phone] › e2e\specs\overview.spec.ts:318:5 › the heatmap: a treemap with one tab stop, arrow keys, Enter and hover cards, or on phones a list of sectors that open (2.2s)
+  ok 360 [phone] › e2e\specs\navigation.spec.ts:43:7 › navigation › the phone tab bar and the More sheet reach every page (6.0s)
+  -  373 [phone] › e2e\specs\portfolio.spec.ts:147:7 › portfolio page › the figures follow from the quotes, the positions and a year of their prices
+  -  374 [phone] › e2e\specs\portfolio.spec.ts:191:7 › portfolio page › the benchmark switch compares today's holdings with SPY or QQQ over the chosen range
+  -  375 [phone] › e2e\specs\portfolio.spec.ts:241:7 › portfolio page › exposure by sector, asset class and currency adds up to 100%, with every holding in its bucket
+  -  376 [phone] › e2e\specs\portfolio.spec.ts:305:7 › portfolio page › the risk tab shows each holding's weight, share of risk, beta and volatility over a year of prices
+  -  379 [phone] › e2e\specs\portfolio.spec.ts:426:7 › portfolio page › counts a single position in the singular
+  ok 372 [phone] › e2e\specs\portfolio.spec.ts:78:7 › positions › the positions panel values each holding at its quote, with totals and weights that add up (1.7s)
+  -  380 [phone] › e2e\specs\position-editor.spec.ts:32:7 › position editor › adds shares at a price from the positions table: the weighted average cost in the form, the table and storage
+  -  381 [phone] › e2e\specs\position-editor.spec.ts:77:7 › position editor › reduces from the quote header with the realized P&L, then removes the position and undoes it
+  -  382 [phone] › e2e\specs\position-editor.spec.ts:122:7 › position editor › refuses zero, negative and non-numeric shares and a zero cost without saving; Escape returns focus to the opener
+  -  383 [phone] › e2e\specs\position-editor.spec.ts:157:7 › position editor › refuses a price of zero or one that is not a number, and selling more shares than are held, without saving
+  ok 378 [phone] › e2e\specs\portfolio.spec.ts:398:7 › portfolio page › an empty portfolio offers to add a position, and the first one fills the page (1.7s)
+  ok 377 [phone] › e2e\specs\portfolio.spec.ts:348:7 › portfolio page › the analytics tabs live in the address, and the correlation matrix is symmetric over the held symbols (2.1s)
+  -  386 [phone] › e2e\specs\quote.spec.ts:130:7 › quote tabs › each tab updates ?tab=, becomes current and shows its panel with a figure from its route; Back steps back
+  -  387 [phone] › e2e\specs\quote.spec.ts:238:7 › quote tabs › a fund has only the overview and dividends tabs, and neither earnings nor analyst panels
+  -  389 [phone] › e2e\specs\quote.spec.ts:317:9 › other quote types › ^GSPC (an index) shows its own header and chart, in line with its routes
+  -  390 [phone] › e2e\specs\quote.spec.ts:317:9 › other quote types › BTC-USD (a crypto pair) shows its own header and chart, in line with its routes
+  ok 385 [phone] › e2e\specs\quote.spec.ts:83:7 › quote header › shows the quote's price, change, after-hours trade, events and the investor's position (1.7s)
+  -  391 [phone] › e2e\specs\quote.spec.ts:317:9 › other quote types › EURUSD=X (a currency pair) shows its own header and chart, in line with its routes
+  ok 384 [phone] › e2e\specs\position-editor.spec.ts:196:7 › position editor › opens as a sheet on a phone and saves a new position (2.1s)
+  -  392 [phone] › e2e\specs\quote.spec.ts:317:9 › other quote types › GC=F (a future) shows its own header and chart, in line with its routes
+  -  393 [phone] › e2e\specs\quote.spec.ts:317:9 › other quote types › 0700.HK (a Hong Kong listing) shows its own header and chart, in line with its routes
+  -  394 [phone] › e2e\specs\routes.spec.ts:86:5 › every page under app/ has a case in the sweep
+  ok 388 [phone] › e2e\specs\quote.spec.ts:218:7 › quote tabs › a deep link opens its tab, scrolled into view, and Back returns to it from the overview (1.9s)
+  ok 395 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › / renders its data without errors (1.5s)
+  ok 396 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /markets renders its data without errors (1.6s)
+  ok 397 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /sector/technology renders its data without errors (1.4s)
+  ok 398 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /screener renders its data without errors (1.6s)
+  ok 399 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /screener?tab=discover renders its data without errors (1.5s)
+  ok 401 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio renders its data without errors (1.6s)
+  ok 400 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /watchlist renders its data without errors (1.7s)
+  ok 402 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=exposure renders its data without errors (1.4s)
+  ok 403 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=risk renders its data without errors (1.3s)
+  ok 404 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /portfolio?tab=correlation renders its data without errors (1.3s)
+  ok 405 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /calendar renders its data without errors (1.4s)
+  ok 406 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /alerts renders its data without errors (1.3s)
+  ok 407 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /notes renders its data without errors (1.2s)
+  ok 409 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=financials renders its data without errors (1.4s)
+  ok 410 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=earnings renders its data without errors (1.3s)
+  ok 408 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL renders its data without errors (1.6s)
+  ok 411 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=analysts renders its data without errors (1.4s)
+  ok 412 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=dividends renders its data without errors (1.4s)
+  ok 413 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/AAPL?tab=ownership renders its data without errors (1.6s)
+  ok 414 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY renders its data without errors (1.8s)
+  ok 415 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/SPY?tab=dividends renders its data without errors (1.4s)
+  ok 416 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/VFIAX renders its data without errors (1.5s)
+  ok 417 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%5EGSPC renders its data without errors (1.5s)
+  ok 418 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/BTC-USD renders its data without errors (1.6s)
+  ok 419 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/EURUSD%3DX renders its data without errors (1.7s)
+  ok 420 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/GC%3DF renders its data without errors (1.5s)
+  ok 421 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/0700.HK renders its data without errors (1.6s)
+  ok 422 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/ZZZZ renders its data without errors (1.4s)
+  ok 423 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%24%24%24 renders its data without errors (1.5s)
+  ok 424 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /stock/%E0%A4%A renders its data without errors (1.4s)
+  ok 425 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /lab renders its data without errors (1.5s)
+  ok 426 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /long-term renders its data without errors (1.6s)
+  ok 427 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /data renders its data without errors (1.5s)
+  ok 428 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /help renders its data without errors (1.5s)
+  -  431 [phone] › e2e\specs\routes.spec.ts:121:9 › every API path no page requests › /api/stock/%E0%A4%A answers 400 JSON
+  -  433 [phone] › e2e\specs\screener.spec.ts:220:7 › screener › each preset keeps the stocks its hint describes, with its columns and order
+  -  432 [phone] › e2e\specs\screener.spec.ts:176:7 › screener › filters narrow the results to the rows that pass all of them
+  ok 429 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /unlock renders its data without errors (1.3s)
+  ok 430 [phone] › e2e\specs\routes.spec.ts:97:9 › every page › /no-such-page renders its data without errors (1.4s)
+  -  435 [phone] › e2e\specs\screener.spec.ts:248:7 › screener › the ETF universe lists the funds by net assets, with the presets that apply to funds
+  -  436 [phone] › e2e\specs\screener.spec.ts:274:7 › screener › each ETF column set shows the fund columns
+  -  437 [phone] › e2e\specs\screener.spec.ts:285:7 › screener › a 1440px screen fits the ETF overview beside the filter rail
+  -  438 [phone] › e2e\specs\screener.spec.ts:293:7 › screener › a column head sorts the rows by its values, then the other way, then back
+  -  439 [phone] › e2e\specs\screener.spec.ts:328:7 › screener › a copied link reopens the same screen in a fresh page
+  -  440 [phone] › e2e\specs\screener.spec.ts:373:7 › screener › the CSV export holds the rows the table shows, in its order
+  -  441 [phone] › e2e\specs\screener.spec.ts:405:7 › screener › saved screens stay in this browser: save, reload, reopen, update and delete
+  -  444 [phone] › e2e\specs\screener.spec.ts:515:7 › discover › every list shows its rows with their count, all above the market-cap floor it states
+  -  445 [phone] › e2e\specs\settings.spec.ts:45:7 › theme › dark, light and system are rendered by the server and kept in the cookie; system follows the browser
+  -  446 [phone] › e2e\specs\settings.spec.ts:84:7 › language › Chinese switches the interface and <html lang>, also in the server's document
+  -  447 [phone] › e2e\specs\settings.spec.ts:113:7 › price colors › green up, red up and color-blind color an up and a down change, from the server's first paint
+  ok 442 [phone] › e2e\specs\screener.spec.ts:467:7 › screener › the watch star adds a row's symbol to the watchlist and takes it out again (1.6s)
+  -  448 [phone] › e2e\specs\settings.spec.ts:157:7 › density › compact lowers the row height of data tables, from the server's first paint
+  ok 434 [phone] › e2e\specs\screener.spec.ts:238:7 › screener › each column set shows its columns (2.8s)
+  ok 443 [phone] › e2e\specs\screener.spec.ts:484:7 › screener › on a phone the filter sheet narrows the results (1.8s)
+  ok 449 [phone] › e2e\specs\smoke.spec.ts:19:7 › fixture data › the server reports the fixture data source (421ms)
+  ok 450 [phone] › e2e\specs\smoke.spec.ts:25:7 › fixture data › the browser and the server share the pinned clock (555ms)
+  -  452 [phone] › e2e\specs\smoke.spec.ts:56:7 › fixture data › the status bar says the data is fixture data
+  ok 451 [phone] › e2e\specs\smoke.spec.ts:34:7 › fixture data › the overview renders the sector heatmap from fixture data (1.6s)
+  ok 453 [phone] › e2e\specs\smoke.spec.ts:65:7 › quote page › shows a price and a chart for AAPL (1.7s)
+  ok 455 [phone] › e2e\specs\smoke.spec.ts:80:7 › quote page › shows the not-found view for an unknown symbol (1.4s)
+  ok 454 [phone] › e2e\specs\smoke.spec.ts:73:7 › quote page › shows Friday's after-hours trade on the pinned Saturday (1.7s)
+  -  459 [phone] › e2e\specs\watchlist.spec.ts:109:7 › adding symbols › flags a stored symbol the data source does not know and removes it from the notice
+  ok 456 [phone] › e2e\specs\smoke.spec.ts:92:9 › quote page › answers 404 for a symbol that cannot exist, with the not-found page titled in en (1.1s)
+  -  460 [phone] › e2e\specs\watchlist.spec.ts:125:7 › adding symbols › refuses an unknown symbol typed in the add form
+  ok 457 [phone] › e2e\specs\smoke.spec.ts:92:9 › quote page › answers 404 for a symbol that cannot exist, with the not-found page titled in zh (1.3s)
+  ok 458 [phone] › e2e\specs\watchlist.spec.ts:73:7 › adding symbols › adds a symbol with its quote, ignores one already listed and keeps the list after a reload (2.6s)
+  -  464 [phone] › e2e\specs\watchlist.spec.ts:244:7 › panels beside the list › upcoming events and allocation follow the watchlist and the positions
+  ok 463 [phone] › e2e\specs\watchlist.spec.ts:205:7 › editing the list › sorts by a column as a view, leaving the stored order alone (2.0s)
+  ok 461 [phone] › e2e\specs\watchlist.spec.ts:141:7 › editing the list › removes a symbol, and Undo puts it back in its place (2.5s)
+  ok 462 [phone] › e2e\specs\watchlist.spec.ts:165:7 › editing the list › reorders the list with the row's own controls and keeps the order after a reload (2.5s)
+
+  79 skipped
+  385 passed (4.1m)
+exit 0
