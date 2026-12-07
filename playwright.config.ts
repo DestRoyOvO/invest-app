@@ -12,10 +12,14 @@ import { APP_SERVER_ARGS, appEnv, BASE_URL, LLM_URL, MOCK_ENV, MOCK_SERVER_ARGS,
 // that the app on the port is the fixture-mode production build of this commit. In CI the suite runs on Playwright's
 // bundled Chromium; locally it uses Google Chrome unless E2E_CHANNEL=chromium asks for the bundled browser
 // (npx playwright install chromium).
+//
+// The channel goes to Playwright as it is, "chromium" included: by that name the bundled browser runs in the new
+// headless mode, which treats permissions as Chrome does. Without a channel Playwright runs the headless shell
+// instead, where the notification permission is "denied" before a page has asked, so the app never asks and
+// alerts.spec.ts fails.
 
 const CI = Boolean(process.env.CI);
-const requestedChannel = process.env.E2E_CHANNEL ?? (CI ? "chromium" : "chrome");
-const channel = requestedChannel === "chromium" ? undefined : requestedChannel;
+const channel = process.env.E2E_CHANNEL ?? (CI ? "chromium" : "chrome");
 
 export default defineConfig({
   testDir: "./e2e/specs",

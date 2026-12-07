@@ -132,7 +132,7 @@ describe("the registry", () => {
   it("has the global and security functions of the plan", () => {
     const global = FUNCTIONS.filter((entry) => entry.scope === "global").map((entry) => entry.code);
     const security = FUNCTIONS.filter((entry) => entry.scope === "security").map((entry) => entry.code);
-    expect(global.sort()).toEqual(["ALRT", "CORR", "DATA", "EQS", "EVTS", "GC", "HELP", "LAB", "MKT", "MOST", "NOTE", "PORT", "SECT", "WEI", "WL"]);
+    expect(global.sort()).toEqual(["ALRT", "CORR", "DATA", "EQS", "EVTS", "GC", "HELP", "LAB", "LT", "MKT", "MOST", "NOTE", "PORT", "SECT", "WEI", "WL"]);
     expect(security.sort()).toEqual(["ANR", "COMP", "DES", "DVD", "ERN", "FA", "GP", "HDS", "NOTE", "QT", "RISK"]);
     expect(functionsByCode("note").map((entry) => entry.scope).sort()).toEqual(["global", "security"]);
   });
@@ -280,7 +280,7 @@ describe("the registry", () => {
     expect(codes).toEqual({
       markets: ["MKT", "WEI", "SECT", "EQS"],
       portfolio: ["WL", "PORT", "EVTS", "ALRT", "NOTE"],
-      research: ["QT", "LAB"],
+      research: ["QT", "LAB", "LT"],
       tools: ["DATA", "HELP"],
     });
   });

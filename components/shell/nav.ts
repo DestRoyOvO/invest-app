@@ -17,6 +17,7 @@ import {
   Gauge,
   Globe,
   Grid3x3,
+  Hourglass,
   Landmark,
   Layers,
   LayoutGrid,
@@ -55,6 +56,7 @@ export const FUNCTION_ICONS: Readonly<Record<FunctionLabelKey, LucideIcon>> = {
   noteSymbol: NotebookPen,
   comp: ArrowLeftRight,
   lab: FlaskConical,
+  lt: Hourglass,
   data: DatabaseBackup,
   help: CircleHelp,
 };

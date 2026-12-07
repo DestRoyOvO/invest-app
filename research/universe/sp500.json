@@ -1,0 +1,4032 @@
+{
+  "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+  "license": "Wikipedia contributors, CC BY-SA 4.0",
+  "retrievedAt": "2026-11-11T17:11:57.657Z",
+  "count": 503,
+  "constituents": [
+    {
+      "symbol": "A",
+      "name": "Agilent Technologies",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2000-06-05"
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "1982-11-30"
+    },
+    {
+      "symbol": "ABBV",
+      "name": "AbbVie",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2012-12-31"
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "2023-09-18"
+    },
+    {
+      "symbol": "ABT",
+      "name": "Abbott Laboratories",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "ACGL",
+      "name": "Arch Capital Group",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "2022-11-01"
+    },
+    {
+      "symbol": "ACN",
+      "name": "Accenture",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "IT Consulting & Other Services",
+      "dateAdded": "2011-07-06"
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "1997-05-05"
+    },
+    {
+      "symbol": "ADI",
+      "name": "Analog Devices",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "1999-10-12"
+    },
+    {
+      "symbol": "ADM",
+      "name": "Archer Daniels Midland",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Agricultural Products & Services",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "ADP",
+      "name": "Automatic Data Processing",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Human Resource & Employment Services",
+      "dateAdded": "1981-03-31"
+    },
+    {
+      "symbol": "ADSK",
+      "name": "Autodesk",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "1989-12-01"
+    },
+    {
+      "symbol": "AEE",
+      "name": "Ameren",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1991-09-19"
+    },
+    {
+      "symbol": "AEP",
+      "name": "American Electric Power",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "AES",
+      "name": "AES Corporation",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Independent Power Producers & Energy Traders",
+      "dateAdded": "1998-10-02"
+    },
+    {
+      "symbol": "AFL",
+      "name": "Aflac",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Life & Health Insurance",
+      "dateAdded": "1999-05-28"
+    },
+    {
+      "symbol": "AIG",
+      "name": "American International Group",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Multi-line Insurance",
+      "dateAdded": "1980-03-31"
+    },
+    {
+      "symbol": "AIZ",
+      "name": "Assurant",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Multi-line Insurance",
+      "dateAdded": "2007-04-10"
+    },
+    {
+      "symbol": "AJG",
+      "name": "Arthur J. Gallagher & Co.",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Insurance Brokers",
+      "dateAdded": "2016-05-31"
+    },
+    {
+      "symbol": "AKAM",
+      "name": "Akamai Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Internet Services & Infrastructure",
+      "dateAdded": "2007-07-12"
+    },
+    {
+      "symbol": "ALB",
+      "name": "Albemarle Corporation",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Specialty Chemicals",
+      "dateAdded": "2016-07-01"
+    },
+    {
+      "symbol": "ALGN",
+      "name": "Align Technology",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Supplies",
+      "dateAdded": "2017-06-19"
+    },
+    {
+      "symbol": "ALL",
+      "name": "Allstate",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "1995-07-13"
+    },
+    {
+      "symbol": "ALLE",
+      "name": "Allegion",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "2013-12-02"
+    },
+    {
+      "symbol": "AMAT",
+      "name": "Applied Materials",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductor Materials & Equipment",
+      "dateAdded": "1995-03-16"
+    },
+    {
+      "symbol": "AMCR",
+      "name": "Amcor",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Paper & Plastic Packaging Products & Materials",
+      "dateAdded": "2019-06-07"
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2017-03-20"
+    },
+    {
+      "symbol": "AME",
+      "name": "Ametek",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Electrical Components & Equipment",
+      "dateAdded": "2013-09-23"
+    },
+    {
+      "symbol": "AMGN",
+      "name": "Amgen",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "1992-01-02"
+    },
+    {
+      "symbol": "AMP",
+      "name": "Ameriprise Financial",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2005-10-03"
+    },
+    {
+      "symbol": "AMT",
+      "name": "American Tower",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Telecom Tower REITs",
+      "dateAdded": "2007-11-19"
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Broadline Retail",
+      "dateAdded": "2005-11-18"
+    },
+    {
+      "symbol": "ANET",
+      "name": "Arista Networks",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Communications Equipment",
+      "dateAdded": "2018-08-28"
+    },
+    {
+      "symbol": "AON",
+      "name": "Aon plc",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Insurance Brokers",
+      "dateAdded": "1996-04-23"
+    },
+    {
+      "symbol": "AOS",
+      "name": "A. O. Smith",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "2017-07-26"
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "1997-07-28"
+    },
+    {
+      "symbol": "APD",
+      "name": "Air Products",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Industrial Gases",
+      "dateAdded": "1985-04-30"
+    },
+    {
+      "symbol": "APH",
+      "name": "Amphenol",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Components",
+      "dateAdded": "2008-09-30"
+    },
+    {
+      "symbol": "APO",
+      "name": "Apollo Global Management",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2024-12-23"
+    },
+    {
+      "symbol": "APP",
+      "name": "AppLovin",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Advertising",
+      "dateAdded": "2025-09-22"
+    },
+    {
+      "symbol": "APTV",
+      "name": "Aptiv",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automotive Parts & Equipment",
+      "dateAdded": "2012-12-24"
+    },
+    {
+      "symbol": "ARE",
+      "name": "Alexandria Real Estate Equities",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Office REITs",
+      "dateAdded": "2017-03-20"
+    },
+    {
+      "symbol": "ARES",
+      "name": "Ares Management",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2025-12-11"
+    },
+    {
+      "symbol": "ATO",
+      "name": "Atmos Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Gas Utilities",
+      "dateAdded": "2019-02-15"
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2014-05-08"
+    },
+    {
+      "symbol": "AVY",
+      "name": "Avery Dennison",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Paper & Plastic Packaging Products & Materials",
+      "dateAdded": "1987-12-31"
+    },
+    {
+      "symbol": "AWK",
+      "name": "American Water Works",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Water Utilities",
+      "dateAdded": "2016-03-04"
+    },
+    {
+      "symbol": "AXON",
+      "name": "Axon Enterprise",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "2023-05-04"
+    },
+    {
+      "symbol": "AXP",
+      "name": "American Express",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Consumer Finance",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "AZO",
+      "name": "AutoZone",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automotive Retail",
+      "dateAdded": "1997-01-02"
+    },
+    {
+      "symbol": "BA",
+      "name": "Boeing",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "BAC",
+      "name": "Bank of America",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "BALL",
+      "name": "Ball Corporation",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Metal, Glass & Plastic Containers",
+      "dateAdded": "1984-10-31"
+    },
+    {
+      "symbol": "BAX",
+      "name": "Baxter International",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "1972-09-30"
+    },
+    {
+      "symbol": "BBY",
+      "name": "Best Buy",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Computer & Electronics Retail",
+      "dateAdded": "1999-06-29"
+    },
+    {
+      "symbol": "BDX",
+      "name": "Becton Dickinson",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "1972-09-30"
+    },
+    {
+      "symbol": "BE",
+      "name": "Bloom Energy",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Electrical Components & Equipment",
+      "dateAdded": "2026-09-21"
+    },
+    {
+      "symbol": "BEN",
+      "name": "Franklin Resources",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "1998-04-30"
+    },
+    {
+      "symbol": "BF-B",
+      "name": "Brown–Forman",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Distillers & Vintners",
+      "dateAdded": "1982-10-31"
+    },
+    {
+      "symbol": "BG",
+      "name": "Bunge Global",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Agricultural Products & Services",
+      "dateAdded": "2023-03-15"
+    },
+    {
+      "symbol": "BIIB",
+      "name": "Biogen",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2003-11-13"
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "2009-11-06"
+    },
+    {
+      "symbol": "BKR",
+      "name": "Baker Hughes",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Equipment & Services",
+      "dateAdded": "2017-07-07"
+    },
+    {
+      "symbol": "BLK",
+      "name": "BlackRock",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2011-04-04"
+    },
+    {
+      "symbol": "BMY",
+      "name": "Bristol Myers Squibb",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "BNY",
+      "name": "BNY Mellon",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "1995-03-31"
+    },
+    {
+      "symbol": "BR",
+      "name": "Broadridge Financial Solutions",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Data Processing & Outsourced Services",
+      "dateAdded": "2018-06-18"
+    },
+    {
+      "symbol": "BRK-B",
+      "name": "Berkshire Hathaway",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Multi-Sector Holdings",
+      "dateAdded": "2010-02-16"
+    },
+    {
+      "symbol": "BRO",
+      "name": "Brown & Brown",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Insurance Brokers",
+      "dateAdded": "2021-09-20"
+    },
+    {
+      "symbol": "BSX",
+      "name": "Boston Scientific",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "1995-02-24"
+    },
+    {
+      "symbol": "BX",
+      "name": "Blackstone Inc.",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2023-09-18"
+    },
+    {
+      "symbol": "BXP",
+      "name": "BXP, Inc.",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Office REITs",
+      "dateAdded": "2006-04-03"
+    },
+    {
+      "symbol": "C",
+      "name": "Citigroup",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1988-05-31"
+    },
+    {
+      "symbol": "CAH",
+      "name": "Cardinal Health",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Distributors",
+      "dateAdded": "1997-05-27"
+    },
+    {
+      "symbol": "CARR",
+      "name": "Carrier Global",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "2020-04-03"
+    },
+    {
+      "symbol": "CASY",
+      "name": "Casey's",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Food Retail",
+      "dateAdded": "2026-04-09"
+    },
+    {
+      "symbol": "CAT",
+      "name": "Caterpillar Inc.",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction Machinery & Heavy Transportation Equipment",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "CB",
+      "name": "Chubb Limited",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "2010-07-15"
+    },
+    {
+      "symbol": "CBOE",
+      "name": "Cboe Global Markets",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2017-03-01"
+    },
+    {
+      "symbol": "CBRE",
+      "name": "CBRE Group",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Real Estate Services",
+      "dateAdded": "2006-11-10"
+    },
+    {
+      "symbol": "CCI",
+      "name": "Crown Castle",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Telecom Tower REITs",
+      "dateAdded": "2012-03-14"
+    },
+    {
+      "symbol": "CCL",
+      "name": "Carnival Corporation",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "1998-12-22"
+    },
+    {
+      "symbol": "CDNS",
+      "name": "Cadence Design Systems",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2017-09-18"
+    },
+    {
+      "symbol": "CDW",
+      "name": "CDW Corporation",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Distributors",
+      "dateAdded": "2019-09-23"
+    },
+    {
+      "symbol": "CEG",
+      "name": "Constellation Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2022-02-02"
+    },
+    {
+      "symbol": "CF",
+      "name": "CF Industries",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Fertilizers & Agricultural Chemicals",
+      "dateAdded": "2008-08-27"
+    },
+    {
+      "symbol": "CFG",
+      "name": "Citizens Financial Group",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Regional Banks",
+      "dateAdded": "2016-01-29"
+    },
+    {
+      "symbol": "CHD",
+      "name": "Church & Dwight",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Household Products",
+      "dateAdded": "2015-12-29"
+    },
+    {
+      "symbol": "CHRW",
+      "name": "C.H. Robinson",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Air Freight & Logistics",
+      "dateAdded": "2007-03-02"
+    },
+    {
+      "symbol": "CHTR",
+      "name": "Charter Communications",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Cable & Satellite",
+      "dateAdded": "2016-09-08"
+    },
+    {
+      "symbol": "CI",
+      "name": "Cigna",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Services",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "CIEN",
+      "name": "Ciena",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Communications Equipment",
+      "dateAdded": "2026-02-09"
+    },
+    {
+      "symbol": "CINF",
+      "name": "Cincinnati Financial",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "1997-12-18"
+    },
+    {
+      "symbol": "CL",
+      "name": "Colgate-Palmolive",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Household Products",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "CLX",
+      "name": "Clorox",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Household Products",
+      "dateAdded": "1969-03-31"
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "Comcast",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Cable & Satellite",
+      "dateAdded": "2002-11-19"
+    },
+    {
+      "symbol": "CME",
+      "name": "CME Group",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2006-08-11"
+    },
+    {
+      "symbol": "CMG",
+      "name": "Chipotle Mexican Grill",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Restaurants",
+      "dateAdded": "2011-04-28"
+    },
+    {
+      "symbol": "CMI",
+      "name": "Cummins",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction Machinery & Heavy Transportation Equipment",
+      "dateAdded": "1965-03-31"
+    },
+    {
+      "symbol": "CMS",
+      "name": "CMS Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "CNC",
+      "name": "Centene Corporation",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Managed Health Care",
+      "dateAdded": "2016-03-30"
+    },
+    {
+      "symbol": "CNP",
+      "name": "CenterPoint Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1985-07-31"
+    },
+    {
+      "symbol": "COF",
+      "name": "Capital One",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Consumer Finance",
+      "dateAdded": "1998-07-01"
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent Corp.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Components",
+      "dateAdded": "2026-03-23"
+    },
+    {
+      "symbol": "COIN",
+      "name": "Coinbase",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2025-05-19"
+    },
+    {
+      "symbol": "COO",
+      "name": "Cooper Companies (The)",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Supplies",
+      "dateAdded": "2016-09-23"
+    },
+    {
+      "symbol": "COP",
+      "name": "ConocoPhillips",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "COR",
+      "name": "Cencora",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Distributors",
+      "dateAdded": "2001-08-30"
+    },
+    {
+      "symbol": "COST",
+      "name": "Costco",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Consumer Staples Merchandise Retail",
+      "dateAdded": "1993-10-01"
+    },
+    {
+      "symbol": "CPAY",
+      "name": "Corpay",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2018-06-20"
+    },
+    {
+      "symbol": "CPRT",
+      "name": "Copart",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Diversified Support Services",
+      "dateAdded": "2018-07-02"
+    },
+    {
+      "symbol": "CPT",
+      "name": "Camden Property Trust",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Multi-Family Residential REITs",
+      "dateAdded": "2022-04-04"
+    },
+    {
+      "symbol": "CRH",
+      "name": "CRH plc",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Construction Materials",
+      "dateAdded": "2025-12-22"
+    },
+    {
+      "symbol": "CRL",
+      "name": "Charles River Laboratories",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2021-05-14"
+    },
+    {
+      "symbol": "CRM",
+      "name": "Salesforce",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2008-09-15"
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "2024-06-24"
+    },
+    {
+      "symbol": "CSCO",
+      "name": "Cisco",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Communications Equipment",
+      "dateAdded": "1993-12-01"
+    },
+    {
+      "symbol": "CSGP",
+      "name": "CoStar Group",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Real Estate Services",
+      "dateAdded": "2022-09-19"
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Rail Transportation",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "CTAS",
+      "name": "Cintas",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Diversified Support Services",
+      "dateAdded": "2001-03-01"
+    },
+    {
+      "symbol": "CTSH",
+      "name": "Cognizant",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "IT Consulting & Other Services",
+      "dateAdded": "2006-11-17"
+    },
+    {
+      "symbol": "CVNA",
+      "name": "Carvana",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automotive Retail",
+      "dateAdded": "2025-12-22"
+    },
+    {
+      "symbol": "CVS",
+      "name": "CVS Health",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Services",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "CVX",
+      "name": "Chevron Corporation",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Integrated Oil & Gas",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "D",
+      "name": "Dominion Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "2016-11-30"
+    },
+    {
+      "symbol": "DAL",
+      "name": "Delta Air Lines",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Passenger Airlines",
+      "dateAdded": "2013-09-11"
+    },
+    {
+      "symbol": "DASH",
+      "name": "DoorDash",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Specialized Consumer Services",
+      "dateAdded": "2025-03-24"
+    },
+    {
+      "symbol": "DD",
+      "name": "DuPont",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Conglomerates",
+      "dateAdded": "2019-06-03"
+    },
+    {
+      "symbol": "DDOG",
+      "name": "Datadog",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2025-07-09"
+    },
+    {
+      "symbol": "DE",
+      "name": "Deere & Company",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Agricultural & Farm Machinery",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "DECK",
+      "name": "Deckers Brands",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Footwear",
+      "dateAdded": "2024-03-18"
+    },
+    {
+      "symbol": "DELL",
+      "name": "Dell Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2024-09-23"
+    },
+    {
+      "symbol": "DG",
+      "name": "Dollar General",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Consumer Staples Merchandise Retail",
+      "dateAdded": "2012-12-03"
+    },
+    {
+      "symbol": "DGX",
+      "name": "Quest Diagnostics",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Services",
+      "dateAdded": "2002-12-12"
+    },
+    {
+      "symbol": "DHI",
+      "name": "D. R. Horton",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Homebuilding",
+      "dateAdded": "2005-06-22"
+    },
+    {
+      "symbol": "DHR",
+      "name": "Danaher Corporation",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "1998-11-18"
+    },
+    {
+      "symbol": "DIS",
+      "name": "Walt Disney Company (The)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Movies & Entertainment",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Data Center REITs",
+      "dateAdded": "2016-05-18"
+    },
+    {
+      "symbol": "DLTR",
+      "name": "Dollar Tree",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Consumer Staples Merchandise Retail",
+      "dateAdded": "2011-12-19"
+    },
+    {
+      "symbol": "DOC",
+      "name": "Healthpeak Properties",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Health Care REITs",
+      "dateAdded": "2008-03-31"
+    },
+    {
+      "symbol": "DOV",
+      "name": "Dover Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "1985-10-31"
+    },
+    {
+      "symbol": "DOW",
+      "name": "Dow Inc.",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Commodity Chemicals",
+      "dateAdded": "2019-04-01"
+    },
+    {
+      "symbol": "DPZ",
+      "name": "Domino's",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Restaurants",
+      "dateAdded": "2020-05-12"
+    },
+    {
+      "symbol": "DRI",
+      "name": "Darden Restaurants",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Restaurants",
+      "dateAdded": "1995-05-31"
+    },
+    {
+      "symbol": "DTE",
+      "name": "DTE Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "DUK",
+      "name": "Duke Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "DVA",
+      "name": "DaVita",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Services",
+      "dateAdded": "2008-07-31"
+    },
+    {
+      "symbol": "DVN",
+      "name": "Devon Energy",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "2000-08-30"
+    },
+    {
+      "symbol": "DXCM",
+      "name": "Dexcom",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2020-05-12"
+    },
+    {
+      "symbol": "EBAY",
+      "name": "eBay Inc.",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Broadline Retail",
+      "dateAdded": "2002-07-22"
+    },
+    {
+      "symbol": "ECHO",
+      "name": "EchoStar",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Wireless Telecommunication Services",
+      "dateAdded": "2026-03-23"
+    },
+    {
+      "symbol": "ECL",
+      "name": "Ecolab",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Specialty Chemicals",
+      "dateAdded": "1989-01-31"
+    },
+    {
+      "symbol": "ED",
+      "name": "Consolidated Edison",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "EFX",
+      "name": "Equifax",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Research & Consulting Services",
+      "dateAdded": "1997-06-19"
+    },
+    {
+      "symbol": "EG",
+      "name": "Everest Group",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Reinsurance",
+      "dateAdded": "2017-06-19"
+    },
+    {
+      "symbol": "EIX",
+      "name": "Edison International",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "EL",
+      "name": "Estée Lauder Companies (The)",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Personal Care Products",
+      "dateAdded": "2006-01-05"
+    },
+    {
+      "symbol": "ELV",
+      "name": "Elevance Health",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Managed Health Care",
+      "dateAdded": "2002-07-25"
+    },
+    {
+      "symbol": "EME",
+      "name": "Emcor",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction & Engineering",
+      "dateAdded": "2025-09-22"
+    },
+    {
+      "symbol": "EMR",
+      "name": "Emerson Electric",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Electrical Components & Equipment",
+      "dateAdded": "1965-03-31"
+    },
+    {
+      "symbol": "EOG",
+      "name": "EOG Resources",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "2000-11-02"
+    },
+    {
+      "symbol": "EQIX",
+      "name": "Equinix",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Data Center REITs",
+      "dateAdded": "2015-03-20"
+    },
+    {
+      "symbol": "EQT",
+      "name": "EQT Corporation",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "2022-10-03"
+    },
+    {
+      "symbol": "ERIE",
+      "name": "Erie Indemnity",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Insurance Brokers",
+      "dateAdded": "2024-09-23"
+    },
+    {
+      "symbol": "ES",
+      "name": "Eversource Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2009-07-24"
+    },
+    {
+      "symbol": "ESS",
+      "name": "Essex Property Trust",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Multi-Family Residential REITs",
+      "dateAdded": "2014-04-02"
+    },
+    {
+      "symbol": "ETN",
+      "name": "Eaton Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Electrical Components & Equipment",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "ETR",
+      "name": "Entergy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "EVRG",
+      "name": "Evergy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2018-06-05"
+    },
+    {
+      "symbol": "EW",
+      "name": "Edwards Lifesciences",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2011-04-01"
+    },
+    {
+      "symbol": "EXC",
+      "name": "Exelon",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "EXE",
+      "name": "Expand Energy",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "2025-03-24"
+    },
+    {
+      "symbol": "EXPD",
+      "name": "Expeditors International",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Air Freight & Logistics",
+      "dateAdded": "2007-10-10"
+    },
+    {
+      "symbol": "EXPE",
+      "name": "Expedia Group",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "2007-10-02"
+    },
+    {
+      "symbol": "EXR",
+      "name": "Extra Space Storage",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Self-Storage REITs",
+      "dateAdded": "2016-01-19"
+    },
+    {
+      "symbol": "F",
+      "name": "Ford Motor Company",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automobile Manufacturers",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "FANG",
+      "name": "Diamondback Energy",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "2018-12-03"
+    },
+    {
+      "symbol": "FAST",
+      "name": "Fastenal",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Trading Companies & Distributors",
+      "dateAdded": "2008-09-15"
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Copper",
+      "dateAdded": "2011-07-01"
+    },
+    {
+      "symbol": "FDS",
+      "name": "FactSet",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2021-12-20"
+    },
+    {
+      "symbol": "FDX",
+      "name": "FedEx",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Air Freight & Logistics",
+      "dateAdded": "1980-12-31"
+    },
+    {
+      "symbol": "FDXF",
+      "name": "FedEx Freight",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Cargo Ground Transportation",
+      "dateAdded": "2026-06-01"
+    },
+    {
+      "symbol": "FE",
+      "name": "FirstEnergy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1997-11-28"
+    },
+    {
+      "symbol": "FERG",
+      "name": "Ferguson Enterprises",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Trading Companies & Distributors",
+      "dateAdded": "2026-08-05"
+    },
+    {
+      "symbol": "FFIV",
+      "name": "F5, Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Communications Equipment",
+      "dateAdded": "2010-12-20"
+    },
+    {
+      "symbol": "FICO",
+      "name": "Fair Isaac",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2023-03-20"
+    },
+    {
+      "symbol": "FIS",
+      "name": "Fidelity National Information Services",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2006-11-10"
+    },
+    {
+      "symbol": "FISV",
+      "name": "Fiserv",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2001-04-02"
+    },
+    {
+      "symbol": "FITB",
+      "name": "Fifth Third Bancorp",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Regional Banks",
+      "dateAdded": "1996-03-29"
+    },
+    {
+      "symbol": "FIX",
+      "name": "Comfort Systems USA",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction & Engineering",
+      "dateAdded": "2025-12-22"
+    },
+    {
+      "symbol": "FLEX",
+      "name": "Flex Ltd.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Manufacturing Services",
+      "dateAdded": "2026-06-22"
+    },
+    {
+      "symbol": "FOX",
+      "name": "Fox Corporation (Class B)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Broadcasting",
+      "dateAdded": "2019-03-19"
+    },
+    {
+      "symbol": "FOXA",
+      "name": "Fox Corporation (Class A)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Broadcasting",
+      "dateAdded": "2019-03-19"
+    },
+    {
+      "symbol": "FRT",
+      "name": "Federal Realty Investment Trust",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Retail REITs",
+      "dateAdded": "2016-02-01"
+    },
+    {
+      "symbol": "FSLR",
+      "name": "First Solar",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2022-12-19"
+    },
+    {
+      "symbol": "FTNT",
+      "name": "Fortinet",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "2018-10-11"
+    },
+    {
+      "symbol": "FTV",
+      "name": "Fortive",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2016-07-01"
+    },
+    {
+      "symbol": "GD",
+      "name": "General Dynamics",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "GDDY",
+      "name": "GoDaddy",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Internet Services & Infrastructure",
+      "dateAdded": "2024-06-24"
+    },
+    {
+      "symbol": "GE",
+      "name": "GE Aerospace",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "GEHC",
+      "name": "GE HealthCare",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2023-01-04"
+    },
+    {
+      "symbol": "GEN",
+      "name": "Gen Digital",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "2003-03-25"
+    },
+    {
+      "symbol": "GEV",
+      "name": "GE Vernova",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Heavy Electrical Equipment",
+      "dateAdded": "2024-04-02"
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2004-07-01"
+    },
+    {
+      "symbol": "GIS",
+      "name": "General Mills",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "GL",
+      "name": "Globe Life",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Life & Health Insurance",
+      "dateAdded": "1989-04-30"
+    },
+    {
+      "symbol": "GLW",
+      "name": "Corning Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Components",
+      "dateAdded": "1995-02-27"
+    },
+    {
+      "symbol": "GM",
+      "name": "General Motors",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automobile Manufacturers",
+      "dateAdded": "2013-06-06"
+    },
+    {
+      "symbol": "GNRC",
+      "name": "Generac",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Heavy Electrical Equipment",
+      "dateAdded": "2021-03-22"
+    },
+    {
+      "symbol": "GOOG",
+      "name": "Alphabet Inc. (Class C)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Interactive Media & Services",
+      "dateAdded": "2014-04-03"
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc. (Class A)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Interactive Media & Services",
+      "dateAdded": "2006-04-03"
+    },
+    {
+      "symbol": "GPC",
+      "name": "Genuine Parts Company",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Distributors",
+      "dateAdded": "1973-12-31"
+    },
+    {
+      "symbol": "GPN",
+      "name": "Global Payments",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2016-04-25"
+    },
+    {
+      "symbol": "GRMN",
+      "name": "Garmin",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Consumer Electronics",
+      "dateAdded": "2012-12-12"
+    },
+    {
+      "symbol": "GS",
+      "name": "Goldman Sachs",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Investment Banking & Brokerage",
+      "dateAdded": "2002-07-22"
+    },
+    {
+      "symbol": "GWW",
+      "name": "W. W. Grainger",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "1981-06-30"
+    },
+    {
+      "symbol": "HAL",
+      "name": "Halliburton",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Equipment & Services",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "HAS",
+      "name": "Hasbro",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Leisure Products",
+      "dateAdded": "1984-09-30"
+    },
+    {
+      "symbol": "HBAN",
+      "name": "Huntington Bancshares",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Regional Banks",
+      "dateAdded": "1997-08-28"
+    },
+    {
+      "symbol": "HCA",
+      "name": "HCA Healthcare",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Facilities",
+      "dateAdded": "2015-01-27"
+    },
+    {
+      "symbol": "HD",
+      "name": "Home Depot (The)",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Home Improvement Retail",
+      "dateAdded": "1988-03-31"
+    },
+    {
+      "symbol": "HIG",
+      "name": "Hartford (The)",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "HII",
+      "name": "Huntington Ingalls Industries",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "2018-01-03"
+    },
+    {
+      "symbol": "HLT",
+      "name": "Hilton Worldwide",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "2017-06-19"
+    },
+    {
+      "symbol": "HON",
+      "name": "Honeywell Technologies",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Conglomerates",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "HONA",
+      "name": "Honeywell Aerospace",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "2026-06-29"
+    },
+    {
+      "symbol": "HOOD",
+      "name": "Robinhood Markets",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Investment Banking & Brokerage",
+      "dateAdded": "2025-09-22"
+    },
+    {
+      "symbol": "HPE",
+      "name": "Hewlett Packard Enterprise",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2015-11-02"
+    },
+    {
+      "symbol": "HPQ",
+      "name": "HP Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "1974-12-31"
+    },
+    {
+      "symbol": "HRL",
+      "name": "Hormel Foods",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "2009-03-04"
+    },
+    {
+      "symbol": "HSIC",
+      "name": "Henry Schein",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Distributors",
+      "dateAdded": "2015-03-17"
+    },
+    {
+      "symbol": "HST",
+      "name": "Host Hotels & Resorts",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Hotel & Resort REITs",
+      "dateAdded": "2007-03-20"
+    },
+    {
+      "symbol": "HSY",
+      "name": "Hershey Company (The)",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "HUBB",
+      "name": "Hubbell Incorporated",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2023-10-18"
+    },
+    {
+      "symbol": "HUM",
+      "name": "Humana",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Managed Health Care",
+      "dateAdded": "2012-12-10"
+    },
+    {
+      "symbol": "HWM",
+      "name": "Howmet Aerospace",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "2016-10-21"
+    },
+    {
+      "symbol": "IBKR",
+      "name": "Interactive Brokers",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Investment Banking & Brokerage",
+      "dateAdded": "2025-08-28"
+    },
+    {
+      "symbol": "IBM",
+      "name": "IBM",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "IT Consulting & Other Services",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "ICE",
+      "name": "Intercontinental Exchange",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2007-09-26"
+    },
+    {
+      "symbol": "IDXX",
+      "name": "Idexx Laboratories",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2017-01-05"
+    },
+    {
+      "symbol": "IEX",
+      "name": "IDEX Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2019-08-09"
+    },
+    {
+      "symbol": "IFF",
+      "name": "International Flavors & Fragrances",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Specialty Chemicals",
+      "dateAdded": "1976-03-31"
+    },
+    {
+      "symbol": "ILMN",
+      "name": "Illumina, Inc.",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2026-09-21"
+    },
+    {
+      "symbol": "INCY",
+      "name": "Incyte",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2017-02-28"
+    },
+    {
+      "symbol": "INTC",
+      "name": "Intel",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "1976-12-31"
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2000-12-05"
+    },
+    {
+      "symbol": "INVH",
+      "name": "Invitation Homes",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Single-Family Residential REITs",
+      "dateAdded": "2022-09-19"
+    },
+    {
+      "symbol": "IP",
+      "name": "International Paper",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Paper & Plastic Packaging Products & Materials",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "IQV",
+      "name": "IQVIA",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2017-08-29"
+    },
+    {
+      "symbol": "IR",
+      "name": "Ingersoll Rand",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2020-03-03"
+    },
+    {
+      "symbol": "IRM",
+      "name": "Iron Mountain",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Other Specialized REITs",
+      "dateAdded": "2009-01-06"
+    },
+    {
+      "symbol": "ISRG",
+      "name": "Intuitive Surgical",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2008-06-02"
+    },
+    {
+      "symbol": "IT",
+      "name": "Gartner",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "IT Consulting & Other Services",
+      "dateAdded": "2017-04-05"
+    },
+    {
+      "symbol": "ITW",
+      "name": "Illinois Tool Works",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "1986-02-28"
+    },
+    {
+      "symbol": "IVZ",
+      "name": "Invesco",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2008-08-21"
+    },
+    {
+      "symbol": "J",
+      "name": "Jacobs Solutions",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction & Engineering",
+      "dateAdded": "2007-10-26"
+    },
+    {
+      "symbol": "JBHT",
+      "name": "J.B. Hunt",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Cargo Ground Transportation",
+      "dateAdded": "2015-07-01"
+    },
+    {
+      "symbol": "JBL",
+      "name": "Jabil",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Manufacturing Services",
+      "dateAdded": "2023-12-18"
+    },
+    {
+      "symbol": "JCI",
+      "name": "Johnson Controls",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "2010-08-27"
+    },
+    {
+      "symbol": "JKHY",
+      "name": "Jack Henry & Associates",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2018-11-13"
+    },
+    {
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "1973-06-30"
+    },
+    {
+      "symbol": "JPM",
+      "name": "JPMorgan Chase",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1975-06-30"
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Soft Drinks & Non-alcoholic Beverages",
+      "dateAdded": "2022-06-21"
+    },
+    {
+      "symbol": "KEY",
+      "name": "KeyCorp",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Regional Banks",
+      "dateAdded": "1994-03-01"
+    },
+    {
+      "symbol": "KEYS",
+      "name": "Keysight Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Equipment & Instruments",
+      "dateAdded": "2018-11-06"
+    },
+    {
+      "symbol": "KHC",
+      "name": "Kraft Heinz",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "2015-07-06"
+    },
+    {
+      "symbol": "KIM",
+      "name": "Kimco Realty",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Retail REITs",
+      "dateAdded": "2006-04-04"
+    },
+    {
+      "symbol": "KKR",
+      "name": "KKR & Co.",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2024-06-24"
+    },
+    {
+      "symbol": "KLAC",
+      "name": "KLA Corporation",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductor Materials & Equipment",
+      "dateAdded": "1997-09-30"
+    },
+    {
+      "symbol": "KMB",
+      "name": "Kimberly-Clark",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Household Products",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "KMI",
+      "name": "Kinder Morgan",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Storage & Transportation",
+      "dateAdded": "2012-05-25"
+    },
+    {
+      "symbol": "KO",
+      "name": "Coca-Cola Company (The)",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Soft Drinks & Non-alcoholic Beverages",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "KR",
+      "name": "Kroger",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Food Retail",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "L",
+      "name": "Loews Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Multi-line Insurance",
+      "dateAdded": "1995-05-31"
+    },
+    {
+      "symbol": "LDOS",
+      "name": "Leidos",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Diversified Support Services",
+      "dateAdded": "2019-08-09"
+    },
+    {
+      "symbol": "LEN",
+      "name": "Lennar",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Homebuilding",
+      "dateAdded": "2005-10-04"
+    },
+    {
+      "symbol": "LH",
+      "name": "Labcorp",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Services",
+      "dateAdded": "2004-11-01"
+    },
+    {
+      "symbol": "LHX",
+      "name": "L3Harris",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "2008-09-22"
+    },
+    {
+      "symbol": "LII",
+      "name": "Lennox International",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "2024-12-23"
+    },
+    {
+      "symbol": "LIN",
+      "name": "Linde plc",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Industrial Gases",
+      "dateAdded": "1992-07-01"
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Communications Equipment",
+      "dateAdded": "2026-03-23"
+    },
+    {
+      "symbol": "LLY",
+      "name": "Lilly (Eli)",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "1970-12-31"
+    },
+    {
+      "symbol": "LMT",
+      "name": "Lockheed Martin",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "LNT",
+      "name": "Alliant Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2016-07-01"
+    },
+    {
+      "symbol": "LOW",
+      "name": "Lowe's",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Home Improvement Retail",
+      "dateAdded": "1984-02-29"
+    },
+    {
+      "symbol": "LRCX",
+      "name": "Lam Research",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductor Materials & Equipment",
+      "dateAdded": "2012-06-29"
+    },
+    {
+      "symbol": "LULU",
+      "name": "Lululemon Athletica",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Apparel, Accessories & Luxury Goods",
+      "dateAdded": "2023-10-18"
+    },
+    {
+      "symbol": "LUV",
+      "name": "Southwest Airlines",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Passenger Airlines",
+      "dateAdded": "1994-07-01"
+    },
+    {
+      "symbol": "LVS",
+      "name": "Las Vegas Sands",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Casinos & Gaming",
+      "dateAdded": "2019-10-03"
+    },
+    {
+      "symbol": "LYB",
+      "name": "LyondellBasell",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Specialty Chemicals",
+      "dateAdded": "2012-09-05"
+    },
+    {
+      "symbol": "LYV",
+      "name": "Live Nation Entertainment",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Movies & Entertainment",
+      "dateAdded": "2019-12-23"
+    },
+    {
+      "symbol": "MA",
+      "name": "Mastercard",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2008-07-18"
+    },
+    {
+      "symbol": "MAA",
+      "name": "Mid-America Apartment Communities",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Multi-Family Residential REITs",
+      "dateAdded": "2016-12-02"
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "1998-05-29"
+    },
+    {
+      "symbol": "MAS",
+      "name": "Masco",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "1981-06-30"
+    },
+    {
+      "symbol": "MCD",
+      "name": "McDonald's",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Restaurants",
+      "dateAdded": "1970-06-30"
+    },
+    {
+      "symbol": "MCHP",
+      "name": "Microchip Technology",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2007-09-07"
+    },
+    {
+      "symbol": "MCK",
+      "name": "McKesson",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Distributors",
+      "dateAdded": "1999-01-13"
+    },
+    {
+      "symbol": "MCO",
+      "name": "Moody's Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "1998-07-01"
+    },
+    {
+      "symbol": "MDLZ",
+      "name": "Mondelez International",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "2012-10-02"
+    },
+    {
+      "symbol": "MDT",
+      "name": "Medtronic",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "1986-10-31"
+    },
+    {
+      "symbol": "MET",
+      "name": "MetLife",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Life & Health Insurance",
+      "dateAdded": "2000-12-11"
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Interactive Media & Services",
+      "dateAdded": "2013-12-23"
+    },
+    {
+      "symbol": "MGM",
+      "name": "MGM Resorts",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Casinos & Gaming",
+      "dateAdded": "2017-07-26"
+    },
+    {
+      "symbol": "MKC",
+      "name": "McCormick & Company",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "2003-03-20"
+    },
+    {
+      "symbol": "MLM",
+      "name": "Martin Marietta Materials",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Construction Materials",
+      "dateAdded": "2014-07-02"
+    },
+    {
+      "symbol": "MMM",
+      "name": "3M",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Conglomerates",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "MNST",
+      "name": "Monster Beverage",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Soft Drinks & Non-alcoholic Beverages",
+      "dateAdded": "2012-06-28"
+    },
+    {
+      "symbol": "MO",
+      "name": "Altria",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Tobacco",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "MOS",
+      "name": "Mosaic Company (The)",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Fertilizers & Agricultural Chemicals",
+      "dateAdded": "2011-09-26"
+    },
+    {
+      "symbol": "MPC",
+      "name": "Marathon Petroleum",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Refining & Marketing",
+      "dateAdded": "2011-07-01"
+    },
+    {
+      "symbol": "MPWR",
+      "name": "Monolithic Power Systems",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2021-02-12"
+    },
+    {
+      "symbol": "MRK",
+      "name": "Merck & Co.",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "MRNA",
+      "name": "Moderna",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2021-07-21"
+    },
+    {
+      "symbol": "MRSH",
+      "name": "Marsh McLennan",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Insurance Brokers",
+      "dateAdded": "1987-08-31"
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2026-06-22"
+    },
+    {
+      "symbol": "MS",
+      "name": "Morgan Stanley",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Investment Banking & Brokerage",
+      "dateAdded": "1993-07-29"
+    },
+    {
+      "symbol": "MSCI",
+      "name": "MSCI",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2018-04-04"
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "1994-06-01"
+    },
+    {
+      "symbol": "MSI",
+      "name": "Motorola Solutions",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Communications Equipment",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "MTB",
+      "name": "M&T Bank",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Regional Banks",
+      "dateAdded": "2004-02-23"
+    },
+    {
+      "symbol": "MTD",
+      "name": "Mettler Toledo",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2016-09-06"
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "1994-09-27"
+    },
+    {
+      "symbol": "NCLH",
+      "name": "Norwegian Cruise Line Holdings",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "2017-10-13"
+    },
+    {
+      "symbol": "NDAQ",
+      "name": "Nasdaq, Inc.",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "2008-10-22"
+    },
+    {
+      "symbol": "NDSN",
+      "name": "Nordson Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2022-02-15"
+    },
+    {
+      "symbol": "NEE",
+      "name": "NextEra Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "NEM",
+      "name": "Newmont",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Gold",
+      "dateAdded": "1969-06-30"
+    },
+    {
+      "symbol": "NFLX",
+      "name": "Netflix",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Movies & Entertainment",
+      "dateAdded": "2010-12-20"
+    },
+    {
+      "symbol": "NI",
+      "name": "NiSource",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "2000-11-02"
+    },
+    {
+      "symbol": "NKE",
+      "name": "Nike, Inc.",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Apparel, Accessories & Luxury Goods",
+      "dateAdded": "1988-11-30"
+    },
+    {
+      "symbol": "NOC",
+      "name": "Northrop Grumman",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "2019-11-21"
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Independent Power Producers & Energy Traders",
+      "dateAdded": "2010-01-29"
+    },
+    {
+      "symbol": "NSC",
+      "name": "Norfolk Southern",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Rail Transportation",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "NTAP",
+      "name": "NetApp",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "1999-06-25"
+    },
+    {
+      "symbol": "NTRS",
+      "name": "Northern Trust",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "1998-01-30"
+    },
+    {
+      "symbol": "NUE",
+      "name": "Nucor",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Steel",
+      "dateAdded": "1985-04-30"
+    },
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2001-11-30"
+    },
+    {
+      "symbol": "NVR",
+      "name": "NVR, Inc.",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Homebuilding",
+      "dateAdded": "2019-09-26"
+    },
+    {
+      "symbol": "NWS",
+      "name": "News Corp (Class B)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Publishing",
+      "dateAdded": "2015-09-18"
+    },
+    {
+      "symbol": "NWSA",
+      "name": "News Corp (Class A)",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Publishing",
+      "dateAdded": "2013-08-01"
+    },
+    {
+      "symbol": "NXPI",
+      "name": "NXP Semiconductors",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2021-03-22"
+    },
+    {
+      "symbol": "O",
+      "name": "Realty Income",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Retail REITs",
+      "dateAdded": "2015-04-07"
+    },
+    {
+      "symbol": "ODFL",
+      "name": "Old Dominion",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Cargo Ground Transportation",
+      "dateAdded": "2019-12-09"
+    },
+    {
+      "symbol": "OKE",
+      "name": "Oneok",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Storage & Transportation",
+      "dateAdded": "2010-03-15"
+    },
+    {
+      "symbol": "OKTA",
+      "name": "Okta, Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2026-11-04"
+    },
+    {
+      "symbol": "OMC",
+      "name": "Omnicom Group",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Advertising",
+      "dateAdded": "1997-12-31"
+    },
+    {
+      "symbol": "ON",
+      "name": "ON Semiconductor",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2022-06-21"
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "1989-08-31"
+    },
+    {
+      "symbol": "ORLY",
+      "name": "O'Reilly Automotive",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automotive Retail",
+      "dateAdded": "2009-03-27"
+    },
+    {
+      "symbol": "OTIS",
+      "name": "Otis Worldwide",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2020-04-03"
+    },
+    {
+      "symbol": "OXY",
+      "name": "Occidental Petroleum",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "P",
+      "name": "Everpure",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2026-09-21"
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "2023-06-20"
+    },
+    {
+      "symbol": "PAYX",
+      "name": "Paychex",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Human Resource & Employment Services",
+      "dateAdded": "1998-10-01"
+    },
+    {
+      "symbol": "PCAR",
+      "name": "Paccar",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction Machinery & Heavy Transportation Equipment",
+      "dateAdded": "1980-12-31"
+    },
+    {
+      "symbol": "PCG",
+      "name": "PG&E Corporation",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "2022-10-03"
+    },
+    {
+      "symbol": "PEG",
+      "name": "Public Service Enterprise Group",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "PEP",
+      "name": "PepsiCo",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Soft Drinks & Non-alcoholic Beverages",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "PFE",
+      "name": "Pfizer",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "PFG",
+      "name": "Principal Financial Group",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Life & Health Insurance",
+      "dateAdded": "2002-07-22"
+    },
+    {
+      "symbol": "PG",
+      "name": "Procter & Gamble",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Personal Care Products",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "PGR",
+      "name": "Progressive Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "1997-08-04"
+    },
+    {
+      "symbol": "PH",
+      "name": "Parker Hannifin",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "1985-11-30"
+    },
+    {
+      "symbol": "PHM",
+      "name": "PulteGroup",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Homebuilding",
+      "dateAdded": "1984-04-30"
+    },
+    {
+      "symbol": "PKG",
+      "name": "Packaging Corporation of America",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Paper & Plastic Packaging Products & Materials",
+      "dateAdded": "2017-07-26"
+    },
+    {
+      "symbol": "PLD",
+      "name": "Prologis",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Industrial REITs",
+      "dateAdded": "2003-07-17"
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2024-09-23"
+    },
+    {
+      "symbol": "PM",
+      "name": "Philip Morris International",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Tobacco",
+      "dateAdded": "2008-03-31"
+    },
+    {
+      "symbol": "PNC",
+      "name": "PNC Financial Services",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1988-04-30"
+    },
+    {
+      "symbol": "PNR",
+      "name": "Pentair",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2012-10-01"
+    },
+    {
+      "symbol": "PNW",
+      "name": "Pinnacle West Capital",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1999-10-04"
+    },
+    {
+      "symbol": "PODD",
+      "name": "Insulet Corporation",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2023-03-15"
+    },
+    {
+      "symbol": "PPG",
+      "name": "PPG Industries",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Specialty Chemicals",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "PPL",
+      "name": "PPL Corporation",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2001-10-01"
+    },
+    {
+      "symbol": "PRU",
+      "name": "Prudential Financial",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Life & Health Insurance",
+      "dateAdded": "2002-07-22"
+    },
+    {
+      "symbol": "PSA",
+      "name": "Public Storage",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Self-Storage REITs",
+      "dateAdded": "2005-08-19"
+    },
+    {
+      "symbol": "PSX",
+      "name": "Phillips 66",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Refining & Marketing",
+      "dateAdded": "2012-05-01"
+    },
+    {
+      "symbol": "PTC",
+      "name": "PTC Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2021-04-20"
+    },
+    {
+      "symbol": "PWR",
+      "name": "Quanta Services",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction & Engineering",
+      "dateAdded": "2009-07-01"
+    },
+    {
+      "symbol": "PYPL",
+      "name": "PayPal",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2015-07-20"
+    },
+    {
+      "symbol": "Q",
+      "name": "Qnity Electronics",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductor Materials & Equipment",
+      "dateAdded": "2025-11-03"
+    },
+    {
+      "symbol": "QCOM",
+      "name": "Qualcomm",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "1999-07-22"
+    },
+    {
+      "symbol": "RCL",
+      "name": "Royal Caribbean Group",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Hotels, Resorts & Cruise Lines",
+      "dateAdded": "2014-12-05"
+    },
+    {
+      "symbol": "RDDT",
+      "name": "Reddit",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Interactive Media & Services",
+      "dateAdded": "2026-08-18"
+    },
+    {
+      "symbol": "REG",
+      "name": "Regency Centers",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Retail REITs",
+      "dateAdded": "2017-03-02"
+    },
+    {
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2013-05-01"
+    },
+    {
+      "symbol": "RF",
+      "name": "Regions Financial Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Regional Banks",
+      "dateAdded": "1998-08-28"
+    },
+    {
+      "symbol": "RJF",
+      "name": "Raymond James Financial",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Investment Banking & Brokerage",
+      "dateAdded": "2017-03-20"
+    },
+    {
+      "symbol": "RL",
+      "name": "Ralph Lauren Corporation",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Apparel, Accessories & Luxury Goods",
+      "dateAdded": "2007-02-02"
+    },
+    {
+      "symbol": "RMD",
+      "name": "ResMed",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2017-07-26"
+    },
+    {
+      "symbol": "ROK",
+      "name": "Rockwell Automation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Electrical Components & Equipment",
+      "dateAdded": "2000-03-12"
+    },
+    {
+      "symbol": "ROL",
+      "name": "Rollins, Inc.",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Environmental & Facilities Services",
+      "dateAdded": "2018-10-01"
+    },
+    {
+      "symbol": "ROP",
+      "name": "Roper Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Equipment & Instruments",
+      "dateAdded": "2009-12-23"
+    },
+    {
+      "symbol": "ROST",
+      "name": "Ross Stores",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Apparel Retail",
+      "dateAdded": "2009-12-21"
+    },
+    {
+      "symbol": "RSG",
+      "name": "Republic Services",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Environmental & Facilities Services",
+      "dateAdded": "2008-12-05"
+    },
+    {
+      "symbol": "RTX",
+      "name": "RTX Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "RVTY",
+      "name": "Revvity",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "1985-05-31"
+    },
+    {
+      "symbol": "SBAC",
+      "name": "SBA Communications",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Telecom Tower REITs",
+      "dateAdded": "2017-09-01"
+    },
+    {
+      "symbol": "SBUX",
+      "name": "Starbucks",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Restaurants",
+      "dateAdded": "2000-06-07"
+    },
+    {
+      "symbol": "SCHW",
+      "name": "Charles Schwab Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Investment Banking & Brokerage",
+      "dateAdded": "1997-06-02"
+    },
+    {
+      "symbol": "SHW",
+      "name": "Sherwin-Williams",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Specialty Chemicals",
+      "dateAdded": "1964-06-30"
+    },
+    {
+      "symbol": "SJM",
+      "name": "J.M. Smucker Company (The)",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "2008-11-06"
+    },
+    {
+      "symbol": "SKYD",
+      "name": "Skydance",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Movies & Entertainment",
+      "dateAdded": "1994-09-30"
+    },
+    {
+      "symbol": "SLB",
+      "name": "Schlumberger",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Equipment & Services",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Supermicro",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2024-03-18"
+    },
+    {
+      "symbol": "SNA",
+      "name": "Snap-on",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "1982-09-30"
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2025-11-28"
+    },
+    {
+      "symbol": "SNPS",
+      "name": "Synopsys",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2017-03-16"
+    },
+    {
+      "symbol": "SO",
+      "name": "Southern Company",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "SOLV",
+      "name": "Solventum",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Technology",
+      "dateAdded": "2024-04-01"
+    },
+    {
+      "symbol": "SPG",
+      "name": "Simon Property Group",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Retail REITs",
+      "dateAdded": "2002-06-26"
+    },
+    {
+      "symbol": "SPGI",
+      "name": "S&P Global",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Financial Exchanges & Data",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "SRE",
+      "name": "Sempra",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "2017-03-17"
+    },
+    {
+      "symbol": "STE",
+      "name": "Steris",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2019-12-23"
+    },
+    {
+      "symbol": "STLD",
+      "name": "Steel Dynamics",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Steel",
+      "dateAdded": "2022-12-22"
+    },
+    {
+      "symbol": "STT",
+      "name": "State Street Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2003-03-14"
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2012-07-02"
+    },
+    {
+      "symbol": "STZ",
+      "name": "Constellation Brands",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Distillers & Vintners",
+      "dateAdded": "2005-07-01"
+    },
+    {
+      "symbol": "SW",
+      "name": "Smurfit Westrock",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Paper & Plastic Packaging Products & Materials",
+      "dateAdded": "2024-07-08"
+    },
+    {
+      "symbol": "SWK",
+      "name": "Stanley Black & Decker",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "1982-09-30"
+    },
+    {
+      "symbol": "SWKS",
+      "name": "Skyworks Solutions",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2015-03-12"
+    },
+    {
+      "symbol": "SYF",
+      "name": "Synchrony Financial",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Consumer Finance",
+      "dateAdded": "2015-11-18"
+    },
+    {
+      "symbol": "SYK",
+      "name": "Stryker Corporation",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2000-12-12"
+    },
+    {
+      "symbol": "SYY",
+      "name": "Sysco",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Food Distributors",
+      "dateAdded": "1986-12-31"
+    },
+    {
+      "symbol": "T",
+      "name": "AT&T",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Integrated Telecommunication Services",
+      "dateAdded": "1983-11-30"
+    },
+    {
+      "symbol": "TDG",
+      "name": "TransDigm Group",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "2016-06-03"
+    },
+    {
+      "symbol": "TDY",
+      "name": "Teledyne Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Equipment & Instruments",
+      "dateAdded": "2020-06-22"
+    },
+    {
+      "symbol": "TECH",
+      "name": "Bio-Techne",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2021-08-30"
+    },
+    {
+      "symbol": "TEL",
+      "name": "TE Connectivity",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Manufacturing Services",
+      "dateAdded": "2011-10-17"
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductor Materials & Equipment",
+      "dateAdded": "2020-09-21"
+    },
+    {
+      "symbol": "TFC",
+      "name": "Truist Financial",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1997-12-04"
+    },
+    {
+      "symbol": "TGT",
+      "name": "Target Corporation",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Consumer Staples Merchandise Retail",
+      "dateAdded": "1976-12-31"
+    },
+    {
+      "symbol": "TJX",
+      "name": "TJX Companies",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Apparel Retail",
+      "dateAdded": "1985-09-30"
+    },
+    {
+      "symbol": "TKO",
+      "name": "TKO Group Holdings",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Movies & Entertainment",
+      "dateAdded": "2025-03-24"
+    },
+    {
+      "symbol": "TMO",
+      "name": "Thermo Fisher Scientific",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2004-08-03"
+    },
+    {
+      "symbol": "TMUS",
+      "name": "T-Mobile US",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Wireless Telecommunication Services",
+      "dateAdded": "2019-07-15"
+    },
+    {
+      "symbol": "TPL",
+      "name": "Texas Pacific Land Corporation",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Exploration & Production",
+      "dateAdded": "2024-11-26"
+    },
+    {
+      "symbol": "TPR",
+      "name": "Tapestry, Inc.",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Apparel, Accessories & Luxury Goods",
+      "dateAdded": "2004-09-01"
+    },
+    {
+      "symbol": "TRGP",
+      "name": "Targa Resources",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Storage & Transportation",
+      "dateAdded": "2022-10-12"
+    },
+    {
+      "symbol": "TRMB",
+      "name": "Trimble Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2021-01-21"
+    },
+    {
+      "symbol": "TROW",
+      "name": "T. Rowe Price",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Asset Management & Custody Banks",
+      "dateAdded": "2019-07-29"
+    },
+    {
+      "symbol": "TRV",
+      "name": "Travelers Companies (The)",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "2002-08-21"
+    },
+    {
+      "symbol": "TSCO",
+      "name": "Tractor Supply",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Other Specialty Retail",
+      "dateAdded": "2014-01-24"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Automobile Manufacturers",
+      "dateAdded": "2020-12-21"
+    },
+    {
+      "symbol": "TSN",
+      "name": "Tyson Foods",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Packaged Foods & Meats",
+      "dateAdded": "2005-08-10"
+    },
+    {
+      "symbol": "TT",
+      "name": "Trane Technologies",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Building Products",
+      "dateAdded": "2010-11-17"
+    },
+    {
+      "symbol": "TTWO",
+      "name": "Take-Two Interactive",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Interactive Home Entertainment",
+      "dateAdded": "2018-03-19"
+    },
+    {
+      "symbol": "TWLO",
+      "name": "Twilio",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Systems Software",
+      "dateAdded": "2026-10-06"
+    },
+    {
+      "symbol": "TXN",
+      "name": "Texas Instruments",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Semiconductors",
+      "dateAdded": "2001-03-12"
+    },
+    {
+      "symbol": "TXT",
+      "name": "Textron",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Aerospace & Defense",
+      "dateAdded": "1978-12-31"
+    },
+    {
+      "symbol": "TYL",
+      "name": "Tyler Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2020-06-22"
+    },
+    {
+      "symbol": "UAL",
+      "name": "United Airlines Holdings",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Passenger Airlines",
+      "dateAdded": "2015-09-03"
+    },
+    {
+      "symbol": "UBER",
+      "name": "Uber",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Passenger Ground Transportation",
+      "dateAdded": "2023-12-18"
+    },
+    {
+      "symbol": "UDR",
+      "name": "UDR, Inc.",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Multi-Family Residential REITs",
+      "dateAdded": "2016-03-07"
+    },
+    {
+      "symbol": "UHS",
+      "name": "Universal Health Services",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Facilities",
+      "dateAdded": "2014-09-20"
+    },
+    {
+      "symbol": "ULTA",
+      "name": "Ulta Beauty",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Other Specialty Retail",
+      "dateAdded": "2016-04-18"
+    },
+    {
+      "symbol": "UNH",
+      "name": "UnitedHealth Group",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Managed Health Care",
+      "dateAdded": "1994-07-01"
+    },
+    {
+      "symbol": "UNP",
+      "name": "Union Pacific Corporation",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Rail Transportation",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "UPS",
+      "name": "United Parcel Service",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Air Freight & Logistics",
+      "dateAdded": "2002-07-22"
+    },
+    {
+      "symbol": "URI",
+      "name": "United Rentals",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Trading Companies & Distributors",
+      "dateAdded": "2014-09-20"
+    },
+    {
+      "symbol": "USB",
+      "name": "U.S. Bancorp",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1999-11-01"
+    },
+    {
+      "symbol": "V",
+      "name": "Visa Inc.",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2009-12-21"
+    },
+    {
+      "symbol": "VEEV",
+      "name": "Veeva Systems",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Technology",
+      "dateAdded": "2026-05-07"
+    },
+    {
+      "symbol": "VICI",
+      "name": "Vici Properties",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Hotel & Resort REITs",
+      "dateAdded": "2022-06-08"
+    },
+    {
+      "symbol": "VLO",
+      "name": "Valero Energy",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Refining & Marketing",
+      "dateAdded": "2002-12-20"
+    },
+    {
+      "symbol": "VLTO",
+      "name": "Veralto",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Environmental & Facilities Services",
+      "dateAdded": "2023-10-02"
+    },
+    {
+      "symbol": "VMC",
+      "name": "Vulcan Materials Company",
+      "sector": "materials",
+      "gicsSector": "Materials",
+      "subIndustry": "Construction Materials",
+      "dateAdded": "1999-06-30"
+    },
+    {
+      "symbol": "VMRK",
+      "name": "Vivmark Residential",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Multi-Family Residential REITs",
+      "dateAdded": "2001-12-03"
+    },
+    {
+      "symbol": "VRSK",
+      "name": "Verisk Analytics",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Research & Consulting Services",
+      "dateAdded": "2015-10-08"
+    },
+    {
+      "symbol": "VRSN",
+      "name": "Verisign",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Internet Services & Infrastructure",
+      "dateAdded": "2006-02-01"
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Electrical Components & Equipment",
+      "dateAdded": "2026-03-23"
+    },
+    {
+      "symbol": "VRTX",
+      "name": "Vertex Pharmaceuticals",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Biotechnology",
+      "dateAdded": "2013-09-23"
+    },
+    {
+      "symbol": "VST",
+      "name": "Vistra Corp.",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2024-05-08"
+    },
+    {
+      "symbol": "VTR",
+      "name": "Ventas",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Health Care REITs",
+      "dateAdded": "2009-03-04"
+    },
+    {
+      "symbol": "VTRS",
+      "name": "Viatris",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "2004-04-23"
+    },
+    {
+      "symbol": "VYLR",
+      "name": "Vylor",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Agricultural Products & Services",
+      "dateAdded": "2026-10-01"
+    },
+    {
+      "symbol": "VZ",
+      "name": "Verizon",
+      "sector": "communication",
+      "gicsSector": "Communication Services",
+      "subIndustry": "Integrated Telecommunication Services",
+      "dateAdded": "1983-11-30"
+    },
+    {
+      "symbol": "WAB",
+      "name": "Wabtec",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Construction Machinery & Heavy Transportation Equipment",
+      "dateAdded": "2019-02-27"
+    },
+    {
+      "symbol": "WAT",
+      "name": "Waters Corporation",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Life Sciences Tools & Services",
+      "dateAdded": "2002-01-02"
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday, Inc.",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Application Software",
+      "dateAdded": "2024-12-23"
+    },
+    {
+      "symbol": "WDC",
+      "name": "Western Digital",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Technology Hardware, Storage & Peripherals",
+      "dateAdded": "2009-07-01"
+    },
+    {
+      "symbol": "WEC",
+      "name": "WEC Energy Group",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Electric Utilities",
+      "dateAdded": "2008-10-31"
+    },
+    {
+      "symbol": "WELL",
+      "name": "Welltower",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Health Care REITs",
+      "dateAdded": "2009-01-30"
+    },
+    {
+      "symbol": "WFC",
+      "name": "Wells Fargo",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Diversified Banks",
+      "dateAdded": "1976-06-30"
+    },
+    {
+      "symbol": "WM",
+      "name": "Waste Management",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Environmental & Facilities Services",
+      "dateAdded": "1998-08-31"
+    },
+    {
+      "symbol": "WMB",
+      "name": "Williams Companies",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Oil & Gas Storage & Transportation",
+      "dateAdded": "1975-03-31"
+    },
+    {
+      "symbol": "WMT",
+      "name": "Walmart",
+      "sector": "consumer-staples",
+      "gicsSector": "Consumer Staples",
+      "subIndustry": "Consumer Staples Merchandise Retail",
+      "dateAdded": "1982-08-31"
+    },
+    {
+      "symbol": "WRB",
+      "name": "W. R. Berkley Corporation",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Property & Casualty Insurance",
+      "dateAdded": "2019-12-05"
+    },
+    {
+      "symbol": "WSM",
+      "name": "Williams-Sonoma, Inc.",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Homefurnishing Retail",
+      "dateAdded": "2025-03-24"
+    },
+    {
+      "symbol": "WST",
+      "name": "West Pharmaceutical Services",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Supplies",
+      "dateAdded": "2020-05-22"
+    },
+    {
+      "symbol": "WTW",
+      "name": "Willis Towers Watson",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Insurance Brokers",
+      "dateAdded": "2016-01-05"
+    },
+    {
+      "symbol": "WY",
+      "name": "Weyerhaeuser",
+      "sector": "real-estate",
+      "gicsSector": "Real Estate",
+      "subIndustry": "Timber REITs",
+      "dateAdded": "1979-10-01"
+    },
+    {
+      "symbol": "WYNN",
+      "name": "Wynn Resorts",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Casinos & Gaming",
+      "dateAdded": "2008-11-14"
+    },
+    {
+      "symbol": "XEL",
+      "name": "Xcel Energy",
+      "sector": "utilities",
+      "gicsSector": "Utilities",
+      "subIndustry": "Multi-Utilities",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "XOM",
+      "name": "ExxonMobil",
+      "sector": "energy",
+      "gicsSector": "Energy",
+      "subIndustry": "Integrated Oil & Gas",
+      "dateAdded": "1957-03-04"
+    },
+    {
+      "symbol": "XYL",
+      "name": "Xylem Inc.",
+      "sector": "industrials",
+      "gicsSector": "Industrials",
+      "subIndustry": "Industrial Machinery & Supplies & Components",
+      "dateAdded": "2011-11-01"
+    },
+    {
+      "symbol": "XYZ",
+      "name": "Block, Inc.",
+      "sector": "financials",
+      "gicsSector": "Financials",
+      "subIndustry": "Transaction & Payment Processing Services",
+      "dateAdded": "2025-07-23"
+    },
+    {
+      "symbol": "YUM",
+      "name": "Yum! Brands",
+      "sector": "consumer-discretionary",
+      "gicsSector": "Consumer Discretionary",
+      "subIndustry": "Restaurants",
+      "dateAdded": "1997-10-06"
+    },
+    {
+      "symbol": "ZBH",
+      "name": "Zimmer Biomet",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Health Care Equipment",
+      "dateAdded": "2001-08-07"
+    },
+    {
+      "symbol": "ZBRA",
+      "name": "Zebra Technologies",
+      "sector": "technology",
+      "gicsSector": "Information Technology",
+      "subIndustry": "Electronic Equipment & Instruments",
+      "dateAdded": "2019-12-23"
+    },
+    {
+      "symbol": "ZTS",
+      "name": "Zoetis",
+      "sector": "healthcare",
+      "gicsSector": "Health Care",
+      "subIndustry": "Pharmaceuticals",
+      "dateAdded": "2013-06-21"
+    }
+  ]
+}

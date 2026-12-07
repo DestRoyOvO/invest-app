@@ -216,11 +216,13 @@ depend on the pinned day skip themselves. Each test installs the server's curren
 per-client limits (20 AI notes in 10 minutes, the sign-in limit) apply to each test as to separate visitors: reruns and
 `--repeat-each` do not run into the limits, which keep their production values.
 
-Projects: `desktop` (1440x900) and `phone` (390x844, touch). Locally they run in Google Chrome; set `E2E_CHANNEL=chromium`
-to use Playwright's bundled Chromium (`npx playwright install chromium`). Failures keep a trace and a screenshot in
-`test-results/` (`npx playwright show-trace <path>`). A page that fails to load with `net::ERR_NO_BUFFER_SPACE` means
-the machine ran out of sockets (on Windows, another program holding thousands of them): close it or run with fewer
-workers (`--workers=2`).
+Projects: `desktop` (1440x900) and `phone` (390x844, touch). Locally they run in Google Chrome; set
+`E2E_CHANNEL=chromium` to use Playwright's bundled Chromium (`npx playwright install chromium`). Either way a headless
+run is in the new headless mode: the config passes the channel on by name, because without one Playwright runs the
+headless shell, where the notification permission is `denied` before a page has asked and `alerts.spec.ts` fails.
+Failures keep a trace and a screenshot in `test-results/` (`npx playwright show-trace <path>`). A page that fails to
+load with `net::ERR_NO_BUFFER_SPACE` means the machine ran out of sockets (on Windows, another program holding thousands
+of them): close it or run with fewer workers (`--workers=2`).
 
 The global setup signs in once through `/api/auth/login` and stores the session in `e2e/.auth/state.json` (gitignored).
 The production cookie is `__Host-is_session` with `Secure`; browsers treat `http://127.0.0.1` as a secure context, so it
@@ -252,6 +254,7 @@ The specs:
 | `calendar.spec.ts` | The events calendar on the pinned Saturday, from the default watchlist with two of its names held: the fixture's scheduled reports (NVDA and MSFT this week; AAPL, GOOGL and AMZN next week) and AAPL's ex-dividend date with ten times the dividend per share of the dividends API. Each period's agenda equals the feed's events in the agenda's order: day headings that read right for a Saturday, and within a day ex-dates first, then by time with a US report at its session slot, holdings before watchlist names. Rows show their time slots and money at stake. Also covered: the macro releases of the committed schedule in the agenda and the side panel; the group chips (counts, what each shows, kept in `investseek:calendar:v1` across a reload, with a Top 78 position outside the lists read from the feed); and the overview's week ahead listing the same week in the same order. |
 | `screener.spec.ts` | The screener against `/api/screener`. Filters (sector, P/E, market cap) are checked against the snapshot rows and the cells. Each stock preset is checked against the rule its hint states, with its count, column set and order. Each column set shows its columns (two on the phone). The ETF universe: the 26 funds by net assets, the four presets that apply to funds, and every fund column set; each of them fits beside the filter rail at 1440px. Also: sorting both ways and back, a copied link reopening the screen in a new page, the CSV export, saved screens (save, reload, reopen, update, delete and undo), the watch star, and the phone's filter sheet. Every Discover list (movers, idea lists, trending) matches its API answer with the count in its caption, above the stated $1B floor; the lists on screen are checked again at $10B, which must drop stocks they show at $1B. |
 | `lab.spec.ts` | The factor lab against the committed research files: every pre-registered factor test with its IC, signs, t statistics, Holm-adjusted p and the verdict tally; the track record's row, reading-name, return and whisker colours as `isConcentrated` and `selectionTone` decide at each horizon, read by column head (no reading of the committed file is concentrated, so `components/lab/ReadingTrackPanel.test.ts` renders one and the spec notes it); the risk calibration's range coverage and persistence. |
+| `long-term.spec.ts` | The long-term page and the factor lab's ML panel against the committed files they are drawn from (`lib/long-term.json`, `lib/ml-research.json`): the findings' figures and the ranking's status, with no model percentile column unless the ranking was adopted; a row per holding length for each fund picked; the counts of the fifth filter; a name put into the basket from the table and taken out again, with the address bar following; a `?basket=` link that reopens the basket without names the page does not know; and in the lab the verdict, the IC table's columns, each condition of the adoption rule and the note that says when each was set (desktop). The basket's risk figures are covered by `components/long-term/basket.test.ts`. |
 | `notes.spec.ts` | Thesis notes: a thesis written from `/notes` (its empty state) and with N on a quote page, with every field and an entry stamped with the price of the moment, kept in `investseek:notes:v1` in `lib/notes.ts`'s format across a reload; the sample AAPL note on its quote page, entries, edits, an alert at the stop, deletions with Undo; the list in review order (overdue first) with tag filters, each target and stop read in its own column (on phones in the labelled line under the thesis) with its distance from the quotes the page reads. |
 | `alerts.spec.ts` | Local alerts: a rule of each of the six kinds created in the editor, with day moves up and down and P&L rules for a gain and a loss, and which ones trigger computed from the quotes, positions and report date (the bell's name and badge, rules table, history, alert center); pause, edit (a new level re-arms, also a rule that already fired; a new note does not) and delete with Undo across a reload; a price level crossed on several sessions while no tab was open, replayed from daily bars (the first session and the count); the notification permission asked for only from a click; the toasts of an alert that triggers when saved, announced once at the screen's edge and carried into the next editor on phones without a second announcement, clear of Save alert and Cancel. |
 | `settings.spec.ts` | Display preferences from the server's first paint, on the desktop: theme (dark, light, system following the browser's color scheme), language (`<html lang>`, the interface, price colors kept), price colors (the computed colors of an up and a down change against the design tokens) and density (a table's row height), each in its cookie and in the `<html>` of the next document. |
@@ -306,8 +309,8 @@ the overview, world markets, a sector (`/sector/technology`), the screener and d
 its exposure, risk and correlation tabs, the calendar, alerts, notes, the AAPL quote with each of its tabs (financials,
 earnings, analysts, dividends, ownership), a fund (`/stock/SPY` and its dividends), a mutual fund outside the app's lists
 (`/stock/VFIAX`: the fixture data makes any four letters and an X a fund), an index (`/stock/%5EGSPC`), a crypto pair
-(`BTC-USD`), a currency pair (`EURUSD=X`), a future (`GC=F`), a Hong Kong listing (`0700.HK`), the factor lab, the data
-page, help, `/unlock` (a public site redirects it home) and four not-found pages: `/stock/ZZZZ` (a well-formed symbol
+(`BTC-USD`), a currency pair (`EURUSD=X`), a future (`GC=F`), a Hong Kong listing (`0700.HK`), the factor lab, the
+long-term page, the data page, help, `/unlock` (a public site redirects it home) and four not-found pages: `/stock/ZZZZ` (a well-formed symbol
 the data source does not know, which answers 200 on purpose and shows the not-found view once the stock API answers 404),
 `/stock/%24%24%24` (a symbol that cannot exist, which answers 404 from the server), `/stock/%E0%A4%A` (a malformed
 percent-escape, which `proxy.ts` redirects to the escaped path `/stock/%25E0%25A4%25A`, a 404) and `/no-such-page`. The
@@ -385,13 +388,16 @@ Color contrast passes in both themes on every page checked; `npx tsx scripts/che
 
 ## CI
 
-`.github/workflows/ci.yml` has two jobs:
+`.github/workflows/ci.yml` has three jobs:
 
 - **check**: lint, typecheck, unit tests, the production build and an audit of production dependencies.
 - **e2e**: Node from `.nvmrc`, `npm ci`, Playwright's browsers cached by the Playwright version in the lockfile,
   `npx playwright install --with-deps chromium`, then `npx playwright test`, which builds and starts its own servers. In
-  CI the suite uses the bundled Chromium, two workers and one retry. On failure the HTML report and the traces are
-  uploaded as the `playwright-report` artifact.
+  CI the suite uses the bundled Chromium in the new headless mode, two workers and one retry. On failure the HTML
+  report and the traces are uploaded as the `playwright-report` artifact.
+- **research**: Python 3.13, `python -m pip install -r research/requirements.txt`, then `python -m pytest -q` in
+  `research/`: the study's unit tests, the whole command line on a synthetic market, and that `docs/ml-model.md` is what
+  the generator prints for the committed `lib/ml-research.json` and `lib/long-term.json`. No market data is downloaded.
 
 ## Current state
 

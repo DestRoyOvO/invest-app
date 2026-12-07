@@ -170,6 +170,7 @@ export function pageHeading(href: string): string {
     "/alerts": en.alerts.title,
     "/notes": en.notes.title,
     "/lab": en.lab.title,
+    "/long-term": en.longterm.title,
     "/data": en.data.title,
     "/help": en.help.page.title,
   };

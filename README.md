@@ -39,9 +39,10 @@ Before building more on its quant layer, version 0.3.0 tested it on pinned data 
 - **Return signals: none found predictive.** The technical score (momentum, trend, RSI, volume), recomputed for every session of 78 large US stocks from 2016-01-04 to 2026-11-06, has a mean daily rank IC of −0.005 / −0.010 / −0.017 at 5 / 10 / 20 sessions, with Newey-West t of −0.64 / −1.06 / −1.43. No horizon reaches |t| = 2. On the holdout decade before the model's first evaluation (2014-01-02 to 2024-04-29, which overlaps the window above) its 10-session IC is −0.004 (t −0.39); v4 dropped the volatility regime after seeing those years, so for the current model it is no longer an independent test.
 - **Factors: 0 of 21 tests pass.** Seven factors fixed in advance (12-1 momentum, short-term reversal, 52-week high, low volatility, low beta, the technical score and an equal-weight composite) were tested at 5, 21 and 63 sessions. None passes, even before correction: the smallest raw p is 0.063 (Holm-adjusted 1.00). With 78 names the smallest IC this design can detect is 0.033 to 0.107, above typical large-cap factor ICs, so the honest reading is "cannot tell", not "disproven".
 - **The hindsight gap.** The universe is today's large caps, picked with hindsight. Equal-weighted, it returned 19.1% a year over the window, against 12.0% for RSP (the equal-weight S&P 500) and 14.6% for SPY. A backtest on such a list starts 4.6 to 7.1 points a year ahead before any signal does anything.
+- **A machine-learned ranking: met its rule, not adopted.** Three rankings of S&P 500 stocks built from prices and volume alone (a composite of five style factors that fits nothing, ridge regression and LightGBM, each refitted yearly on earlier data) were tested out of sample from 2006 to 2023, with one primary test fixed in advance. LightGBM at 63 sessions has a mean rank IC of +0.041 (t 2.59), positive in every subperiod and again in a 2023 to 2026 holdout (+0.020 over 11 dates; computed again after a price-floor fix made once the holdout had been seen, +0.021 before it). The app still does not show the ranking. The universe is today's index members, and the same pipeline's IC rises to +0.079 when stocks are added before they joined the index: the more hindsight a universe holds, the larger the IC. The score buys small, beaten-down, volatile members, which is the trade a universe of survivors flatters, because the companies that did not pull through are missing from it. So a pass on this universe is recorded and waits for a point-in-time one ([docs/ml-model.md](docs/ml-model.md)).
 - **Risk is forecastable.** A fixed blend of 20- and 252-session variance gives 10-session ranges that held 71.8% of moves within ±1σ and 94.5% within ±2σ (68.3% and 95.4% for normal returns). Trailing 63-session volatility ranks next quarter's volatility with a mean rank correlation of 0.72, and trailing one-year beta ranks next quarter's beta at 0.77.
 
-So the app forecasts ranges instead of ranking stocks. The score is shown in neutral ink as "short-term relative strength", factors appear as percentiles next to their measured evidence, risk panels carry their measured calibration, and the AI receives the same facts. The details are in [docs/evaluation.md](docs/evaluation.md) (`npm run evaluate`), [docs/factor-research.md](docs/factor-research.md) (`npm run research`) and [docs/signal-model.md](docs/signal-model.md), and in the factor lab, `/lab` in the running app ([screenshot](docs/screenshots/lab-dark-en.png)).
+So the app forecasts ranges instead of ranking stocks. The score is shown in neutral ink as "short-term relative strength", factors appear as percentiles next to their measured evidence, risk panels carry their measured calibration, and the AI receives the same facts. The details are in [docs/evaluation.md](docs/evaluation.md) (`npm run evaluate`), [docs/factor-research.md](docs/factor-research.md) (`npm run research`) and [docs/signal-model.md](docs/signal-model.md), and in the factor lab, `/lab` in the running app ([screenshot](docs/screenshots/lab-dark-en.png)). What the data does support for someone who means to hold for years is on the long-term page, `/long-term`.
 
 ## Feature tour
 
@@ -71,7 +72,7 @@ Every screen has a function code. Type it in the command bar (`/`), or press `g`
 
 ### Research
 
-Security functions take a ticker and, typed alone, use the last symbol you viewed. `LAB` is global.
+Security functions take a ticker and, typed alone, use the last symbol you viewed. `LAB` and `LT` are global.
 
 | Code | Keys | What it does |
 |---|---|---|
@@ -85,7 +86,8 @@ Security functions take a ticker and, typed alone, use the last symbol you viewe
 | `HDS` | | Ownership: insider and institutional shares, six months of insider buying and selling, the latest insider trades and the largest institutions. |
 | `RISK` | | Risk forecast: the expected range over the next 10 sessions at ±1σ and ±2σ, forecast volatility, volatility percentiles against the stock's own year and the universe, beta, and how often stocks in its volatility quintile fell 10% or more from a peak within a month. |
 | `COMP` | | Compare: `COMP AAPL MSFT SPY` draws up to three other symbols on the first one's chart, on a percentage scale. |
-| `LAB` | `g l` | Factor lab: every test behind the quant numbers with its statistics (factor ICs and Holm p-values by horizon and subperiod, quintile spreads, the track record of each reading, the hindsight gap, risk calibration and statistical power). |
+| `LAB` | `g l` | Factor lab: every test behind the quant numbers with its statistics (factor ICs and Holm p-values by horizon and subperiod, quintile spreads, the track record of each reading, the hindsight gap, risk calibration and statistical power), and the ML ranking model with the rule it was held to. |
+| `LT` | `g y` | Long-term holding: every holding period in the history of SPY, QQQ and RSP (how many ended higher, the range of annualized returns, the falls on the way); a year's risk by fifth of trailing volatility among S&P 500 members; the constituents' risk profile (one-year volatility, forecast volatility, beta, the deepest fall of five years); and a basket of up to 24 names with its volatility, beta, deepest fall and average correlation over the last year, computed like the portfolio page's. It describes history and risk and recommends nothing. |
 
 ### Tools
 
@@ -129,7 +131,7 @@ Open the command bar with `/` or `Ctrl K` (`⌘ K` on a Mac). The grammar lives 
 | `?` | Show the shortcuts, including the current page's keys |
 | `Esc` | Close the innermost panel or dialog |
 | `↑` `↓` `Enter` | Move through and open command bar results |
-| `g`, then a letter | Go to a function: `m` MKT, `x` WEI, `r` GC, `s` SECT, `f` EQS, `t` MOST, `w` WL, `p` PORT, `e` EVTS, `a` ALRT, `n` NOTE, `q` QT, `l` LAB, `d` DATA, `h` HELP |
+| `g`, then a letter | Go to a function: `m` MKT, `x` WEI, `r` GC, `s` SECT, `f` EQS, `t` MOST, `w` WL, `p` PORT, `e` EVTS, `a` ALRT, `n` NOTE, `q` QT, `l` LAB, `y` LT, `d` DATA, `h` HELP |
 | `a` `p` `n` `!` `w` | On a quote page: watchlist, position, notes, alert, why is it moving |
 | `[` `]` `l` | On a quote page: previous or next chart range, log scale |
 | `Alt ↑` `Alt ↓` | On the watchlist: move the focused row in your own order |
@@ -234,6 +236,8 @@ flowchart LR
 
 Both scripts read the same bar cache (run `npm run research -- --offline` after `npm run evaluate`), so the three JSON files carry the same data hash, `0e311412` for the published run, and rerunning on the cached bars reproduces every number exactly. Unit tests fail when the model's weights or thresholds change without a new evaluation, when the files come from different downloads, or when the copy in the app no longer matches the research.
 
+The ML ranking study is a separate offline pipeline in Python ([research/](research/README.md)). `npm run ml:universe` and `npm run ml:bars` fetch the S&P 500 constituents and their daily bars from 1998, checking every symbol's identity; `python -m mlrank.run research --unblind` runs the walk-forward study under the settings pinned in `research/config.json` and writes `lib/ml-research.json`, `lib/long-term.json` and [docs/ml-model.md](docs/ml-model.md). `lib/ml-research.test.ts` holds the committed files to their shape, to the pinned settings and to each other. The factor lab's ML panel and the long-term page read them; nothing in Python runs when the app runs.
+
 ## Data sources and limits
 
 | Source | What | How fresh in the app | Limits |
@@ -248,7 +252,7 @@ What is cached where:
 - **Server memory, per process:** the market data caches (up to 3,000 entries plus 5,000 quotes), one Yahoo session cookie and crumb, the AI note cache (up to 200 notes for 15 minutes), the rate limits and the daily AI budget. Nothing is written to disk, and a restart starts clean.
 - **CDN, public mode only:** API responses for 5 seconds to an hour.
 - **Browser:** SWR's in-memory cache; `localStorage` for everything personal (watchlist, positions, notes, alerts and their log, saved screens, chart settings, recent symbols, AI notes and chats); cookies for display preferences and the session.
-- **Research runs:** the bar cache of `npm run evaluate` lives outside the repository.
+- **Research runs:** the bar caches of `npm run evaluate` and `npm run ml:bars` live outside the repository.
 
 ## Self-hosting
 
@@ -344,6 +348,8 @@ Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.
 | `npm run screenshots` | Regenerates the screenshots above from the fixture data ([how](docs/testing.md#screenshots)) |
 | `npm run evaluate` | Universe evaluation of the technical score: downloads daily bars from 2013 for the 78 stocks, SPY and RSP, and rewrites `docs/evaluation.md` and `lib/signal-evaluation.json` (`-- --offline` reruns from the cache) |
 | `npm run research` | Pre-registered factor study and risk calibration: rewrites `docs/factor-research.md`, `lib/factor-research.json` and `lib/risk-calibration.json` (run `-- --offline` after `evaluate` to use the same bars) |
+| `npm run ml:universe` | The S&P 500 constituent list for the ML ranking study: rewrites `research/universe/sp500.json` |
+| `npm run ml:bars` | Daily bars from 1998 for the constituents, SPY, QQQ and RSP into a cache outside the repository, with identity checks on every symbol. The study itself is Python: see [research/README.md](research/README.md) |
 
 Other tools, run with `npx tsx`: `scripts/check-contrast.ts` (WCAG contrast of every design token pair), `scripts/check-links.ts` (relative links and images in the Markdown docs) and `scripts/smoke-yahoo.ts` (the live Yahoo contract; add `--conditions=react-server`).
 
@@ -353,7 +359,7 @@ Other tools, run with `npx tsx`: `scripts/check-contrast.ts` (WCAG contrast of e
 - **CI:** lint, typecheck, unit tests, a production build, an audit of production dependencies and the end-to-end suite on every pull request and every push to `main`. A second workflow builds the Docker image and waits for its health check when deployment files change, and a weekday canary checks the live Yahoo contract.
 
 <!-- e2e: the end-to-end suite is described only in this block and its twin in README.zh-CN.md; other docs link here. Keep both blocks in step. -->
-**End-to-end and accessibility:** `npm run e2e` builds the app and runs the Playwright suite against synthetic fixture data (`MARKET_DATA_SOURCE=fixtures`) and a mock LLM, with the server's network blocked and its clock pinned, so it never calls Yahoo or DeepSeek. It opens every page route on a desktop and a phone viewport, runs axe on each page, the command bar and the AI chat in both themes, and walks through what each page does in 17 functional specs (My day, the chart workstation, positions and risk, backups and imports, the calendar, the screener, notes, alerts, settings, the AI chat and more), computing every figure it expects from the app's own API answers. [docs/testing.md](docs/testing.md) is the reference.
+**End-to-end and accessibility:** `npm run e2e` builds the app and runs the Playwright suite against synthetic fixture data (`MARKET_DATA_SOURCE=fixtures`) and a mock LLM, with the server's network blocked and its clock pinned, so it never calls Yahoo or DeepSeek. It opens every page route on a desktop and a phone viewport, runs axe on each page, the command bar and the AI chat in both themes, and walks through what each page does in 18 functional specs (My day, the chart workstation, positions and risk, backups and imports, the calendar, the screener, notes, alerts, settings, the AI chat and more), computing every figure it expects from the app's own API answers. [docs/testing.md](docs/testing.md) is the reference.
 <!-- /e2e -->
 
 ## Project structure

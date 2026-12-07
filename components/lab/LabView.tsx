@@ -10,6 +10,7 @@ import { HindsightPanel, MethodPanel, PowerPanel, RerunPanel } from "./ContextPa
 import { FACTOR_RESEARCH, RISK_CALIBRATION } from "./data";
 import { researchTally } from "./evidence";
 import { FactorTestsPanel, RobustnessPanel } from "./FactorTestsPanel";
+import { MlModelPanel } from "./MlModelPanel";
 import { ReadingTrackPanel } from "./ReadingTrackPanel";
 import { RiskCalibrationPanel } from "./RiskCalibrationPanel";
 import { formatCorrelation, formatP, pct, yearSpan } from "./stats-format";
@@ -113,6 +114,7 @@ export function LabView() {
       <div className="flex min-w-0 flex-col gap-px">
         <FactorTestsPanel />
         <RobustnessPanel />
+        <MlModelPanel />
         <ReadingTrackPanel />
         <HindsightPanel />
       </div>

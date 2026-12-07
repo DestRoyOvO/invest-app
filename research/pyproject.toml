@@ -1,0 +1,9 @@
+[project]
+name = "mlrank"
+version = "1.0.0"
+description = "Offline research for InvestSeek's cross-sectional ranking model"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

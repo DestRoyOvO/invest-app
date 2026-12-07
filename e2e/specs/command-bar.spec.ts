@@ -53,10 +53,10 @@ test.describe("desktop", () => {
   });
 
   test("function codes open their pages", async ({ page, app }) => {
-    // Eleven pages in a row: more time on a busy machine.
+    // Twelve pages in a row: more time on a busy machine.
     test.slow();
     await app.goto("/");
-    for (const code of ["WL", "PORT", "EVTS", "EQS", "MOST", "MKT", "WEI", "GC", "LAB", "DATA", "HELP"]) {
+    for (const code of ["WL", "PORT", "EVTS", "EQS", "MOST", "MKT", "WEI", "GC", "LAB", "LT", "DATA", "HELP"]) {
       const href = functionHref(byCode(code));
       if (code === "GC") {
         // GC opens a part of the world markets page, open already after WEI: the Treasury curve, which heads the right

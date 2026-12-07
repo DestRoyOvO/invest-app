@@ -36,7 +36,7 @@ describe("buildPalette", () => {
     const lines = summary(items);
     expect(lines.slice(0, 4)).toEqual(["recents:NVDA", "recents:KO", "watchlist:MSFT", "watchlist:SPY"]);
     const functions = items.filter((item) => item.kind === "function");
-    expect(functions).toHaveLength(16);
+    expect(functions).toHaveLength(17);
     expect(lines).toContain("fn:QT:AAPL");
     expect(lines).not.toContain("fn:GP:AAPL");
   });
