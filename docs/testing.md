@@ -388,13 +388,16 @@ Color contrast passes in both themes on every page checked; `npx tsx scripts/che
 
 ## CI
 
-`.github/workflows/ci.yml` has two jobs:
+`.github/workflows/ci.yml` has three jobs:
 
 - **check**: lint, typecheck, unit tests, the production build and an audit of production dependencies.
 - **e2e**: Node from `.nvmrc`, `npm ci`, Playwright's browsers cached by the Playwright version in the lockfile,
   `npx playwright install --with-deps chromium`, then `npx playwright test`, which builds and starts its own servers. In
   CI the suite uses the bundled Chromium in the new headless mode, two workers and one retry. On failure the HTML
   report and the traces are uploaded as the `playwright-report` artifact.
+- **research**: Python 3.13, `python -m pip install -r research/requirements.txt`, then `python -m pytest -q` in
+  `research/`: the study's unit tests, the whole command line on a synthetic market, and that `docs/ml-model.md` is what
+  the generator prints for the committed `lib/ml-research.json` and `lib/long-term.json`. No market data is downloaded.
 
 ## Current state
 
