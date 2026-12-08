@@ -19,9 +19,13 @@ describe("sanitizeChartSettings", () => {
     expect(sanitizeChartSettings([1, 2])).toEqual(DEFAULT_CHART_SETTINGS);
   });
 
-  it("keeps a known candle period and drops an unknown one", () => {
-    expect(sanitizeChartSettings({ period: "quarter" }).period).toBe("quarter");
-    expect(sanitizeChartSettings({ period: "decade" }).period).toBe("day");
+  it("keeps a known mode and candle period and drops unknown ones", () => {
+    expect(sanitizeChartSettings({ mode: "period", period: "quarter" })).toEqual({ ...DEFAULT_CHART_SETTINGS, mode: "period", period: "quarter" });
+    expect(sanitizeChartSettings({ mode: "candles", period: "decade" })).toEqual(DEFAULT_CHART_SETTINGS);
+  });
+
+  it("opens on the ranges, with daily candles waiting in the period mode", () => {
+    expect(DEFAULT_CHART_SETTINGS.mode).toBe("range");
     expect(DEFAULT_CHART_SETTINGS.period).toBe("day");
   });
 

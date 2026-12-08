@@ -15,6 +15,7 @@ import {
   escapeRegExp,
   inOrder,
   known,
+  longDate,
   percent,
   price,
   RANGE_LABELS,
@@ -29,8 +30,8 @@ import { expect, test, type Locator } from "../support/test";
 
 // The chart workstation of the quote page (GP) against the chart routes it reads. The canvas itself is not read: the
 // checks go through what the chart exposes, its text summary for screen readers ("AAPL 1Y: low ..., high ..., last ...
-// on ..."), the legend, the marker key and the controls, and through the settings it keeps in this browser
-// (investseek:chart:v1). The comparison list lives in the URL (?compare=).
+// on ...", or "AAPL Monthly: ..." in the period mode), the legend, the marker key and the controls, and through the
+// settings it keeps in this browser (investseek:chart:v1). The comparison list lives in the URL (?compare=).
 
 /** Every series the AAPL chart loads for its ten ranges: 1D, 5D, 5Y and MAX their own, 1M to 2Y one shared two-year series. */
 async function aaplSeries(request: APIRequestContext): Promise<Record<ChartRange, ChartData>> {
@@ -41,6 +42,74 @@ async function aaplSeries(request: APIRequestContext): Promise<Record<ChartRange
 
 function rangeButton(chart: Locator, range: ChartRange): Locator {
   return chart.getByRole("radiogroup", { name: "Chart range" }).getByRole("radio", { name: RANGE_LABELS[range], exact: true });
+}
+
+/**
+ * The five candle periods of the period mode in the order of their buttons: the button's label, the range whose bars
+ * carry the period, and how the legend names the 20-bar average on those candles.
+ */
+const PERIOD_VIEWS = [
+  { period: "day", label: "Daily", range: "2y", average: "MA 20" },
+  { period: "week", label: "Weekly", range: "5y", average: "MA 20w" },
+  { period: "month", label: "Monthly", range: "max", average: "MA 20m" },
+  { period: "quarter", label: "Quarterly", range: "max", average: "MA 20q" },
+  { period: "year", label: "Yearly", range: "max", average: "MA 20y" },
+] as const;
+
+type PeriodView = (typeof PERIOD_VIEWS)[number];
+
+/**
+ * Candles a period view opens on: its latest ones. Like the folding of months below, the number is written down here
+ * rather than imported from the chart's code, so a change to the chart fails the test instead of moving its
+ * expectations along.
+ */
+const PERIOD_WINDOW = 120;
+
+/**
+ * The candles of a period, as their time, high, low and close: the bars of its series as they are for days, weeks and
+ * months, and the monthly bars folded by calendar quarter or year for the other two (the first month's time, the
+ * highest high, the lowest low and the last month's close).
+ */
+function periodCandles(view: PeriodView, series: ChartData): Array<Pick<Bar, "t" | "h" | "l" | "c">> {
+  if (view.period !== "quarter" && view.period !== "year") return series.bars;
+  const span = view.period === "quarter" ? 3 : 12;
+  const folded = new Map<number, Bar[]>();
+  for (const bar of series.bars) {
+    const date = new Date(bar.t);
+    const key = Math.floor((date.getUTCFullYear() * 12 + date.getUTCMonth()) / span);
+    folded.set(key, [...(folded.get(key) ?? []), bar]);
+  }
+  return [...folded.values()].map((months) => ({
+    t: months[0].t,
+    h: Math.max(...months.map((bar) => bar.h)),
+    l: Math.min(...months.map((bar) => bar.l)),
+    c: known(months.at(-1), "month of a candle").c,
+  }));
+}
+
+/** The chart's summary of a period view: "AAPL Monthly: low ..., high ..., last ... on Nov 1, 2026", over the candles it opens on. */
+function periodSummary(view: PeriodView, series: ChartData): string {
+  const candles = periodCandles(view, series).slice(-PERIOD_WINDOW);
+  const last = known(candles.at(-1), `${view.label} candle`);
+  const low = Math.min(...candles.map((candle) => candle.l));
+  const high = Math.max(...candles.map((candle) => candle.h));
+  return `${series.symbol} ${view.label}: low ${price(low)}, high ${price(high)}, last ${price(last.c)} on ${longDate(last.t)}`;
+}
+
+/** The two buttons of the switch between the ranges and the candle periods, in the panel's header. */
+function modeButton(chart: Locator, mode: "Range" | "Period"): Locator {
+  return chart.getByRole("radiogroup", { name: "Pick the chart by" }).getByRole("radio", { name: mode, exact: true });
+}
+
+function periodButton(chart: Locator, view: PeriodView): Locator {
+  return chart.getByRole("radiogroup", { name: "Candle period" }).getByRole("radio", { name: view.label, exact: true });
+}
+
+/** Every series the AAPL chart loads for its five periods: two years of days, five years of weeks, every month. */
+async function aaplPeriodSeries(request: APIRequestContext): Promise<(view: PeriodView) => ChartData> {
+  const requested = [...new Set(PERIOD_VIEWS.map((view) => view.range))];
+  const loaded = new Map(await Promise.all(requested.map(async (range) => [range, await chartSeries(request, "AAPL", range)] as const)));
+  return (view) => known(loaded.get(view.range), `${view.range} series`);
 }
 
 /**
@@ -126,6 +195,96 @@ test.describe("chart ranges", () => {
     await extended.click();
     await expect(summary).toHaveText(chartSummary("1d", day));
     await expect.poll(async () => (await storedChartSettings(page))?.extended).toBe(false);
+  });
+});
+
+test.describe("candle periods", () => {
+  test("the Period mode trades the ranges for daily to yearly candles, keeps the choice and gives the ranges back", async ({ page, app, request }) => {
+    const seriesOf = await aaplPeriodSeries(request);
+    const [daily, weekly, monthly, quarterly, yearly] = PERIOD_VIEWS;
+    await app.goto("/stock/AAPL");
+    const chart = chartPanel(page);
+    const summary = chartSummaryText(page, "AAPL");
+    const ranges = chart.getByRole("radiogroup", { name: "Chart range" });
+    const periods = chart.getByRole("radiogroup", { name: "Candle period" });
+    const shows = async (view: PeriodView) => {
+      await expect(periodButton(chart, view)).toHaveAttribute("aria-checked", "true");
+      await expect(summary).toHaveText(periodSummary(view, seriesOf(view)));
+    };
+
+    // A fresh browser opens on the ranges.
+    await expect(modeButton(chart, "Range")).toHaveAttribute("aria-checked", "true");
+    await expect(ranges).toBeVisible();
+    await expect(periods).toHaveCount(0);
+
+    // One click trades the ten ranges for the five periods, on daily candles: the latest 120 of two years.
+    await modeButton(chart, "Period").click();
+    await expect(modeButton(chart, "Period")).toHaveAttribute("aria-checked", "true");
+    await expect(ranges).toHaveCount(0);
+    await expect(periods.getByRole("radio")).toHaveText(PERIOD_VIEWS.map((view) => view.label));
+    await shows(daily);
+
+    // Each period draws its own candles, and the averages count them: 20 weeks, 20 months, 20 quarters, 20 years.
+    for (const view of PERIOD_VIEWS) {
+      await periodButton(chart, view).click();
+      await shows(view);
+      await expect(chart.getByText(view.average, { exact: true })).toBeVisible();
+    }
+    await expect.poll(() => storedChartSettings(page)).toMatchObject({ mode: "period", period: "year", range: "1y" });
+
+    if (!app.isPhone) {
+      // One tab stop for the periods, as for the ranges; [ and ] step through them from anywhere and stop at the ends.
+      await periodButton(chart, yearly).focus();
+      await page.keyboard.press("ArrowLeft");
+      await expect(periodButton(chart, quarterly)).toBeFocused();
+      await shows(quarterly);
+      await page.keyboard.press("Home");
+      await shows(daily);
+      await page.keyboard.press("]");
+      await shows(weekly);
+      await page.keyboard.press("[");
+      await page.keyboard.press("[");
+      await shows(daily);
+    }
+
+    // The mode and the period are kept in this browser: a reload opens on the same candles.
+    await periodButton(chart, monthly).click();
+    await shows(monthly);
+    await expect.poll(() => storedChartSettings(page)).toMatchObject({ mode: "period", period: "month", range: "1y" });
+    await page.reload();
+    await app.settle();
+    await expect(modeButton(chart, "Period")).toHaveAttribute("aria-checked", "true");
+    await shows(monthly);
+
+    // Back on the ranges, the range this browser had is still the one checked: 1Y, a window of the same two years.
+    await modeButton(chart, "Range").click();
+    await expect(periods).toHaveCount(0);
+    await expect(rangeButton(chart, "1y")).toHaveAttribute("aria-checked", "true");
+    await expect(summary).toHaveText(chartSummary("1y", seriesOf(daily)));
+    await expect.poll(() => storedChartSettings(page)).toMatchObject({ mode: "range", period: "month", range: "1y" });
+  });
+
+  test("comparisons follow the period: each symbol's change over the candles the view opens on", async ({ page, app, request }) => {
+    test.skip(app.isPhone, "The legend is the same on phones.");
+    const quarterly = PERIOD_VIEWS[3];
+    const symbols = ["AAPL", "SPY"];
+    const series = await Promise.all(symbols.map((symbol) => chartSeries(request, symbol, quarterly.range)));
+    await app.goto("/stock/AAPL?compare=SPY");
+    const chart = chartPanel(page);
+    await modeButton(chart, "Period").click();
+    await periodButton(chart, quarterly).click();
+    await expect(periodButton(chart, quarterly)).toHaveAttribute("aria-checked", "true");
+    // The window is the quote's own: its latest quarters. Each line is that symbol's quarterly closes, folded from its
+    // monthly history like the candles, and its change runs from its first quarter in the window to its last.
+    const own = periodCandles(quarterly, series[0]);
+    const from = own.length > PERIOD_WINDOW ? own[own.length - PERIOD_WINDOW].t : Number.NEGATIVE_INFINITY;
+    const parts = symbols.flatMap((symbol, i) => {
+      const candles = periodCandles(quarterly, series[i]).filter((candle) => candle.t >= from);
+      const first = known(candles[0], `${symbol} quarter`);
+      const last = known(candles.at(-1), `${symbol} quarter`);
+      return [symbol, percent((last.c / first.c - 1) * 100)];
+    });
+    await expect(chart).toContainText(inOrder(parts));
   });
 });
 
@@ -300,6 +459,25 @@ test.describe("markers and levels", () => {
     }
     // The pinned data has all three kinds somewhere: dividends on 1Y, the 4:1 split of 2020 on MAX.
     expect([markerKey(series["1y"]), markerKey(series.max)]).toEqual(["D dividend · E earnings", "S split · E earnings"]);
+  });
+
+  test("monthly candles mark splits and earnings; quarterly and yearly ones, which would all carry an earnings mark, only splits", async ({ page, app, request }) => {
+    test.skip(app.isPhone, "The key is the same on phones.");
+    const seriesOf = await aaplPeriodSeries(request);
+    const [, , monthly, quarterly, yearly] = PERIOD_VIEWS;
+    await app.goto("/stock/AAPL");
+    const chart = chartPanel(page);
+    const key = chart.getByText(/^[DSE] (?:dividend|split|earnings)(?: · [DSE] (?:dividend|split|earnings))*$/);
+    await modeButton(chart, "Period").click();
+    for (const [view, expected] of [
+      [monthly, "S split · E earnings"],
+      [quarterly, "S split"],
+      [yearly, "S split"],
+    ] as const) {
+      await periodButton(chart, view).click();
+      await expect(chartSummaryText(page, "AAPL")).toHaveText(periodSummary(view, seriesOf(view)));
+      await expect(key).toHaveText(expected);
+    }
   });
 
   test("names the investor's cost, target and stop when they lie beyond the prices in view", async ({ page, app, request }) => {

@@ -56,30 +56,28 @@ export function windowStart(range: ChartRange, lastT: number): number | null {
 }
 
 /**
- * What one candle stands for: a session (day) or a calendar week, month, quarter or year. Only daily views take a
- * period; the 1D and 5D intraday views keep their 5- and 15-minute bars.
+ * How the toolbar picks a view. "range" picks a span of time (1D to MAX), and the span decides what a bar is: 5 or 15
+ * minutes, a day, a week or a month. "period" picks what one candle stands for, as Chinese market apps do (日K, 周K,
+ * 月K, 季K, 年K), and panning and zooming pick the span.
  */
+export type ChartMode = "range" | "period";
+
+export const MODES: readonly ChartMode[] = ["range", "period"];
+
+/** What one candle of the period mode stands for: a session (day) or a calendar week, month, quarter or year. */
 export type ChartPeriod = "day" | "week" | "month" | "quarter" | "year";
 
 export const PERIODS: readonly ChartPeriod[] = ["day", "week", "month", "quarter", "year"];
 
-/** Fewest candles a week-or-longer view opens with, so a short range does not stretch one candle across the chart. */
-export const MIN_PERIOD_CANDLES = 12;
-
-/** The period a view draws: intraday ranges always draw their own bars. */
-export function effectivePeriod(range: ChartRange, period: ChartPeriod): ChartPeriod {
-  return range === "1d" || range === "5d" ? "day" : period;
-}
+/** Candles a period view opens on, the latest ones; the earlier ones are a pan or a zoom away. */
+export const PERIOD_WINDOW = 120;
 
 /**
- * The chart range whose bars a view loads for its period. Days follow dataRange; weeks load Yahoo's weekly bars of the
- * last five years; months, quarters and years all load the full monthly history (quarters and years are folded from
- * it by aggregateBars).
+ * The chart range whose bars carry a period: two years of daily bars, five years of weekly bars, and the whole monthly
+ * history for months, quarters and years (the last two are folded from it by aggregateBars).
  */
-export function periodDataRange(range: ChartRange, period: ChartPeriod): ChartRange {
-  const shown = effectivePeriod(range, period);
-  if (shown === "day") return dataRange(range);
-  return shown === "week" ? "5y" : "max";
+export function periodRange(period: ChartPeriod): ChartRange {
+  return period === "day" ? "2y" : period === "week" ? "5y" : "max";
 }
 
 /** Calendar bucket of a bar time (UTC ms) for quarters and years. */
@@ -91,9 +89,10 @@ function bucketOf(t: number, period: "quarter" | "year"): number {
 /**
  * Monthly bars folded into quarterly or yearly candles: the first month's open, the last month's close, the highest
  * high, the lowest low and the summed volume (null when no month carries one). Each candle sits at its first month's
- * time. Days, weeks and months come from Yahoo as they are and pass through unchanged.
+ * time. Days, weeks and months come from Yahoo as they are and pass through unchanged, as do the bars of the range
+ * mode (null).
  */
-export function aggregateBars(bars: readonly Bar[], period: ChartPeriod): Bar[] {
+export function aggregateBars(bars: readonly Bar[], period: ChartPeriod | null): Bar[] {
   if (period !== "quarter" && period !== "year") return bars as Bar[];
   const out: Bar[] = [];
   let key: number | null = null;
@@ -114,18 +113,17 @@ export function aggregateBars(bars: readonly Bar[], period: ChartPeriod): Bar[] 
 }
 
 /**
- * Start of the visible window (UTC ms) for a week-or-longer period, or null to show everything: the range's own
- * window (2Y and 5Y included, since the data reaches further back than they do), widened so that at least
- * MIN_PERIOD_CANDLES candles show. `barTimes` are the candles' times in ascending order.
+ * Start of the window a period view opens on: the time of the first of its latest PERIOD_WINDOW candles, or null to
+ * show them all. `barTimes` are the candles' times in ascending order, and the answer is one of them.
  */
-export function periodWindowStart(range: ChartRange, barTimes: readonly number[]): number | null {
-  const lastT = barTimes.at(-1);
-  if (lastT === undefined) return null;
-  const d = new Date(lastT);
-  const yearsBack = range === "2y" ? 2 : range === "5y" ? 5 : null;
-  const start = yearsBack === null ? windowStart(range, lastT) : Date.UTC(d.getUTCFullYear() - yearsBack, d.getUTCMonth(), d.getUTCDate());
-  if (start === null || barTimes.length <= MIN_PERIOD_CANDLES) return null;
-  return Math.min(start, barTimes[barTimes.length - MIN_PERIOD_CANDLES]);
+export function periodWindowStart(barTimes: readonly number[]): number | null {
+  return barTimes.length > PERIOD_WINDOW ? barTimes[barTimes.length - PERIOD_WINDOW] : null;
+}
+
+/** The period before or after `period` in PERIODS (the [ and ] keys of the period mode), clamped at the ends. */
+export function stepPeriod(period: ChartPeriod, step: -1 | 1): ChartPeriod {
+  const index = PERIODS.indexOf(period);
+  return PERIODS[Math.min(Math.max(index + step, 0), PERIODS.length - 1)];
 }
 
 /** The range before or after `range` in RANGES (the [ and ] keys), clamped at the ends. */

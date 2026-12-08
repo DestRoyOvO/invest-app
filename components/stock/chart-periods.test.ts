@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import type { Bar } from "@/types/api";
 
-import { aggregateBars, effectivePeriod, MIN_PERIOD_CANDLES, periodDataRange, periodWindowStart } from "./chart-utils";
+import { aggregateBars, dataRange, historyRangeFor, MODES, PERIOD_WINDOW, PERIODS, periodRange, periodWindowStart, stepPeriod } from "./chart-utils";
 
-// Weekly-or-longer candles on the quote page's chart: which data each period loads, how months fold into quarters and
-// years, and the window a view opens on.
+// The period mode of the quote page's chart (日K, 周K, 月K, 季K, 年K): which bars carry each period, how months fold
+// into quarters and years, the candles a view opens on and the [ and ] keys.
 
 const month = (y: number, m: number, o: number, h: number, l: number, c: number, v: number | null = 100): Bar => ({ t: Date.UTC(y, m, 1), o, h, l, c, v });
 
-// 2024-12 .. 2025-07: the last month of Q4 2024, Q1 and Q2 2025 complete, the first month of Q3 2025.
+// 2024-12 to 2025-07: the last month of Q4 2024, Q1 and Q2 2025 complete, the first month of Q3 2025.
 const months: Bar[] = [
   month(2024, 11, 10, 12, 9, 11),
   month(2025, 0, 11, 13, 10, 12),
@@ -42,48 +42,58 @@ describe("aggregateBars", () => {
     expect(aggregateBars([month(2025, 3, 9, 10, 7, 8, null)], "quarter")[0].v).toBeNull();
   });
 
-  it("passes days, weeks and months through and leaves its input alone", () => {
+  it("passes days, weeks, months and the range mode's bars through, and leaves its input alone", () => {
     const copy = structuredClone(months);
-    expect(aggregateBars(months, "month")).toBe(months);
+    for (const period of ["day", "week", "month", null] as const) expect(aggregateBars(months, period)).toBe(months);
     aggregateBars(months, "year");
     expect(months).toEqual(copy);
   });
 });
 
-describe("periodDataRange and effectivePeriod", () => {
-  it("loads weekly bars for weeks and the monthly history for months, quarters and years", () => {
-    expect(periodDataRange("1y", "day")).toBe("2y");
-    expect(periodDataRange("1mo", "week")).toBe("5y");
-    expect(periodDataRange("1y", "month")).toBe("max");
-    expect(periodDataRange("6mo", "quarter")).toBe("max");
-    expect(periodDataRange("max", "year")).toBe("max");
+describe("periodRange", () => {
+  it("loads two years of days, five years of weeks and the monthly history for months, quarters and years", () => {
+    expect(PERIODS.map(periodRange)).toEqual(["2y", "5y", "max", "max", "max"]);
   });
 
-  it("keeps intraday ranges on their own bars", () => {
-    expect(effectivePeriod("1d", "month")).toBe("day");
-    expect(periodDataRange("5d", "year")).toBe("5d");
-    expect(effectivePeriod("ytd", "quarter")).toBe("quarter");
+  it("names ranges that load their own bars, so a period never shows another range's window", () => {
+    for (const period of PERIODS) expect(dataRange(periodRange(period))).toBe(periodRange(period));
+  });
+
+  it("compares days and weeks on dividend-adjusted closes and longer periods on the bars themselves", () => {
+    expect(PERIODS.map((period) => historyRangeFor(periodRange(period)))).toEqual(["2y", "5y", null, null, null]);
   });
 });
 
 describe("periodWindowStart", () => {
-  // Ten years of monthly candles, 2016-01 .. 2025-12.
+  // Ten years of monthly candles, 2016-01 to 2025-12.
   const monthly = Array.from({ length: 120 }, (_, i) => Date.UTC(2016, i, 1));
 
-  it("opens on the range's window when it holds enough candles", () => {
-    expect(periodWindowStart("2y", monthly)).toBe(Date.UTC(2023, 11, 1));
-    expect(periodWindowStart("5y", monthly)).toBe(Date.UTC(2020, 11, 1));
+  it("opens on the latest candles of a long history", () => {
+    const longer = [Date.UTC(2015, 10, 1), Date.UTC(2015, 11, 1), ...monthly];
+    expect(PERIOD_WINDOW).toBe(120);
+    expect(periodWindowStart(longer)).toBe(Date.UTC(2016, 0, 1));
+    expect(longer.filter((t) => t >= Date.UTC(2016, 0, 1))).toHaveLength(PERIOD_WINDOW);
   });
 
-  it("widens a short range to the latest candles and keeps a long enough one", () => {
-    expect(periodWindowStart("1mo", monthly)).toBe(monthly[monthly.length - MIN_PERIOD_CANDLES]);
-    // One year back from 2025-12 is 2024-12: thirteen candles, already enough.
-    expect(periodWindowStart("1y", monthly)).toBe(Date.UTC(2024, 11, 1));
+  it("shows every candle of a history no longer than the window", () => {
+    expect(periodWindowStart(monthly)).toBeNull();
+    expect(periodWindowStart(monthly.slice(-5))).toBeNull();
+    expect(periodWindowStart([])).toBeNull();
   });
+});
 
-  it("shows everything for MAX or when there are few candles", () => {
-    expect(periodWindowStart("max", monthly)).toBeNull();
-    expect(periodWindowStart("1y", monthly.slice(-5))).toBeNull();
-    expect(periodWindowStart("1y", [])).toBeNull();
+describe("stepPeriod", () => {
+  it("steps through the periods and stops at the ends", () => {
+    expect(stepPeriod("day", 1)).toBe("week");
+    expect(stepPeriod("quarter", 1)).toBe("year");
+    expect(stepPeriod("year", 1)).toBe("year");
+    expect(stepPeriod("month", -1)).toBe("week");
+    expect(stepPeriod("day", -1)).toBe("day");
+  });
+});
+
+describe("the two modes", () => {
+  it("lists the ranges first, the mode a fresh browser opens in", () => {
+    expect(MODES).toEqual(["range", "period"]);
   });
 });

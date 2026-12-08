@@ -14,14 +14,13 @@ import { CHART_STUDIES, type ChartSettings, type ChartStudy } from "./chart-sett
 import { PERIODS, RANGES, type ChartPeriod } from "./chart-utils";
 
 /**
- * The candle period (daily, weekly, monthly, quarterly, yearly) as one radio group, styled like the ranges. On the
- * intraday ranges none is checked, and picking one leaves the intraday view (see PriceChart).
+ * The five candle periods of the period mode (daily, weekly, monthly, quarterly, yearly: 日K to 年K) as one radio group,
+ * in the place and the style of the ranges.
  */
-export function PeriodPicker({ value, onChange }: { value: ChartPeriod | null; onChange: (period: ChartPeriod) => void }) {
+export function PeriodPicker({ value, onChange }: { value: ChartPeriod; onChange: (period: ChartPeriod) => void }) {
   const { t } = usePrefs();
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
-  const selected = value === null ? -1 : PERIODS.indexOf(value);
-  const focusable = Math.max(selected, 0);
+  const selected = Math.max(PERIODS.indexOf(value), 0);
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const next = rovingIndex(event.key, index, PERIODS.length);
@@ -44,11 +43,11 @@ export function PeriodPicker({ value, onChange }: { value: ChartPeriod | null; o
             type="button"
             role="radio"
             aria-checked={checked}
-            tabIndex={index === focusable ? 0 : -1}
+            tabIndex={checked ? 0 : -1}
             onClick={() => onChange(period)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              "h-8 shrink-0 border-b-2 px-2 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-offset-[-2px] max-sm:h-10 max-sm:min-w-10 max-sm:px-1.5",
+              "h-8 shrink-0 border-b-2 px-2 text-xs font-medium tracking-[0.04em] whitespace-nowrap uppercase transition-colors focus-visible:outline-offset-[-2px] max-sm:h-10 max-sm:min-w-10 max-sm:px-1.5",
               checked ? "border-accent text-fg" : "border-transparent text-fg-3 hover:text-fg-2",
             )}
           >
