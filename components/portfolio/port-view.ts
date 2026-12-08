@@ -4,7 +4,7 @@
 import { createLocalStore } from "@/lib/local-store";
 import { PERFORMANCE_SESSIONS, type PerformanceRange } from "@/lib/portfolio-analytics";
 
-export const PORT_TABS = ["overview", "exposure", "risk", "correlation"] as const;
+export const PORT_TABS = ["overview", "exposure", "risk", "correlation", "advice"] as const;
 export type PortTab = (typeof PORT_TABS)[number];
 
 /** The tab named by a ?tab= value; the overview for anything else. */

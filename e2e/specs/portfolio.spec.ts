@@ -395,6 +395,32 @@ test.describe("portfolio page", () => {
     await expect(analytics.getByRole("img", { name: /^Today's holdings / })).toBeVisible();
   });
 
+  test("the advice tab weighs every holding by 1 / volatility and hands its facts to the assistant", async ({ page, app, request }) => {
+    await app.seedStorage({ watchlist: ["NVDA"], holdings: HOLDINGS });
+    await app.goto("/portfolio?tab=advice");
+    const analytics = analyticsPanel(page);
+    await expect(analytics.getByRole("tab", { name: "Advice" })).toHaveAttribute("aria-selected", "true");
+
+    const [quotes, history] = await Promise.all([fetchQuotes(request, SYMBOLS), fetchHistory(request, [...SYMBOLS, "SPY"])]);
+    const valued = valueHoldings(HOLDINGS, quotes);
+    const risk = riskFigures(history, valued.rows);
+    const inverse = Object.fromEntries(valued.rows.map((row) => [row.symbol, 1 / risk.positions[row.symbol].volatility]));
+    const total = Object.values(inverse).reduce((sum, v) => sum + v, 0);
+
+    const table = analytics.getByRole("table", { name: "Each holding against its equal-risk weight" });
+    await expect(table.getByRole("row")).toHaveCount(valued.rows.length + 1);
+    for (const row of valued.rows) {
+      const cells = table.getByRole("row").filter({ hasText: new RegExp(`^${escapeRegExp(row.symbol)}`) }).first().getByRole("cell");
+      await expectFigure(async () => (await cells.nth(2).innerText()).trim(), (inverse[row.symbol] / total) * 100, 1);
+    }
+    await expect(analytics.getByText(/Not investment advice\.$/)).toBeVisible();
+
+    await analytics.getByRole("button", { name: "Ask AI to explain" }).click();
+    const drawer = page.getByRole("dialog", { name: "Research assistant" });
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("Explain my portfolio's risk advice");
+  });
+
   test("an empty portfolio offers to add a position, and the first one fills the page", async ({ page, app, request }) => {
     await app.seedStorage({ watchlist: ["NVDA"], holdings: {} });
     await app.goto("/portfolio");

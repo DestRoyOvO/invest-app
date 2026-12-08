@@ -31,6 +31,7 @@ import { LINK_BUTTON } from "./MyDayPanel";
 import { Money, SignedMoney } from "./money";
 import { PerformanceTab } from "./PerformanceTab";
 import { parsePortTab, portViewStore, type PortTab } from "./port-view";
+import { AdviceTab } from "./AdviceTab";
 import { RiskTab } from "./RiskTab";
 
 /** Sessions of a full year: fewer means a holding's history starts later, and the page says so. */
@@ -180,6 +181,8 @@ export function PortfolioView() {
     body = <ExposureTab portfolio={portfolio} quotes={quotes} infoOf={infoOf} fx={fx} />;
   } else if (tab === "risk") {
     body = <RiskTab report={report} quotes={quotes} positions={portfolio.rows.length} />;
+  } else if (tab === "advice") {
+    body = <AdviceTab report={report} quotes={quotes} />;
   } else {
     body = <CorrelationTab report={report} />;
   }
@@ -221,6 +224,7 @@ export function PortfolioView() {
                 { value: "exposure", label: t.port.tabs.exposure },
                 { value: "risk", label: t.port.tabs.risk },
                 { value: "correlation", label: t.port.tabs.correlation },
+                { value: "advice", label: t.port.tabs.advice },
               ]}
             />
           </div>
