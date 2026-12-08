@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { DataTable, type DataTableColumn } from "@/components/ui/DataTable";
 import { withTrueMinus } from "@/components/ui/Delta";
 import { stockPath } from "@/lib/api-client";
-import { formatRatio, formatSigned, tpl } from "@/lib/format";
+import { DASH, formatRatio, formatSigned, tpl } from "@/lib/format";
 import { ADVICE_RULES, portfolioAdvice, type AdviceCheck, type PositionAdvice } from "@/lib/portfolio-advice";
 import type { RiskReport } from "@/lib/portfolio-analytics";
 import { CHAT_LIMITS } from "@/lib/server/ai-schemas";
@@ -72,7 +72,7 @@ export function AdviceTab({ report, quotes }: AdviceTabProps) {
       align: "right",
       width: "8rem",
       sortValue: (p) => p.delta,
-      render: (p) => <span className="num text-fg-2">{p.delta === null ? "—" : withTrueMinus(formatSigned(p.delta * 100, 1, lang))}</span>,
+      render: (p) => <span className="num text-fg-2">{p.delta === null ? DASH : withTrueMinus(formatSigned(p.delta * 100, 1, lang))}</span>,
     },
     {
       key: "amount",
@@ -81,7 +81,7 @@ export function AdviceTab({ report, quotes }: AdviceTabProps) {
       width: "7rem",
       hideBelow: "sm",
       sortValue: (p) => p.deltaAmount,
-      render: (p) => <span className="num text-fg-2">{p.deltaAmount === null ? "—" : withTrueMinus(formatSigned(p.deltaAmount, 0, lang))}</span>,
+      render: (p) => <span className="num text-fg-2">{p.deltaAmount === null ? DASH : withTrueMinus(formatSigned(p.deltaAmount, 0, lang))}</span>,
     },
     {
       key: "action",
@@ -113,7 +113,7 @@ export function AdviceTab({ report, quotes }: AdviceTabProps) {
         </div>
         {advice.checks.length === 0 ? (
           <p className="flex items-start gap-2 text-sm text-fg">
-            <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-up" strokeWidth={1.75} />
+            <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-fg-3" strokeWidth={1.75} />
             {a.allClear}
           </p>
         ) : (

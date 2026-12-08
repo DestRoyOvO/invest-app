@@ -33,6 +33,8 @@ function pairs(lang: Lang): Array<[where: string, caption: string]> {
     [t.longterm.risk.title, t.longterm.risk.caption],
     [tpl(t.longterm.risk.bySubperiod, { threshold: "30%" }), t.longterm.risk.subperiodCaption],
     [t.longterm.candidates.title, t.longterm.candidates.caption],
+    [t.longterm.alloc.title, t.longterm.alloc.monthCaption],
+    [t.longterm.alloc.title, t.longterm.alloc.recordCaption],
     ...regions.map((region): [string, string] => [t.markets.regions[region], t.markets.regionCaptions[region]]),
     ...lists.map((list): [string, string] => [t.markets.movers.titleUs, tpl(t.markets.movers.captionUs, { list })]),
     ...lists.map((list): [string, string] => [tpl(t.markets.movers.titleUniverse, { n: 78 }), tpl(t.markets.movers.captionUniverse, { list, n: 78 })]),
