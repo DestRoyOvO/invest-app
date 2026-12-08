@@ -8,9 +8,10 @@ vi.mock("@/components/providers/PrefsProvider", async () => {
 });
 
 import { DEFAULT_CHART_SETTINGS, type ChartStudy } from "./chart-settings";
-import { StudiesPanel } from "./ChartToolbar";
+import { PeriodPicker, RangePicker, StudiesPanel } from "./ChartToolbar";
 
-// The studies menu's switches as server-rendered markup: the open menu of the quote page's chart.
+// The chart toolbar as server-rendered markup: the studies menu's switches (the open menu of the quote page's chart)
+// and the two pickers that share one place, the ranges and the candle periods.
 
 const REASON = "No volume data for ^TNX";
 
@@ -63,5 +64,36 @@ describe("StudiesPanel", () => {
     expect(markup).not.toContain('disabled=""');
     expect(markup).not.toContain("aria-describedby");
     expect(markup).not.toContain("<p");
+  });
+});
+
+/** A picker's radios in order: each button's label, whether it is the checked one and whether Tab stops on it. */
+function radios(markup: string): Array<{ label: string; checked: boolean; tabStop: boolean }> {
+  return [...markup.matchAll(/<button[^>]*role="radio"[^>]*>([^<]*)<\/button>/g)].map(([button, label]) => ({
+    label,
+    checked: button.includes('aria-checked="true"'),
+    tabStop: button.includes('tabindex="0"'),
+  }));
+}
+
+describe("PeriodPicker", () => {
+  const markup = renderToStaticMarkup(createElement(PeriodPicker, { value: "month", onChange: () => undefined }));
+
+  it("offers the five candle periods in one radio group, from days to years", () => {
+    expect(markup).toMatch(/^<div role="radiogroup" aria-label="Candle period"/);
+    expect(radios(markup).map((radio) => radio.label)).toEqual(["Daily", "Weekly", "Monthly", "Quarterly", "Yearly"]);
+  });
+
+  it("checks the chosen period and makes it the group's one tab stop", () => {
+    expect(radios(markup).filter((radio) => radio.checked).map((radio) => radio.label)).toEqual(["Monthly"]);
+    expect(radios(markup).filter((radio) => radio.tabStop).map((radio) => radio.label)).toEqual(["Monthly"]);
+  });
+
+  it("is drawn like the ranges it takes the place of", () => {
+    const ranges = renderToStaticMarkup(createElement(RangePicker, { value: "1y", onChange: () => undefined }));
+    const classOf = (html: string, checked: boolean) => new RegExp(`aria-checked="${checked}"[^>]*class="([^"]*)"`).exec(html)?.[1];
+    expect(classOf(markup, true)).toBeTruthy();
+    expect(classOf(markup, true)).toBe(classOf(ranges, true));
+    expect(classOf(markup, false)).toBe(classOf(ranges, false));
   });
 });

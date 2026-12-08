@@ -12,16 +12,19 @@ import type {
   IRange,
   ISeriesApi,
   ISeriesMarkersPluginApi,
+  LineData,
   MouseEventParams,
   SeriesMarker,
   Time,
   UTCTimestamp,
+  WhitespaceData,
 } from "lightweight-charts";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { usePrefs } from "@/components/providers/PrefsProvider";
 import { Delta } from "@/components/ui/Delta";
 import { Panel } from "@/components/ui/Panel";
+import { Segmented } from "@/components/ui/Segmented";
 import { ErrorState, Skeleton, StaleBanner } from "@/components/ui/States";
 import { Switch } from "@/components/ui/Switch";
 import { useHistory } from "@/hooks/useApi";
@@ -40,27 +43,38 @@ import type { Bar, ChartRange, Lang, Quote } from "@/types/api";
 
 import { chartSettingsStore, updateChartSettings } from "./chart-settings";
 import {
+  aggregateBars,
+  bandPoints,
   barIndexAt,
   bollingerSeries,
   carriesVolume,
+  type ChartEventKind,
+  type ChartEventMark,
   chartTime,
   compareSlots,
   dataRange,
   historyRangeFor,
   LEVEL_REACH,
   levelLinesText,
+  MODES,
   offscreenLevels,
   percentChange,
+  periodRange,
+  periodWindowStart,
+  RIGHT_GAP,
   sessionBaselines,
   sharesSession,
   smaSeries,
+  stepPeriod,
   stepRange,
+  summarizeEvents,
+  type EventSummary,
   tickDecimals,
   tickDigits,
   visibleBars,
   windowStart,
 } from "./chart-utils";
-import { RangePicker, StudiesMenu } from "./ChartToolbar";
+import { PeriodPicker, RangePicker, StudiesMenu } from "./ChartToolbar";
 import { CompareBar, SeriesKey } from "./CompareBar";
 import { useGSequenceGuard } from "./use-g-guard";
 
@@ -97,14 +111,6 @@ interface CompareLine {
 }
 
 type LevelKey = "cost" | "target" | "stop";
-
-type EventKind = "dividend" | "split" | "earnings";
-
-interface ChartEventMark {
-  time: number;
-  kind: EventKind;
-  label: string;
-}
 
 /**
  * Charts already removed. When the layout changes, effects can still hold the previous chart's handles for one more
@@ -198,9 +204,12 @@ function pointNear(points: readonly Point[], t: number, before: boolean): Point 
   return points[index + 1] ?? null;
 }
 
-function eventLabel(t: Messages, kind: EventKind, detail: string): string {
-  if (kind === "dividend") return tpl(t.chart.marker.dividend, { amount: detail });
-  if (kind === "split") return tpl(t.chart.marker.split, { ratio: detail });
+function eventLabel(t: Messages, lang: Lang, event: EventSummary): string {
+  if (event.kind === "dividend") {
+    const amount = formatPrice(event.amount, lang);
+    return event.count > 1 ? tpl(t.chart.marker.dividends, { amount, count: event.count }) : tpl(t.chart.marker.dividend, { amount });
+  }
+  if (event.kind === "split") return tpl(t.chart.marker.split, { ratio: event.ratio });
   return t.chart.marker.earnings;
 }
 
@@ -215,9 +224,10 @@ interface PriceChartProps {
 }
 
 /**
- * The quote page's chart workstation: ten ranges (1D and 5D intraday with optional extended hours), up to three
- * comparisons on a percentage scale, moving averages, Bollinger bands, an RSI pane, volume, a log scale, dividend,
- * split and earnings markers, and the investor's own price lines (average cost, target, stop).
+ * The quote page's chart workstation: ten ranges (1D and 5D intraday with optional extended hours) or, in the period
+ * mode, five candle periods (one candle a day, week, month, quarter or year, as Chinese market apps draw them), up to
+ * three comparisons on a percentage scale, moving averages, Bollinger bands, an RSI pane, volume, a log scale,
+ * dividend, split and earnings markers, and the investor's own price lines (average cost, target, stop).
  */
 export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange, className }: PriceChartProps) {
   const { t, lang, theme, updown } = usePrefs();
@@ -225,7 +235,10 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const themeKey = useThemeKey();
   const slots = useMemo(() => compareSlots(themeKey.split("|")[1] === "cb"), [themeKey]);
   const inGSequence = useGSequenceGuard();
-  const range = settings.range;
+  // The period mode picks what one candle stands for and loads the range that carries those bars; the range mode picks
+  // the range itself and draws its bars as they come.
+  const candlePeriod = settings.mode === "period" ? settings.period : null;
+  const range = candlePeriod ? periodRange(candlePeriod) : settings.range;
   const compareMode = compare.length > 0;
   const live = isTrading(quote);
   const intradayRange = isIntradayRange(range);
@@ -238,7 +251,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const data = mainQuery.data ?? null;
   const intraday = data?.intraday ?? false;
   const timezone = data?.timezone ?? null;
-  const bars = useMemo(() => visibleBars(data?.bars ?? [], settings.extended), [data, settings.extended]);
+  const bars = useMemo(() => aggregateBars(visibleBars(data?.bars ?? [], settings.extended), candlePeriod), [data, settings.extended, candlePeriod]);
   const times = useMemo(() => bars.map((bar) => chartTime(bar.t, intraday, timezone)), [bars, intraday, timezone]);
   const timeIndex = useMemo(() => new Map(times.map((time, i) => [time, i])), [times]);
 
@@ -285,7 +298,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       { symbol, points: own, loading: false, missing: false, noOverlap: false },
       ...compare.map((s, i) => {
         const { data: overlay, error } = overlays[i];
-        const shownBars = visibleBars(overlay?.bars ?? [], settings.extended);
+        const shownBars = aggregateBars(visibleBars(overlay?.bars ?? [], settings.extended), candlePeriod);
         // Intraday sessions that never trade at the same time (Hong Kong and New York) are not drawn against each other.
         const noOverlap = intraday && ownStarts.length > 0 && shownBars.length > 0 && !sharesSession(ownStarts, shownBars.map((bar) => bar.t));
         const points = noOverlap ? [] : shownBars.map((bar) => ({ time: chartTime(bar.t, intraday, timezone), value: bar.c }));
@@ -308,6 +321,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
     overlayError1,
     overlayError2,
     settings.extended,
+    candlePeriod,
     intraday,
     timezone,
   ]);
@@ -316,22 +330,24 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const events = useMemo<ChartEventMark[]>(() => {
     if (!data || times.length === 0) return [];
     const marks: ChartEventMark[] = [];
-    const place = (t: number, kind: EventKind, label: string) => {
+    const place = (t: number, kind: ChartEventKind, detail: Pick<ChartEventMark, "amount" | "ratio"> = {}) => {
       const index = barIndexAt(times, t);
-      if (index >= 0) marks.push({ time: times[index], kind, label });
+      if (index >= 0) marks.push({ time: times[index], kind, ...detail });
     };
     const eventTime = (ms: number) => (intraday ? chartTime(ms, true, timezone) : Math.floor(ms / 1000));
-    for (const dividend of data.dividends) place(eventTime(dividend.t), "dividend", formatPrice(dividend.amount, lang));
-    for (const split of data.splits) place(eventTime(split.t), "split", split.ratio);
-    for (const quarter of earnings.data?.history ?? []) {
+    for (const dividend of data.dividends) place(eventTime(dividend.t), "dividend", { amount: dividend.amount });
+    for (const split of data.splits) place(eventTime(split.t), "split", { ratio: split.ratio });
+    // Every quarterly candle holds one earnings report and every yearly candle four: a mark there would say nothing.
+    const reports = candlePeriod === "quarter" || candlePeriod === "year" ? [] : (earnings.data?.history ?? []);
+    for (const quarter of reports) {
       const ms = quarter.reportedAt ? Date.parse(quarter.reportedAt) : Number.NaN;
       if (!Number.isFinite(ms)) continue;
       // A daily bar is the exchange-local session date of the report.
       const local = intraday ? chartTime(ms, true, timezone) : Math.floor(chartTime(ms, true, timezone) / 86_400) * 86_400;
-      if (local >= times[0]) place(local, "earnings", "");
+      if (local >= times[0]) place(local, "earnings");
     }
     return marks.sort((a, b) => a.time - b.time);
-  }, [data, times, intraday, timezone, earnings.data, lang]);
+  }, [data, times, intraday, timezone, earnings.data, candlePeriod]);
 
   // Weekly and monthly bars would carry a dividend mark on nearly every bar: there they show in the legend only.
   const markerKinds = useMemo(() => {
@@ -372,6 +388,9 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   // A currency pair keeps its pips on the axis and in the legend (EURUSD=X 1.1143), as in the quote header.
   const digits = priceDigits(symbol, quote?.quoteType);
   const precision = digits ?? ((lastBar?.c ?? quote?.price ?? 2) < 1 ? 4 : 2);
+  // The scale keeps room under the lowest candle for the markers, and next to prices near zero that room is below
+  // zero: its ticks get no label, unless the instrument itself traded there (a futures contract can).
+  const belowZero = useMemo(() => bars.some((bar) => bar.l < 0), [bars]);
 
   // Volume only where the loaded bars carry it: yields such as ^TNX and currency pairs have none, so no pane is drawn and
   // the studies menu says why. While a range loads, the symbol's last answer stands, so the chart is not rebuilt for a
@@ -399,7 +418,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
         layout: { background: { type: ColorType.Solid, color: "transparent" }, fontSize: 11, attributionLogo: false },
         crosshair: { mode: CrosshairMode.Normal },
         rightPriceScale: { scaleMargins: { top: 0.1, bottom: 0.06 }, entireTextOnly: true },
-        timeScale: { rightOffset: 3, minBarSpacing: 0.5, fixLeftEdge: true, borderVisible: true },
+        timeScale: { rightOffset: RIGHT_GAP, minBarSpacing: 0.5, fixLeftEdge: true, borderVisible: true },
         grid: { vertLines: { visible: false } },
       });
       chart = created;
@@ -458,7 +477,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       formatter: formatPriceFn,
       tickmarksFormatter: (prices: number[]) => {
         const decimals = tickDigits(prices, precision);
-        return prices.map((p, i) => p.toLocaleString(LOCALES[lang], { minimumFractionDigits: decimals[i], maximumFractionDigits: decimals[i] }));
+        return prices.map((p, i) => (p < 0 && !belowZero ? "" : p.toLocaleString(LOCALES[lang], { minimumFractionDigits: decimals[i], maximumFractionDigits: decimals[i] })));
       },
     };
     const percentText = (value: number, digits = 2) => {
@@ -472,10 +491,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
     chart.applyOptions({
       layout: { textColor: c.fg3, fontFamily: c.font, panes: { separatorColor: c.line, separatorHoverColor: c.line2 } },
       grid: { vertLines: { visible: false }, horzLines: { color: c.line2, style: lib.LineStyle.Dotted } },
-      rightPriceScale: {
-        borderColor: c.line,
-        mode: scaleMode === "percent" ? lib.PriceScaleMode.Percentage : scaleMode === "log" ? lib.PriceScaleMode.Logarithmic : lib.PriceScaleMode.Normal,
-      },
+      rightPriceScale: { borderColor: c.line },
       timeScale: {
         borderColor: c.line,
         timeVisible: intraday,
@@ -503,6 +519,11 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
         },
       },
     });
+    // The scale mode belongs to the price pane alone: volume and the RSI below it keep their plain scales, which a log
+    // scale would flatten.
+    chart.priceScale("right", 0).applyOptions({
+      mode: scaleMode === "percent" ? lib.PriceScaleMode.Percentage : scaleMode === "log" ? lib.PriceScaleMode.Logarithmic : lib.PriceScaleMode.Normal,
+    });
     handles.candles?.applyOptions({ upColor: c.up, downColor: c.down, wickUpColor: c.up, wickDownColor: c.down, priceFormat });
     // In percentage mode the quote's own line carries the 0% baseline; the comparisons draw none.
     handles.line?.applyOptions({ color: c.fg, priceFormat, baseLineColor: c.line2, baseLineStyle: lib.LineStyle.Dashed });
@@ -514,10 +535,13 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
     handles.volume?.applyOptions({ color: withAlpha(c.fg3, 0.35), priceFormat: { type: "custom", minMove: 1, formatter: (v: number) => formatCompact(v, lang) } });
     handles.rsi?.applyOptions({ color: c.fg2, priceFormat: { type: "custom", minMove: 1, formatter: (v: number) => v.toFixed(0) } });
     for (const line of handles.rsiLines) line.applyOptions({ color: c.line2 });
-  }, [handles, themeKey, slots, theme, updown, lang, intraday, scaleMode, precision, digits]);
+  }, [handles, themeKey, slots, theme, updown, lang, intraday, scaleMode, precision, digits, belowZero]);
 
   // --- Data into the chart --------------------------------------------------------------------------------------------
-  const viewKey = `${symbol}|${range}|${structure}|${settings.extended}|${compare.join(",")}`;
+  // A comparison on adjusted closes draws the quote's own bars until those closes load, and daily closes are not the
+  // points weekly bars are: the window is set again on the points that came (the key's last part).
+  const adjustedLines = historyRange !== null && Boolean(historyQuery.data);
+  const viewKey = `${symbol}|${range}|${candlePeriod ?? ""}|${structure}|${settings.extended}|${compare.join(",")}|${adjustedLines}`;
   const appliedView = useRef<string | null>(null);
   /** Price lines drawn on the current candle series (recreated with every data or level change). */
   const priceLines = useRef<{ series: ISeriesApi<"Candlestick">; lines: IPriceLine[] } | null>(null);
@@ -560,8 +584,9 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
         handles.ma[i].applyOptions({ visible: studies[i] });
       });
       const bands = settings.bollinger ? bollingerSeries(closes, 20, 2) : null;
+      // The lower band stops where it falls below zero (bandPoints), so the price scale keeps to prices.
       handles.bands[0].setData(bands ? linePoints(times, bands.upper) : []);
-      handles.bands[1].setData(bands ? linePoints(times, bands.lower) : []);
+      handles.bands[1].setData(bands ? (bandPoints(times, bands.lower) as Array<LineData<UTCTimestamp> | WhitespaceData<UTCTimestamp>>) : []);
       handles.volume?.setData(bars.map((bar, i) => ({ time: ts[i], value: bar.v ?? 0 })));
       handles.rsi?.setData(linePoints(times, wilderRsiSeries(closes, 14)));
 
@@ -635,17 +660,28 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       handles.overlays.forEach((series, slot) => series.setData(toSeries(compareLines[slot + 1]?.points ?? [])));
     }
 
-    // The visible window: once per view (symbol, range, layout), not on every refresh, so panning and zoom survive.
+    // The visible window: once per view (symbol, range or period, layout), not on every refresh, so panning and zoom
+    // survive. A range opens on its own span, a period on its latest candles.
     const lastTime = times.at(-1);
     if (lastTime === undefined) return;
     if (appliedView.current !== viewKey) {
       appliedView.current = viewKey;
-      const start = windowStart(range, lastTime * 1000);
+      const start = candlePeriod ? periodWindowStart(bars.map((bar) => bar.t), candlePeriod) : windowStart(range, lastTime * 1000);
+      // Compared lines can run a few sessions past the quote's last candle (daily closes against a weekly candle).
+      const endTime = Math.max(lastTime, ...(compareLines ?? []).map((line) => line.points.at(-1)?.time ?? lastTime));
       requestAnimationFrame(() => {
         if (removedCharts.has(chart)) return;
         try {
-          if (start !== null) chart.timeScale().setVisibleRange({ from: (start / 1000) as UTCTimestamp, to: lastTime as UTCTimestamp });
-          else chart.timeScale().fitContent();
+          const scale = chart.timeScale();
+          if (start === null) scale.fitContent();
+          else if (candlePeriod) {
+            // The window starts on its first candle's own position: half a bar earlier and the chart would count, and
+            // scale the prices to, the candle before it. It ends with the room a fitted chart leaves after the last
+            // bar, where the labels of the investor's price lines sit.
+            const from = scale.timeToIndex((start / 1000) as UTCTimestamp, true);
+            const to = scale.timeToIndex(endTime as UTCTimestamp, true);
+            if (from !== null && to !== null) scale.setVisibleLogicalRange({ from, to: to + RIGHT_GAP });
+          } else scale.setVisibleRange({ from: (start / 1000) as UTCTimestamp, to: lastTime as UTCTimestamp });
         } catch {
           // A range outside the data: keep the chart's own view.
         }
@@ -654,7 +690,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       // Intraday bars arrive every minute: keep the whole session in view, unless the reader has zoomed or panned.
       chart.timeScale().fitContent();
     }
-  }, [handles, bars, times, compareLines, events, markerKinds, settings.ma20, settings.ma50, settings.ma200, settings.bollinger, previousClose, sessionClose, sessionCloseTitle, levels, range, viewKey, intraday, t, themeKey]);
+  }, [handles, bars, times, compareLines, events, markerKinds, settings.ma20, settings.ma50, settings.ma200, settings.bollinger, previousClose, sessionClose, sessionCloseTitle, levels, range, candlePeriod, viewKey, intraday, t, themeKey]);
 
   // --- Crosshair and visible range for the legend -------------------------------------------------------------------
   const [hoverTime, setHoverTime] = useState<number | null>(null);
@@ -675,8 +711,17 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
 
   // --- Keys ---------------------------------------------------------------------------------------------------------
   useHotkeys([
-    { key: "[", description: t.chart.prevRange, handler: () => updateChartSettings({ range: stepRange(range, -1) }) },
-    { key: "]", description: t.chart.nextRange, handler: () => updateChartSettings({ range: stepRange(range, 1) }) },
+    // [ and ] step through whichever the toolbar shows: the candle periods or the ranges.
+    {
+      key: "[",
+      description: candlePeriod ? t.chart.prevPeriod : t.chart.prevRange,
+      handler: () => updateChartSettings(candlePeriod ? { period: stepPeriod(candlePeriod, -1) } : { range: stepRange(range, -1) }),
+    },
+    {
+      key: "]",
+      description: candlePeriod ? t.chart.nextPeriod : t.chart.nextRange,
+      handler: () => updateChartSettings(candlePeriod ? { period: stepPeriod(candlePeriod, 1) } : { range: stepRange(range, 1) }),
+    },
     { key: "l", description: t.chart.study.log, when: () => !compareMode && !inGSequence(), handler: () => updateChartSettings({ log: !settings.log }) },
   ]);
 
@@ -687,7 +732,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const reference = baselines ? (baselines[shownIndex] ?? null) : shownIndex > 0 ? bars[shownIndex - 1].c : null;
   const shownChange = percentChange(reference, shown?.c);
   const shownTime = times[shownIndex];
-  const shownEvents = shownTime !== undefined ? (eventsByTime.get(shownTime) ?? []) : [];
+  const shownEvents = summarizeEvents(shownTime !== undefined ? (eventsByTime.get(shownTime) ?? []) : []);
 
   const windowBars = useMemo(() => {
     if (!visible) return bars;
@@ -698,7 +743,7 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const summary = lastBar
     ? tpl(t.chart.summary, {
         symbol,
-        range: t.stock.ranges[range],
+        range: candlePeriod ? t.chart.periods[candlePeriod] : t.stock.ranges[range],
         low: formatQuotePrice(low, digits, lang),
         high: formatQuotePrice(high, digits, lang),
         last: formatQuotePrice(lastBar.c, digits, lang),
@@ -723,13 +768,13 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
   const levelLines = levelLinesText(levels, low, high, compareMode, { ...t.chart.drawnLevels, labels: t.chart.priceLine }, (price) =>
     formatQuotePrice(price, digits, lang),
   );
-  // Moving averages on weekly and monthly bars count weeks and months.
-  const barUnit = data?.interval === "1wk" || data?.interval === "1mo" ? data.interval : null;
+  // Moving averages on weekly, monthly, quarterly and yearly bars count those periods.
+  const barUnit = candlePeriod === "quarter" || candlePeriod === "year" ? candlePeriod : data?.interval === "1wk" || data?.interval === "1mo" ? data.interval : null;
   const maLabel = (period: 20 | 50 | 200) => (barUnit ? tpl(t.chart.maPeriod[barUnit], { n: period }) : t.chart.study[`ma${period}`]);
 
   const loading = (!hydrated || mainQuery.isLoading) && !data;
   const noRegular = Boolean(data && data.bars.length > 0 && bars.length === 0);
-  const height = !compareMode && settings.rsi ? "h-[392px] sm:h-[472px]" : "h-[300px] sm:h-[380px]";
+  const height = !compareMode && settings.rsi ? "h-[392px] sm:h-[clamp(472px,24vw,620px)]" : "h-[300px] sm:h-[clamp(380px,20.4vw,528px)]";
   const ohlc = t.chart.ohlc;
   const suggestions = ["SPY", ...(sectorEtf ? [sectorEtf] : [])];
 
@@ -739,7 +784,20 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
       title={t.stock.chart}
       code="GP"
       className={cn("scroll-mt-2", className)}
-      actions={<StudiesMenu settings={settings} onChange={updateChartSettings} disabled={compareMode} unavailable={unavailableStudies} />}
+      actions={
+        <>
+          <Segmented
+            label={t.chart.modeLabel}
+            hideLabel
+            size="sm"
+            value={settings.mode}
+            options={MODES.map((mode) => ({ value: mode, label: t.chart.modes[mode] }))}
+            onChange={(mode) => updateChartSettings({ mode })}
+            className="w-28 sm:w-32"
+          />
+          <StudiesMenu settings={settings} onChange={updateChartSettings} disabled={compareMode} unavailable={unavailableStudies} />
+        </>
+      }
       footer={
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-3 py-1.5 text-micro text-fg-3">
           <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="hover:text-fg-2 hover:underline max-sm:inline-flex max-sm:min-h-10 max-sm:items-center">
@@ -753,13 +811,17 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
                 .join(" · ")}
             </span>
           ) : null}
-          <span className="hidden sm:inline">{t.chart.keys}</span>
+          <span className="hidden sm:inline">{candlePeriod ? t.chart.keysPeriod : t.chart.keys}</span>
         </div>
       }
     >
       <StaleBanner show={Boolean(mainQuery.error && data)} />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line px-2 py-1 sm:px-3">
-        <RangePicker value={range} onChange={(next) => updateChartSettings({ range: next })} />
+        {candlePeriod ? (
+          <PeriodPicker value={candlePeriod} onChange={(next) => updateChartSettings({ period: next })} />
+        ) : (
+          <RangePicker value={range} onChange={(next) => updateChartSettings({ range: next })} />
+        )}
         {intradayRange && hasExtended ? (
           <Switch
             label={t.chart.extendedHours}
@@ -819,16 +881,17 @@ export function PriceChart({ symbol, quote, sectorEtf, compare, onCompareChange,
               </span>
             ) : null}
             {shown.session && shown.session !== "regular" ? <span className="text-fg-2">{t.chart.session[shown.session]}</span> : null}
-            {shownEvents.map((mark) => (
-              <span key={`${mark.kind}-${mark.time}`} className="text-fg-2">
-                {eventLabel(t, mark.kind, mark.label)}
+            {shownEvents.map((event, i) => (
+              <span key={`${event.kind}-${i}`} className="text-fg-2">
+                {eventLabel(t, lang, event)}
               </span>
             ))}
             <span className="ml-auto flex flex-wrap items-center gap-x-3">
-              {settings.ma20 ? <StudyKey slot={0} label={maLabel(20)} /> : null}
-              {settings.ma50 ? <StudyKey slot={1} label={maLabel(50)} /> : null}
-              {settings.ma200 ? <StudyKey slot={2} label={maLabel(200)} /> : null}
-              {settings.bollinger ? <StudyKey slot={5} label={t.chart.legendBollinger} /> : null}
+              {/* A study the candles are too few for draws no line (a 50-year average over 42 yearly candles) and gets no key. */}
+              {settings.ma20 && bars.length >= 20 ? <StudyKey slot={0} label={maLabel(20)} /> : null}
+              {settings.ma50 && bars.length >= 50 ? <StudyKey slot={1} label={maLabel(50)} /> : null}
+              {settings.ma200 && bars.length >= 200 ? <StudyKey slot={2} label={maLabel(200)} /> : null}
+              {settings.bollinger && bars.length >= 20 ? <StudyKey slot={5} label={t.chart.legendBollinger} /> : null}
               {hiddenLevels.map((level) => (
                 <span key={level.key} className="flex items-center gap-1">
                   <LevelSwatch level={level.key} />

@@ -5,9 +5,11 @@ import { MESSAGES } from "@/lib/i18n/messages";
 import type { Bar, Lang } from "@/types/api";
 
 import {
+  bandPoints,
   barIndexAt,
   bollingerSeries,
   carriesVolume,
+  type ChartEventMark,
   chartTime,
   compareSlots,
   dataRange,
@@ -22,6 +24,7 @@ import {
   sharesSession,
   smaSeries,
   stepRange,
+  summarizeEvents,
   tickDecimals,
   tickDigits,
   visibleBars,
@@ -116,6 +119,17 @@ describe("studies", () => {
     expect(flat.upper[2]).toBe(3);
   });
 
+  it("draws a band as a line with a gap where it falls to zero or below", () => {
+    // Yearly closes of a stock that multiplied: two deviations under the three-year mean are below zero at the end.
+    const { lower } = bollingerSeries([10, 11, 12, 60, 300], 3, 2);
+    expect(lower.map((v) => (v === null ? null : v > 0))).toEqual([null, null, true, false, false]);
+    expect(bandPoints([1, 2, 3, 4, 5], lower)).toEqual([{ time: 3, value: lower[2] }, { time: 4 }, { time: 5 }]);
+    // A gap in the middle keeps its place, so the line breaks there instead of joining its two sides.
+    expect(bandPoints([1, 2, 3, 4], [null, 5, 0, 7])).toEqual([{ time: 2, value: 5 }, { time: 3 }, { time: 4, value: 7 }]);
+    expect(bandPoints([1, 2], [null, Number.NaN])).toEqual([]);
+    expect(bandPoints([], [])).toEqual([]);
+  });
+
   it("measures percent change from a positive base only", () => {
     expect(percentChange(100, 112.5)).toBeCloseTo(12.5);
     expect(percentChange(100, 90)).toBeCloseTo(-10);
@@ -160,6 +174,40 @@ describe("time", () => {
     expect(barIndexAt(times, 99)).toBe(3);
     expect(barIndexAt(times, 5)).toBe(-1);
     expect(barIndexAt([], 5)).toBe(-1);
+  });
+});
+
+describe("summarizeEvents", () => {
+  const dividend = (amount: number): ChartEventMark => ({ time: 100, kind: "dividend", amount });
+
+  it("tells the four dividends of a yearly candle once, as their sum and their number", () => {
+    const [summary, ...rest] = summarizeEvents([dividend(0.46), dividend(0.53), dividend(0.53), dividend(0.53)]);
+    expect(rest).toEqual([]);
+    expect(summary).toMatchObject({ kind: "dividend", count: 4 });
+    expect(summary.kind === "dividend" ? summary.amount : null).toBeCloseTo(2.05);
+  });
+
+  it("keeps one dividend as it is", () => {
+    expect(summarizeEvents([dividend(0.26)])).toEqual([{ kind: "dividend", amount: 0.26, count: 1 }]);
+  });
+
+  it("names the dividends, then each split, then the earnings once", () => {
+    const marks: ChartEventMark[] = [
+      { time: 100, kind: "earnings" },
+      { time: 100, kind: "split", ratio: "2:1" },
+      dividend(0.1),
+      { time: 100, kind: "earnings" },
+      { time: 100, kind: "split", ratio: "3:2" },
+      dividend(0.2),
+    ];
+    const summaries = summarizeEvents(marks);
+    expect(summaries.map((summary) => summary.kind)).toEqual(["dividend", "split", "split", "earnings"]);
+    expect(summaries.slice(1)).toEqual([{ kind: "split", ratio: "2:1" }, { kind: "split", ratio: "3:2" }, { kind: "earnings" }]);
+    expect(summaries[0]).toMatchObject({ kind: "dividend", count: 2 });
+  });
+
+  it("says nothing about a candle without events", () => {
+    expect(summarizeEvents([])).toEqual([]);
   });
 });
 

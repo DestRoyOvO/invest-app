@@ -11,7 +11,53 @@ import { cn } from "@/lib/cn";
 import type { ChartRange } from "@/types/api";
 
 import { CHART_STUDIES, type ChartSettings, type ChartStudy } from "./chart-settings";
-import { RANGES } from "./chart-utils";
+import { PERIODS, RANGES, type ChartPeriod } from "./chart-utils";
+
+/**
+ * The five candle periods of the period mode (daily, weekly, monthly, quarterly, yearly: 日K to 年K) as one radio group,
+ * in the place and the style of the ranges.
+ */
+export function PeriodPicker({ value, onChange }: { value: ChartPeriod; onChange: (period: ChartPeriod) => void }) {
+  const { t } = usePrefs();
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const selected = Math.max(PERIODS.indexOf(value), 0);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const next = rovingIndex(event.key, index, PERIODS.length);
+    if (next === null) return;
+    event.preventDefault();
+    onChange(PERIODS[next]);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div role="radiogroup" aria-label={t.chart.periodLabel} className="no-scrollbar flex min-w-0 items-center overflow-x-auto">
+      {PERIODS.map((period, index) => {
+        const checked = index === selected;
+        return (
+          <button
+            key={period}
+            ref={(el) => {
+              refs.current[index] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            tabIndex={checked ? 0 : -1}
+            onClick={() => onChange(period)}
+            onKeyDown={(event) => onKeyDown(event, index)}
+            className={cn(
+              "h-8 shrink-0 border-b-2 px-2 text-xs font-medium tracking-[0.04em] whitespace-nowrap uppercase transition-colors focus-visible:outline-offset-[-2px] max-sm:h-10 max-sm:min-w-10 max-sm:px-1.5",
+              checked ? "border-accent text-fg" : "border-transparent text-fg-3 hover:text-fg-2",
+            )}
+          >
+            {t.chart.periods[period]}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 /**
  * The ten chart ranges as one radio group (one tab stop, arrows, Home and End). Compact caps like panel tabs on

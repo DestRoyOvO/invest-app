@@ -55,6 +55,87 @@ export function windowStart(range: ChartRange, lastT: number): number | null {
   }
 }
 
+/**
+ * How the toolbar picks a view. "range" picks a span of time (1D to MAX), and the span decides what a bar is: 5 or 15
+ * minutes, a day, a week or a month. "period" picks what one candle stands for, as Chinese market apps do (日K, 周K,
+ * 月K, 季K, 年K), and panning and zooming pick the span.
+ */
+export type ChartMode = "range" | "period";
+
+export const MODES: readonly ChartMode[] = ["range", "period"];
+
+/** What one candle of the period mode stands for: a session (day) or a calendar week, month, quarter or year. */
+export type ChartPeriod = "day" | "week" | "month" | "quarter" | "year";
+
+export const PERIODS: readonly ChartPeriod[] = ["day", "week", "month", "quarter", "year"];
+
+/**
+ * Candles a period view opens on, the latest ones; the earlier ones are a pan or a zoom away. Few enough that every
+ * candle is wide enough to read, over a span short enough that its prices do not press the older candles flat under
+ * the latest ones: about four months of days, a year and a half of weeks, five years of months, ten years of quarters,
+ * and as good as every year (sixty).
+ */
+export const PERIOD_WINDOW: Readonly<Record<ChartPeriod, number>> = { day: 80, week: 80, month: 60, quarter: 40, year: 60 };
+
+/** Bar widths the chart keeps empty right of the latest bar, where the labels of the investor's price lines sit. */
+export const RIGHT_GAP = 3;
+
+/**
+ * The chart range whose bars carry a period: two years of daily bars, five years of weekly bars, and the whole monthly
+ * history for months, quarters and years (the last two are folded from it by aggregateBars).
+ */
+export function periodRange(period: ChartPeriod): ChartRange {
+  return period === "day" ? "2y" : period === "week" ? "5y" : "max";
+}
+
+/** Calendar bucket of a bar time (UTC ms) for quarters and years. */
+function bucketOf(t: number, period: "quarter" | "year"): number {
+  const d = new Date(t);
+  return period === "year" ? d.getUTCFullYear() : d.getUTCFullYear() * 4 + Math.floor(d.getUTCMonth() / 3);
+}
+
+/**
+ * Monthly bars folded into quarterly or yearly candles: the first month's open, the last month's close, the highest
+ * high, the lowest low and the summed volume (null when no month carries one). Each candle sits at its first month's
+ * time. Days, weeks and months come from Yahoo as they are and pass through unchanged, as do the bars of the range
+ * mode (null).
+ */
+export function aggregateBars(bars: readonly Bar[], period: ChartPeriod | null): Bar[] {
+  if (period !== "quarter" && period !== "year") return bars as Bar[];
+  const out: Bar[] = [];
+  let key: number | null = null;
+  for (const bar of bars) {
+    const k = bucketOf(bar.t, period);
+    const last = out.at(-1);
+    if (last && k === key) {
+      last.h = Math.max(last.h, bar.h);
+      last.l = Math.min(last.l, bar.l);
+      last.c = bar.c;
+      if (bar.v !== null) last.v = (last.v ?? 0) + bar.v;
+    } else {
+      key = k;
+      out.push({ t: bar.t, o: bar.o, h: bar.h, l: bar.l, c: bar.c, v: bar.v });
+    }
+  }
+  return out;
+}
+
+/**
+ * Start of the window a period view opens on: the time of the first of its latest PERIOD_WINDOW candles, or null to
+ * show them all. `barTimes` are the candles' times in ascending order, and the answer is one of them. The window ends
+ * RIGHT_GAP bar widths after the last candle, as a chart fitted to all its bars does.
+ */
+export function periodWindowStart(barTimes: readonly number[], period: ChartPeriod): number | null {
+  const size = PERIOD_WINDOW[period];
+  return barTimes.length > size ? barTimes[barTimes.length - size] : null;
+}
+
+/** The period before or after `period` in PERIODS (the [ and ] keys of the period mode), clamped at the ends. */
+export function stepPeriod(period: ChartPeriod, step: -1 | 1): ChartPeriod {
+  const index = PERIODS.indexOf(period);
+  return PERIODS[Math.min(Math.max(index + step, 0), PERIODS.length - 1)];
+}
+
 /** The range before or after `range` in RANGES (the [ and ] keys), clamped at the ends. */
 export function stepRange(range: ChartRange, step: -1 | 1): ChartRange {
   const index = RANGES.indexOf(range);
@@ -228,6 +309,21 @@ export function bollingerSeries(values: readonly number[], period = 20, k = 2): 
   return { upper, lower };
 }
 
+/**
+ * A band as the points of its line: a value where the band is a price, a gap (a time alone) where it falls to zero or
+ * below, and nothing before its first value. On yearly candles of a stock that multiplied, two standard deviations
+ * under the 20-year mean are below zero: a price scale stretched down to that would press the candles flat, and a log
+ * scale has no place for it.
+ */
+export function bandPoints(times: readonly number[], values: ReadonlyArray<number | null>): Array<{ time: number; value?: number }> {
+  const out: Array<{ time: number; value?: number }> = [];
+  values.forEach((value, i) => {
+    if (value === null || !Number.isFinite(value)) return;
+    out.push(value > 0 ? { time: times[i], value } : { time: times[i] });
+  });
+  return out;
+}
+
 /** Percent change from `first` to `last` (percent units), or null when either is missing or the base is not positive. */
 export function percentChange(first: number | null | undefined, last: number | null | undefined): number | null {
   if (typeof first !== "number" || typeof last !== "number" || !Number.isFinite(first) || !Number.isFinite(last) || first <= 0) return null;
@@ -317,6 +413,36 @@ export function barIndexAt(times: readonly number[], t: number): number {
     }
   }
   return found;
+}
+
+export type ChartEventKind = "dividend" | "split" | "earnings";
+
+/** A dividend, a split or an earnings report, on the candle that contains it. */
+export interface ChartEventMark {
+  /** The candle's time. */
+  time: number;
+  kind: ChartEventKind;
+  /** A dividend's amount per share. */
+  amount?: number;
+  /** A split's ratio, such as "4:1". */
+  ratio?: string;
+}
+
+/** One entry of the legend about a candle's events. */
+export type EventSummary = { kind: "dividend"; amount: number; count: number } | { kind: "split"; ratio: string } | { kind: "earnings" };
+
+/**
+ * What the legend says about the events of one candle: its dividends once, as their sum and their number (a yearly
+ * candle holds four, a monthly one now and then a special dividend beside the regular one), then each split with its
+ * ratio, then its earnings reports once.
+ */
+export function summarizeEvents(marks: readonly ChartEventMark[]): EventSummary[] {
+  const out: EventSummary[] = [];
+  const dividends = marks.filter((mark) => mark.kind === "dividend");
+  if (dividends.length > 0) out.push({ kind: "dividend", amount: dividends.reduce((sum, mark) => sum + (mark.amount ?? 0), 0), count: dividends.length });
+  for (const mark of marks) if (mark.kind === "split") out.push({ kind: "split", ratio: mark.ratio ?? "" });
+  if (marks.some((mark) => mark.kind === "earnings")) out.push({ kind: "earnings" });
+  return out;
 }
 
 // ---------------------------------------------------------------------------

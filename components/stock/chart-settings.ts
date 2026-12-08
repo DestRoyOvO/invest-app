@@ -1,13 +1,18 @@
-// Chart workstation settings (range, extended hours, studies, log scale), stored only in this browser under
-// investseek:chart:v1 (lib/local-store.ts), so every quote page opens the way the investor left it.
+// Chart workstation settings (range or period mode, range, candle period, extended hours, studies, log scale), stored
+// only in this browser under investseek:chart:v1 (lib/local-store.ts), so every quote page opens the way the investor left it.
 
 import { createLocalStore } from "@/lib/local-store";
 import type { ChartRange } from "@/types/api";
 
-import { RANGES } from "./chart-utils";
+import { MODES, PERIODS, RANGES, type ChartMode, type ChartPeriod } from "./chart-utils";
 
 export interface ChartSettings {
+  /** Whether the toolbar picks a time range (1D to MAX) or what one candle stands for (daily to yearly candles). */
+  mode: ChartMode;
+  /** The range of the range mode. */
   range: ChartRange;
+  /** The candle of the period mode: a day, week, month, quarter or year. */
+  period: ChartPeriod;
   /** Show pre- and post-market bars on the 1D and 5D charts. */
   extended: boolean;
   ma20: boolean;
@@ -26,7 +31,9 @@ export const CHART_STUDIES: readonly ChartStudy[] = ["ma20", "ma50", "ma200", "b
 export const CHART_SETTINGS_KEY = "investseek:chart:v1";
 
 export const DEFAULT_CHART_SETTINGS: ChartSettings = Object.freeze({
+  mode: "range",
   range: "1y",
+  period: "day",
   extended: false,
   ma20: true,
   ma50: true,
@@ -43,7 +50,9 @@ export function sanitizeChartSettings(raw: unknown): ChartSettings {
   const r = raw as Record<string, unknown>;
   const flag = (key: keyof ChartSettings) => (typeof r[key] === "boolean" ? (r[key] as boolean) : (DEFAULT_CHART_SETTINGS[key] as boolean));
   return {
+    mode: typeof r.mode === "string" && (MODES as readonly string[]).includes(r.mode) ? (r.mode as ChartMode) : DEFAULT_CHART_SETTINGS.mode,
     range: typeof r.range === "string" && (RANGES as readonly string[]).includes(r.range) ? (r.range as ChartRange) : DEFAULT_CHART_SETTINGS.range,
+    period: typeof r.period === "string" && (PERIODS as readonly string[]).includes(r.period) ? (r.period as ChartPeriod) : DEFAULT_CHART_SETTINGS.period,
     extended: flag("extended"),
     ma20: flag("ma20"),
     ma50: flag("ma50"),

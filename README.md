@@ -78,7 +78,7 @@ Security functions take a ticker and, typed alone, use the last symbol you viewe
 |---|---|---|
 | `QT` | `g q` | The quote page: price with extended hours, the next report and ex-dividend date, your position, and two columns of panels (chart, technical reading, risk, factor profile, AI note, notes, key statistics, earnings, analysts, news, company). |
 | `DES` | | Company profile and key statistics on the quote page. |
-| `GP` | | Chart workstation: ten ranges from 1D and 5D intraday (with optional extended hours) to MAX, moving averages 20/50/200, Bollinger bands, RSI, volume, log scale, dividend, split and earnings markers, and your average cost, target and stop as price lines. |
+| `GP` | | Chart workstation: ten ranges from 1D and 5D intraday (with optional extended hours) to MAX, or, with the Period switch in the panel's header, daily, weekly, monthly, quarterly and yearly candles (one candle a period, as Chinese market apps draw them), moving averages 20/50/200, Bollinger bands, RSI, volume, log scale, dividend, split and earnings markers, and your average cost, target and stop as price lines. |
 | `FA` | | Financials by year or quarter: revenue, margins, EPS, EBITDA, operating and free cash flow, buybacks and dividends paid. |
 | `ERN` | | Earnings: the next report, consensus EPS and revenue with their ranges, estimate revisions over 7, 30 and 90 days, the options-implied move and the last five quarters' surprises. |
 | `ANR` | | Analysts: ratings by month, the price-target range against the price, and recent rating and target changes, shown in one neutral hue because they are opinions. |
@@ -133,7 +133,7 @@ Open the command bar with `/` or `Ctrl K` (`⌘ K` on a Mac). The grammar lives 
 | `↑` `↓` `Enter` | Move through and open command bar results |
 | `g`, then a letter | Go to a function: `m` MKT, `x` WEI, `r` GC, `s` SECT, `f` EQS, `t` MOST, `w` WL, `p` PORT, `e` EVTS, `a` ALRT, `n` NOTE, `q` QT, `l` LAB, `y` LT, `d` DATA, `h` HELP |
 | `a` `p` `n` `!` `w` | On a quote page: watchlist, position, notes, alert, why is it moving |
-| `[` `]` `l` | On a quote page: previous or next chart range, log scale |
+| `[` `]` `l` | On a quote page: previous or next chart range (candle period in the period mode), log scale |
 | `Alt ↑` `Alt ↓` | On the watchlist: move the focused row in your own order |
 
 Keys never act while you type in a field or while a dialog is open.
