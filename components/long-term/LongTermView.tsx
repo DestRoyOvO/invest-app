@@ -11,6 +11,7 @@ import { useToast } from "@/components/ui/Toast";
 import { formatInteger, tpl } from "@/lib/format";
 import { fundWindow, mlStatus } from "@/lib/ml-research";
 
+import { AllocationPanel } from "./AllocationPanel";
 import { BASKET_PARAM, basketQuery, MAX_BASKET, parseBasketParam, starterBasket, toggleSymbol } from "./basket";
 import { BasketPanel } from "./BasketPanel";
 import { CandidatesPanel } from "./CandidatesPanel";
@@ -143,6 +144,7 @@ export function LongTermView() {
       </div>
       <div className="flex min-w-0 flex-col gap-px">
         <YearAheadRiskPanel />
+        <AllocationPanel />
         <BasketPanel basket={basket} onRemove={toggle} onClear={() => setBasket([])} onStarter={() => setBasket(starterBasket(LONG_TERM.candidates))} />
       </div>
     </div>

@@ -286,7 +286,12 @@ export const ROUTES: readonly RouteCase[] = [
   },
   {
     path: "/long-term",
-    ready: (page) => firstRow(page, "Risk profile of the constituents", "Constituents with their volatility, beta and deepest fall"),
+    ready: async (page) => {
+      await firstRow(page, "Risk profile of the constituents", "Constituents with their volatility, beta and deepest fall");
+      // The allocation experiment computes its weights in the browser from the price history of its eleven ETFs.
+      await firstRow(page, "Monthly allocation · experiment", "Trend votes and weight of each asset class and of cash");
+    },
+    apis: ["/api/history"],
   },
   {
     path: "/data",

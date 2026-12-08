@@ -1,0 +1,92 @@
+{
+ "ew": {
+  "main": {
+   "cagr": 0.077,
+   "vol": 0.1119,
+   "sharpe": 0.5941,
+   "maxdd": -0.3626,
+   "worst_year": -0.1806,
+   "turnover_per_year": 0.3676
+  },
+  "holdout": {
+   "cagr": 0.07,
+   "vol": 0.1195,
+   "sharpe": 0.3868,
+   "maxdd": -0.222,
+   "worst_year": -0.1475,
+   "turnover_per_year": 0.3323
+  }
+ },
+ "6040": {
+  "main": {
+   "cagr": 0.0669,
+   "vol": 0.1023,
+   "sharpe": 0.5475,
+   "maxdd": -0.3221,
+   "worst_year": -0.1772,
+   "turnover_per_year": 0.242
+  },
+  "holdout": {
+   "cagr": 0.0868,
+   "vol": 0.1203,
+   "sharpe": 0.5147,
+   "maxdd": -0.212,
+   "worst_year": -0.1661,
+   "turnover_per_year": 0.2305
+  }
+ },
+ "rules": {
+  "main": {
+   "cagr": 0.0714,
+   "vol": 0.076,
+   "sharpe": 0.7622,
+   "maxdd": -0.1855,
+   "worst_year": -0.1444,
+   "turnover_per_year": 3.1791
+  },
+  "holdout": {
+   "cagr": 0.0474,
+   "vol": 0.0972,
+   "sharpe": 0.2308,
+   "maxdd": -0.1687,
+   "worst_year": -0.0918,
+   "turnover_per_year": 4.2625
+  }
+ },
+ "ml_ridge": {
+  "main": {
+   "cagr": 0.0581,
+   "vol": 0.069,
+   "sharpe": 0.6516,
+   "maxdd": -0.2205,
+   "worst_year": -0.1154,
+   "turnover_per_year": 4.1553
+  },
+  "holdout": {
+   "cagr": 0.0404,
+   "vol": 0.0919,
+   "sharpe": 0.1652,
+   "maxdd": -0.1933,
+   "worst_year": -0.1411,
+   "turnover_per_year": 2.6394
+  }
+ },
+ "ml_lgbm": {
+  "main": {
+   "cagr": 0.0695,
+   "vol": 0.0664,
+   "sharpe": 0.8358,
+   "maxdd": -0.1802,
+   "worst_year": -0.0783,
+   "turnover_per_year": 4.059
+  },
+  "holdout": {
+   "cagr": 0.0299,
+   "vol": 0.0899,
+   "sharpe": 0.0542,
+   "maxdd": -0.2094,
+   "worst_year": -0.1575,
+   "turnover_per_year": 2.8679
+  }
+ }
+}

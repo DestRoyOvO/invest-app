@@ -1,10 +1,12 @@
 import { formatCorrelation, formatIc, pct } from "@/components/lab/stats-format";
-import { formatInteger, tpl } from "@/lib/format";
+import { ALLOC_SLEEVES, ALLOC_SYMBOLS, currentTarget, PAPER_START, paperRecord } from "@/lib/alloc-model";
+import { formatDate, formatInteger, tpl } from "@/lib/format";
 import { MESSAGES } from "@/lib/i18n/messages";
 import longTermJson from "@/lib/long-term.json";
 import { mlResult, mlStatus, type LongTermData, type MlResearch } from "@/lib/ml-research";
 import mlResearchJson from "@/lib/ml-research.json";
 
+import { fetchHistory } from "../support/personal";
 import { panel } from "../support/research";
 import { expect, test } from "../support/test";
 
@@ -44,6 +46,37 @@ test.describe("long-term holding", () => {
     await expect(findings.getByRole("link", { name: L.findings.ranking.link })).toHaveAttribute("href", "/lab#ml");
     const table = panel(page, L.candidates.title).getByRole("table");
     await expect(table.getByRole("columnheader", { name: L.candidates.cols.percentile })).toHaveCount(DATA.ranking.shown ? 1 : 0);
+  });
+
+  test("the allocation experiment shows this month's weights and its paper record from the ETF prices", async ({ page, app, request }) => {
+    await app.goto("/long-term");
+    const alloc = page.getByRole("region", { name: L.alloc.title });
+    await expect(alloc).toContainText(tpl(L.alloc.evidence, { pin: formatDate(PAPER_START, "en", "UTC") }));
+
+    const history = await fetchHistory(request, ALLOC_SYMBOLS, "5y");
+    const target = currentTarget(history.dates, history.closes);
+    expect(target).not.toBeNull();
+    await expect(alloc).toContainText(tpl(L.alloc.month, { date: formatDate(target!.date, "en", "UTC") }));
+    const table = alloc.getByRole("table", { name: L.alloc.monthCaption });
+    await expect(table.getByRole("row")).toHaveCount(ALLOC_SLEEVES.length + 2);
+    for (const sleeve of ALLOC_SLEEVES) {
+      const row = table.getByRole("row").filter({ hasText: L.alloc.names[sleeve.key] });
+      await expect(row.getByRole("cell").nth(3)).toHaveText(pct(target!.weights[sleeve.symbol] ?? 0, 1));
+    }
+    await expect(table.getByRole("row").filter({ hasText: L.alloc.cash }).getByRole("cell").nth(3)).toHaveText(pct(target!.cash, 1));
+
+    // At the suite's default clock the rules are not frozen yet, so the panel says when the record starts; with
+    // E2E_NOW moved past the first month end after the pin date, it shows the record computed from the same prices.
+    const record = paperRecord(history.dates, history.closes);
+    if (record.start === null || record.points.length < 2) {
+      await expect(alloc).toContainText(tpl(L.alloc.noRecord, { pin: formatDate(PAPER_START, "en", "UTC") }));
+    } else {
+      await expect(alloc).toContainText(tpl(L.alloc.record, { date: formatDate(record.start, "en", "UTC") }));
+      const totals = alloc.getByRole("table", { name: L.alloc.recordCaption });
+      const last = record.points.at(-1)!;
+      await expect(totals.getByRole("row").filter({ hasText: L.alloc.model }).getByRole("cell").nth(1)).toHaveText(pct(last.model - 1, 1, true));
+      await expect(totals.getByRole("row").filter({ hasText: L.alloc.benchmark }).getByRole("cell").nth(1)).toHaveText(pct(last.benchmark - 1, 1, true));
+    }
   });
 
   test("the fund table has a row per holding length for the fund picked", async ({ page, app }) => {
