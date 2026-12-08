@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { Bar } from "@/types/api";
 
-import { aggregateBars, dataRange, historyRangeFor, MODES, PERIOD_WINDOW, PERIODS, periodRange, periodWindowStart, stepPeriod } from "./chart-utils";
+import { aggregateBars, dataRange, historyRangeFor, MODES, PERIOD_WINDOW, PERIODS, periodRange, periodWindowStart, RIGHT_GAP, stepPeriod } from "./chart-utils";
 
 // The period mode of the quote page's chart (日K, 周K, 月K, 季K, 年K): which bars carry each period, how months fold
 // into quarters and years, the candles a view opens on and the [ and ] keys.
@@ -65,20 +65,31 @@ describe("periodRange", () => {
 });
 
 describe("periodWindowStart", () => {
-  // Ten years of monthly candles, 2016-01 to 2025-12.
-  const monthly = Array.from({ length: 120 }, (_, i) => Date.UTC(2016, i, 1));
+  // Ten years of monthly candles, 2017-01 to 2026-12.
+  const monthly = Array.from({ length: 120 }, (_, i) => Date.UTC(2017, i, 1));
+  const days = (count: number) => Array.from({ length: count }, (_, i) => Date.UTC(2025, 0, 1 + i));
+
+  it("opens each period on a number of candles that reads on a screen", () => {
+    expect(PERIOD_WINDOW).toEqual({ day: 80, week: 80, month: 60, quarter: 40, year: 60 });
+    expect(RIGHT_GAP).toBe(3);
+  });
 
   it("opens on the latest candles of a long history", () => {
-    const longer = [Date.UTC(2015, 10, 1), Date.UTC(2015, 11, 1), ...monthly];
-    expect(PERIOD_WINDOW).toBe(120);
-    expect(periodWindowStart(longer)).toBe(Date.UTC(2016, 0, 1));
-    expect(longer.filter((t) => t >= Date.UTC(2016, 0, 1))).toHaveLength(PERIOD_WINDOW);
+    // Five years of months: 2022-01 is the first of the latest 60.
+    expect(periodWindowStart(monthly, "month")).toBe(Date.UTC(2022, 0, 1));
+    expect(monthly.filter((t) => t >= Date.UTC(2022, 0, 1))).toHaveLength(PERIOD_WINDOW.month);
+    for (const period of PERIODS) {
+      const times = days(PERIOD_WINDOW[period] + 7);
+      expect(periodWindowStart(times, period)).toBe(times[7]);
+    }
   });
 
   it("shows every candle of a history no longer than the window", () => {
-    expect(periodWindowStart(monthly)).toBeNull();
-    expect(periodWindowStart(monthly.slice(-5))).toBeNull();
-    expect(periodWindowStart([])).toBeNull();
+    expect(periodWindowStart(monthly.slice(-60), "month")).toBeNull();
+    // The same ten years as forty quarters and as ten years.
+    expect(periodWindowStart(monthly.filter((_, i) => i % 3 === 0), "quarter")).toBeNull();
+    expect(periodWindowStart(monthly.filter((_, i) => i % 12 === 0), "year")).toBeNull();
+    expect(periodWindowStart([], "day")).toBeNull();
   });
 });
 

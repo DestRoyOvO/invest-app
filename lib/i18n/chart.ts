@@ -39,7 +39,8 @@ export const chartMessages = defineMessages(
     offscreen: { below: "{label} {price}, below the chart", above: "{label} {price}, above the chart" },
     /** For screen readers: the investor's levels drawn as lines on the canvas, which assistive technology cannot read. */
     drawnLevels: { sentence: "Lines on the chart: {levels}", item: "{label} {price}", separator: ", " },
-    marker: { dividend: "Dividend {amount}", split: "Split {ratio}", earnings: "Earnings" },
+    /** The legend's words for a candle's events; `dividends` sums the several dividends of one candle. */
+    marker: { dividend: "Dividend {amount}", dividends: "Dividends {amount} ({count} payments)", split: "Split {ratio}", earnings: "Earnings" },
     /** The one character drawn on each event marker; markerKey explains them under the chart. */
     markerText: { dividend: "D", split: "S", earnings: "E" },
     ohlc: { open: "O", high: "H", low: "L", close: "C", volume: "V" },
@@ -91,7 +92,7 @@ export const chartMessages = defineMessages(
     priceLine: { cost: "成本", target: "目标", stop: "止损", prevClose: "昨收", dayAgo: "24小时前" },
     offscreen: { below: "{label} {price}，在图表下方", above: "{label} {price}，在图表上方" },
     drawnLevels: { sentence: "图上价格线：{levels}", item: "{label} {price}", separator: "，" },
-    marker: { dividend: "分红 {amount}", split: "拆股 {ratio}", earnings: "财报" },
+    marker: { dividend: "分红 {amount}", dividends: "分红 {amount}（{count} 次）", split: "拆股 {ratio}", earnings: "财报" },
     markerText: { dividend: "息", split: "拆", earnings: "财" },
     ohlc: { open: "开", high: "高", low: "低", close: "收", volume: "量" },
     session: { pre: "盘前", post: "盘后" },

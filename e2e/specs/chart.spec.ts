@@ -59,11 +59,12 @@ const PERIOD_VIEWS = [
 type PeriodView = (typeof PERIOD_VIEWS)[number];
 
 /**
- * Candles a period view opens on: its latest ones. Like the folding of months below, the number is written down here
- * rather than imported from the chart's code, so a change to the chart fails the test instead of moving its
- * expectations along.
+ * Candles each period view opens on: its latest ones (about four months of days, a year and a half of weeks, five
+ * years of months, ten years of quarters and as good as every year). Like the folding of months below, the numbers are
+ * written down here rather than imported from the chart's code, so a change to the chart fails the test instead of
+ * moving its expectations along.
  */
-const PERIOD_WINDOW = 120;
+const PERIOD_WINDOW: Record<PeriodView["period"], number> = { day: 80, week: 80, month: 60, quarter: 40, year: 60 };
 
 /**
  * The candles of a period, as their time, high, low and close: the bars of its series as they are for days, weeks and
@@ -89,7 +90,7 @@ function periodCandles(view: PeriodView, series: ChartData): Array<Pick<Bar, "t"
 
 /** The chart's summary of a period view: "AAPL Monthly: low ..., high ..., last ... on Nov 1, 2026", over the candles it opens on. */
 function periodSummary(view: PeriodView, series: ChartData): string {
-  const candles = periodCandles(view, series).slice(-PERIOD_WINDOW);
+  const candles = periodCandles(view, series).slice(-PERIOD_WINDOW[view.period]);
   const last = known(candles.at(-1), `${view.label} candle`);
   const low = Math.min(...candles.map((candle) => candle.l));
   const high = Math.max(...candles.map((candle) => candle.h));
@@ -217,7 +218,7 @@ test.describe("candle periods", () => {
     await expect(ranges).toBeVisible();
     await expect(periods).toHaveCount(0);
 
-    // One click trades the ten ranges for the five periods, on daily candles: the latest 120 of two years.
+    // One click trades the ten ranges for the five periods, on daily candles: the latest 80 of two years.
     await modeButton(chart, "Period").click();
     await expect(modeButton(chart, "Period")).toHaveAttribute("aria-checked", "true");
     await expect(ranges).toHaveCount(0);
@@ -277,7 +278,7 @@ test.describe("candle periods", () => {
     // The window is the quote's own: its latest quarters. Each line is that symbol's quarterly closes, folded from its
     // monthly history like the candles, and its change runs from its first quarter in the window to its last.
     const own = periodCandles(quarterly, series[0]);
-    const from = own.length > PERIOD_WINDOW ? own[own.length - PERIOD_WINDOW].t : Number.NEGATIVE_INFINITY;
+    const from = own.length > PERIOD_WINDOW.quarter ? own[own.length - PERIOD_WINDOW.quarter].t : Number.NEGATIVE_INFINITY;
     const parts = symbols.flatMap((symbol, i) => {
       const candles = periodCandles(quarterly, series[i]).filter((candle) => candle.t >= from);
       const first = known(candles[0], `${symbol} quarter`);
@@ -478,6 +479,67 @@ test.describe("markers and levels", () => {
       await expect(chartSummaryText(page, "AAPL")).toHaveText(periodSummary(view, seriesOf(view)));
       await expect(key).toHaveText(expected);
     }
+  });
+
+  test("the legend tells the dividends of a yearly candle once, as their sum, however the pointer moves over the chart", async ({ page, app, request }) => {
+    test.skip(app.isPhone, "A pointer hovering over the candles.");
+    const seriesOf = await aaplPeriodSeries(request);
+    const yearly = PERIOD_VIEWS[4];
+    const series = seriesOf(yearly);
+    const candles = periodCandles(yearly, series);
+    // A dividend belongs to the candle of its year: the last candle before or at its date.
+    const dividendsOf = (index: number) => {
+      const from = candles[index].t;
+      const to = candles[index + 1]?.t ?? Number.POSITIVE_INFINITY;
+      return series.dividends.filter((dividend) => dividend.t >= from && dividend.t < to);
+    };
+    const label = (dividends: ChartData["dividends"]): string => {
+      const sum = price(dividends.reduce((total, dividend) => total + dividend.amount, 0));
+      return dividends.length > 1 ? `Dividends ${sum} (${dividends.length} payments)` : `Dividend ${sum}`;
+    };
+    const latest = dividendsOf(candles.length - 1);
+    // The pinned data pays AAPL's dividend every quarter: the year so far holds several, and every full year four.
+    expect(latest.length).toBeGreaterThan(1);
+    expect(dividendsOf(candles.length - 2)).toHaveLength(4);
+
+    await app.goto("/stock/AAPL");
+    const chart = chartPanel(page);
+    await modeButton(chart, "Period").click();
+    await periodButton(chart, yearly).click();
+    await expect(chartSummaryText(page, "AAPL")).toHaveText(periodSummary(yearly, series));
+    const dividends = chart.getByText(/^Dividends? \d/);
+    await expect(dividends).toHaveText([label(latest)]);
+
+    // Across the candles and back: each candle names its own dividends, one entry at a time, and none stays behind.
+    const area = known(await chartArea(page, "AAPL").boundingBox(), "chart area");
+    const y = area.y + area.height / 3;
+    const seen = new Set<string>();
+    for (let pass = 0; pass < 2; pass++) {
+      for (let x = area.x + 8; x < area.x + area.width - 80; x += 16) {
+        await page.mouse.move(x, y);
+        const shown = await dividends.allTextContents();
+        expect(shown.length).toBeLessThanOrEqual(1);
+        for (const text of shown) seen.add(text);
+      }
+    }
+    expect(seen).toContain(label(dividendsOf(candles.length - 2)));
+    expect([...seen].filter((text) => text.startsWith("Dividends ")).length).toBeGreaterThan(2);
+    // With the pointer off the chart the legend is back on the latest candle.
+    await chart.getByRole("heading", { name: "Price" }).hover();
+    await expect(dividends).toHaveText([label(latest)]);
+
+    // Twenty years of candles carry a 20-year average; none of the studies fifty or two hundred years would need has a
+    // line, so the legend names no key for them.
+    const menuButton = chart.getByRole("button", { name: "Studies" });
+    await menuButton.click();
+    const menu = chart.getByRole("group", { name: "Chart studies" });
+    await menu.getByRole("switch", { name: "MA 200", exact: true }).click();
+    await page.keyboard.press("Escape");
+    expect(candles.length).toBeGreaterThanOrEqual(20);
+    expect(candles.length).toBeLessThan(50);
+    await expect(chart.getByText("MA 20y", { exact: true })).toBeVisible();
+    await expect(chart.getByText("MA 50y", { exact: true })).toHaveCount(0);
+    await expect(chart.getByText("MA 200y", { exact: true })).toHaveCount(0);
   });
 
   test("names the investor's cost, target and stop when they lie beyond the prices in view", async ({ page, app, request }) => {
