@@ -180,6 +180,7 @@ export const ROUTES: readonly RouteCase[] = [
     apis: ["/api/history", "/api/profiles"],
   },
   { path: "/portfolio?tab=risk", ready: (page) => firstRow(page, "Portfolio analytics", "Risk by position") },
+  { path: "/portfolio?tab=advice", ready: (page) => firstRow(page, "Portfolio analytics", "Each holding against its equal-risk weight") },
   {
     path: "/portfolio?tab=correlation",
     ready: async (page) => {
